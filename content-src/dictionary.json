@@ -1,0 +1,148 @@
+{
+  "lexemes": [
+    {
+      "id": "order.n",
+      "lemma": "order",
+      "pos": "n",
+      "level": "A2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "ship.v",
+      "lemma": "ship",
+      "pos": "v",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "item.n",
+      "lemma": "item",
+      "pos": "n",
+      "level": "A2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "arrive.v",
+      "lemma": "arrive",
+      "pos": "v",
+      "level": "A2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "delay.n",
+      "lemma": "delay",
+      "pos": "n",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "apologize.v",
+      "lemma": "apologize",
+      "pos": "v",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "inconvenience.n",
+      "lemma": "inconvenience",
+      "pos": "n",
+      "level": "B2",
+      "tags": [
+        "toeic"
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "form": "orders",
+      "lexemeId": "order.n"
+    },
+    {
+      "form": "shipped",
+      "lexemeId": "ship.v"
+    },
+    {
+      "form": "ships",
+      "lexemeId": "ship.v"
+    },
+    {
+      "form": "items",
+      "lexemeId": "item.n"
+    },
+    {
+      "form": "arrived",
+      "lexemeId": "arrive.v"
+    },
+    {
+      "form": "arrives",
+      "lexemeId": "arrive.v"
+    },
+    {
+      "form": "delays",
+      "lexemeId": "delay.n"
+    },
+    {
+      "form": "apologized",
+      "lexemeId": "apologize.v"
+    }
+  ],
+  "senses": [
+    {
+      "id": "order.n.1",
+      "lexemeId": "order.n",
+      "ko": "주문, 주문한 물건",
+      "enDef": "a request to buy goods",
+      "example": "Thank you for your order."
+    },
+    {
+      "id": "ship.v.1",
+      "lexemeId": "ship.v",
+      "ko": "(물건을) 보내다, 배송하다",
+      "enDef": "to send goods to a customer",
+      "example": "We shipped the items yesterday."
+    },
+    {
+      "id": "item.n.1",
+      "lexemeId": "item.n",
+      "ko": "물품, 항목",
+      "example": "Two items are out of stock."
+    },
+    {
+      "id": "arrive.v.1",
+      "lexemeId": "arrive.v",
+      "ko": "도착하다",
+      "example": "The package will arrive on Friday."
+    },
+    {
+      "id": "delay.n.1",
+      "lexemeId": "delay.n",
+      "ko": "지연, 늦어짐",
+      "example": "There is a short delay."
+    },
+    {
+      "id": "apologize.v.1",
+      "lexemeId": "apologize.v",
+      "ko": "사과하다 (apologize for ~: ~에 대해 사과하다)",
+      "example": "We apologize for the delay."
+    },
+    {
+      "id": "inconvenience.n.1",
+      "lexemeId": "inconvenience.n",
+      "ko": "불편",
+      "example": "We are sorry for any inconvenience."
+    }
+  ],
+  "families": []
+}

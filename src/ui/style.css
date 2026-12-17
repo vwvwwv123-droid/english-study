@@ -1,0 +1,4 @@
+:root { font-family: system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: #1b1f24; }
+body { margin: 0; padding: 24px; max-width: 640px; margin-inline: auto; }
+h1 { margin: 0 0 4px; }
+.muted { color: #6a737d; margin: 0 0 16px; }

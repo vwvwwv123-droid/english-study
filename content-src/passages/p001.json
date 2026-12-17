@@ -1,0 +1,81 @@
+{
+  "id": "p001",
+  "title": "Your order has shipped",
+  "level": "A2",
+  "genre": "email",
+  "topic": "주문·배송",
+  "source": "직접 작성 (2026-12-18, M1 예시)",
+  "license": "own",
+  "sentences": [
+    {
+      "text": "Dear Ms. Park,",
+      "ko": "박 님께,",
+      "words": []
+    },
+    {
+      "text": "Thank you for your order.",
+      "ko": "주문해 주셔서 감사합니다.",
+      "words": [
+        {
+          "text": "order",
+          "sense": "order.n.1"
+        }
+      ]
+    },
+    {
+      "text": "We shipped the items yesterday.",
+      "ko": "어제 물품을 보내 드렸습니다.",
+      "chunks": [
+        "We shipped / the items / yesterday."
+      ],
+      "words": [
+        {
+          "text": "shipped",
+          "sense": "ship.v.1"
+        },
+        {
+          "text": "items",
+          "sense": "item.n.1"
+        }
+      ]
+    },
+    {
+      "text": "There was a short delay because of the snow.",
+      "ko": "눈 때문에 조금 늦어졌습니다.",
+      "words": [
+        {
+          "text": "delay",
+          "sense": "delay.n.1"
+        }
+      ]
+    },
+    {
+      "text": "We apologize for the inconvenience.",
+      "ko": "불편을 드려 죄송합니다.",
+      "words": [
+        {
+          "text": "apologize",
+          "sense": "apologize.v.1"
+        },
+        {
+          "text": "inconvenience",
+          "sense": "inconvenience.n.1"
+        }
+      ]
+    },
+    {
+      "text": "The items will arrive on Friday.",
+      "ko": "물품은 금요일에 도착할 예정입니다.",
+      "words": [
+        {
+          "text": "items",
+          "sense": "item.n.1"
+        },
+        {
+          "text": "arrive",
+          "sense": "arrive.v.1"
+        }
+      ]
+    }
+  ]
+}
