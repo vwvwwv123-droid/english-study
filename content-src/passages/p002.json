@@ -1,0 +1,82 @@
+{
+  "source": "직접 작성 (2026-12-18)",
+  "license": "own",
+  "id": "p002",
+  "title": "Office Renovation Notice",
+  "level": "A2",
+  "genre": "notice",
+  "topic": "사내 공지·공사",
+  "sentences": [
+    {
+      "text": "Notice to All Employees",
+      "ko": "전 직원 공지",
+      "words": [
+        {
+          "text": "Employees",
+          "sense": "employee.n.1"
+        }
+      ]
+    },
+    {
+      "text": "The third floor will be closed for renovation from May 3 to May 7.",
+      "ko": "3층은 5월 3일부터 5월 7일까지 보수 공사로 폐쇄됩니다.",
+      "chunks": [
+        "The third floor / will be closed / for renovation / from May 3 to May 7."
+      ],
+      "words": [
+        {
+          "text": "closed",
+          "sense": "close.v.1"
+        },
+        {
+          "text": "renovation",
+          "sense": "renovation.n.1"
+        }
+      ]
+    },
+    {
+      "text": "During this time, please use the meeting rooms on the second floor.",
+      "ko": "이 기간에는 2층 회의실을 이용해 주세요.",
+      "words": []
+    },
+    {
+      "text": "If you need equipment from your desk, contact the facilities team in advance.",
+      "ko": "책상에 있는 장비가 필요하면 시설 관리팀에 미리 연락하세요.",
+      "chunks": [
+        "If you need equipment / from your desk, / contact the facilities team / in advance."
+      ],
+      "words": [
+        {
+          "text": "equipment",
+          "sense": "equipment.n.1"
+        },
+        {
+          "text": "contact",
+          "sense": "contact.v.1"
+        },
+        {
+          "text": "facilities",
+          "sense": "facility.n.1"
+        },
+        {
+          "text": "advance",
+          "sense": "advance.n.1"
+        }
+      ]
+    },
+    {
+      "text": "We appreciate your patience.",
+      "ko": "양해해 주셔서 감사합니다.",
+      "words": [
+        {
+          "text": "appreciate",
+          "sense": "appreciate.v.1"
+        },
+        {
+          "text": "patience",
+          "sense": "patience.n.1"
+        }
+      ]
+    }
+  ]
+}

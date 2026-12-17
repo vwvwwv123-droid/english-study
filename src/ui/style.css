@@ -1,4 +1,56 @@
-:root { font-family: system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: #1b1f24; }
-body { margin: 0; padding: 24px; max-width: 640px; margin-inline: auto; }
-h1 { margin: 0 0 4px; }
-.muted { color: #6a737d; margin: 0 0 16px; }
+:root {
+  font-family: system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  color: #1b1f24; background: #fff;
+  --accent: #1f6feb; --muted: #6a737d; --line: #e1e4e8; --soft: #f3f6fb; --saved: #1a7f37;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 16px 16px 80px; max-width: 680px; margin-inline: auto; line-height: 1.5; }
+h1 { font-size: 1.5rem; margin: 0; }
+h2 { font-size: 1.3rem; margin: 0; }
+a { color: var(--accent); }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.grow { flex: 1; }
+.btn { display: inline-block; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff;
+  color: inherit; text-decoration: none; font: inherit; cursor: pointer; }
+.btn.small { padding: 4px 10px; font-size: .9rem; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.danger { color: #cf222e; }
+.btn:disabled { opacity: .55; cursor: default; }
+.chips { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 12px; }
+.chip { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; background: #fff; font: inherit; white-space: nowrap; cursor: pointer; }
+.chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.passages, .words, .senses { list-style: none; padding: 0; margin: 0; }
+.passages li a { display: grid; gap: 2px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; color: inherit; text-decoration: none; }
+.tag { font-size: .8rem; color: var(--accent); }
+.title { margin: 4px 0 16px; }
+.passage .sent-wrap { margin-bottom: 14px; }
+.passage .sent { margin: 0; font-size: 1.15rem; line-height: 1.9; }
+.passage.chat .sent-wrap { background: var(--soft); border-radius: 12px; padding: 8px 12px; }
+.passage .ko, .passage .chunks { display: none; color: var(--muted); font-size: .95rem; }
+.passage.show-ko .ko, .passage.show-ko .chunks { display: block; }
+.passage .chunks { color: #8250df; }
+.w { all: unset; cursor: pointer; border-radius: 4px; }
+.w:hover, .w:focus-visible { background: #fff3bf; outline: none; }
+.w.key { text-decoration: underline dotted var(--accent); text-underline-offset: 4px; }
+.w.saved { color: var(--saved); text-decoration-color: var(--saved); }
+.sheet-back { position: fixed; inset: 0; background: rgba(0,0,0,.25); display: flex; align-items: flex-end; justify-content: center; z-index: 10; }
+.sheet { position: relative; background: #fff; width: 100%; max-width: 680px; max-height: 75vh; overflow-y: auto;
+  border-radius: 16px 16px 0 0; padding: 20px 16px 28px; box-shadow: 0 -4px 20px rgba(0,0,0,.12); }
+.sheet section + section { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.sheet-close { position: absolute; top: 10px; right: 12px; border: 0; background: none; font-size: 1.2rem; cursor: pointer; }
+.senses li { padding: 10px 0; border-bottom: 1px solid var(--line); display: grid; gap: 4px; justify-items: start; }
+.senses li.here { background: var(--soft); border-radius: 8px; padding: 10px; }
+.badge { font-size: .75rem; background: var(--accent); color: #fff; border-radius: 999px; padding: 1px 8px; }
+.ko-mean { font-size: 1.05rem; }
+.ex { color: var(--muted); font-size: .9rem; font-style: italic; }
+.words li { padding: 12px 0; border-bottom: 1px solid var(--line); display: grid; gap: 4px; }
+.add-box { margin: 8px 0 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.add-box summary { cursor: pointer; color: var(--accent); }
+.add { display: grid; gap: 8px; margin-top: 10px; }
+.add input { padding: 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+.hint { display: grid; gap: 6px; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #24292f; color: #fff;
+  padding: 8px 16px; border-radius: 999px; z-index: 20; font-size: .95rem; }

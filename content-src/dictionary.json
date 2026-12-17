@@ -62,6 +62,267 @@
       "tags": [
         "toeic"
       ]
+    },
+    {
+      "id": "order.v",
+      "lemma": "order",
+      "pos": "v",
+      "level": "A2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "employee.n",
+      "lemma": "employee",
+      "pos": "n",
+      "level": "A2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "close.v",
+      "lemma": "close",
+      "pos": "v",
+      "level": "A1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "renovation.n",
+      "lemma": "renovation",
+      "pos": "n",
+      "level": "B2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "equipment.n",
+      "lemma": "equipment",
+      "pos": "n",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "contact.v",
+      "lemma": "contact",
+      "pos": "v",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "facility.n",
+      "lemma": "facility",
+      "pos": "n",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "advance.n",
+      "lemma": "advance",
+      "pos": "n",
+      "level": "B2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "appreciate.v",
+      "lemma": "appreciate",
+      "pos": "v",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "patience.n",
+      "lemma": "patience",
+      "pos": "n",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "sale.n",
+      "lemma": "sale",
+      "pos": "n",
+      "level": "A2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "furniture.n",
+      "lemma": "furniture",
+      "pos": "n",
+      "level": "A2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "customer.n",
+      "lemma": "customer",
+      "pos": "n",
+      "level": "A2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "receive.v",
+      "lemma": "receive",
+      "pos": "v",
+      "level": "A2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "delivery.n",
+      "lemma": "delivery",
+      "pos": "n",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "website.n",
+      "lemma": "website",
+      "pos": "n",
+      "level": "A2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "offer.n",
+      "lemma": "offer",
+      "pos": "n",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "combine.v",
+      "lemma": "combine",
+      "pos": "v",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "discount.n",
+      "lemma": "discount",
+      "pos": "n",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "local.adj",
+      "lemma": "local",
+      "pos": "adj",
+      "level": "A2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "location.n",
+      "lemma": "location",
+      "pos": "n",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "owner.n",
+      "lemma": "owner",
+      "pos": "n",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "increase.v",
+      "lemma": "increase",
+      "pos": "v",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "hire.v",
+      "lemma": "hire",
+      "pos": "v",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "expand.v",
+      "lemma": "expand",
+      "pos": "v",
+      "level": "B2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "plan.v",
+      "lemma": "plan",
+      "pos": "v",
+      "level": "A2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "client.n",
+      "lemma": "client",
+      "pos": "n",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "document.n",
+      "lemma": "document",
+      "pos": "n",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "available.adj",
+      "lemma": "available",
+      "pos": "adj",
+      "level": "A2",
+      "tags": [
+        "toeic"
+      ]
     }
   ],
   "forms": [
@@ -96,6 +357,102 @@
     {
       "form": "apologized",
       "lexemeId": "apologize.v"
+    },
+    {
+      "form": "ordered",
+      "lexemeId": "order.v"
+    },
+    {
+      "form": "employees",
+      "lexemeId": "employee.n"
+    },
+    {
+      "form": "closed",
+      "lexemeId": "close.v"
+    },
+    {
+      "form": "closes",
+      "lexemeId": "close.v"
+    },
+    {
+      "form": "renovations",
+      "lexemeId": "renovation.n"
+    },
+    {
+      "form": "contacted",
+      "lexemeId": "contact.v"
+    },
+    {
+      "form": "facilities",
+      "lexemeId": "facility.n"
+    },
+    {
+      "form": "appreciated",
+      "lexemeId": "appreciate.v"
+    },
+    {
+      "form": "sales",
+      "lexemeId": "sale.n"
+    },
+    {
+      "form": "customers",
+      "lexemeId": "customer.n"
+    },
+    {
+      "form": "received",
+      "lexemeId": "receive.v"
+    },
+    {
+      "form": "deliveries",
+      "lexemeId": "delivery.n"
+    },
+    {
+      "form": "offers",
+      "lexemeId": "offer.n"
+    },
+    {
+      "form": "combined",
+      "lexemeId": "combine.v"
+    },
+    {
+      "form": "discounts",
+      "lexemeId": "discount.n"
+    },
+    {
+      "form": "locations",
+      "lexemeId": "location.n"
+    },
+    {
+      "form": "owners",
+      "lexemeId": "owner.n"
+    },
+    {
+      "form": "increased",
+      "lexemeId": "increase.v"
+    },
+    {
+      "form": "hired",
+      "lexemeId": "hire.v"
+    },
+    {
+      "form": "expanded",
+      "lexemeId": "expand.v"
+    },
+    {
+      "form": "plans",
+      "lexemeId": "plan.v"
+    },
+    {
+      "form": "planned",
+      "lexemeId": "plan.v"
+    },
+    {
+      "form": "clients",
+      "lexemeId": "client.n"
+    },
+    {
+      "form": "documents",
+      "lexemeId": "document.n"
     }
   ],
   "senses": [
@@ -142,6 +499,187 @@
       "lexemeId": "inconvenience.n",
       "ko": "불편",
       "example": "We are sorry for any inconvenience."
+    },
+    {
+      "id": "order.v.1",
+      "lexemeId": "order.v",
+      "ko": "주문하다",
+      "enDef": "to ask for goods to be sent to you",
+      "example": "You can order online."
+    },
+    {
+      "id": "employee.n.1",
+      "lexemeId": "employee.n",
+      "ko": "직원",
+      "example": "All employees must attend the meeting."
+    },
+    {
+      "id": "close.v.1",
+      "lexemeId": "close.v",
+      "ko": "닫다, (일정 기간) 문을 닫다·폐쇄하다",
+      "example": "The store will be closed on Monday."
+    },
+    {
+      "id": "renovation.n.1",
+      "lexemeId": "renovation.n",
+      "ko": "보수 공사, 수리",
+      "example": "The lobby is under renovation."
+    },
+    {
+      "id": "equipment.n.1",
+      "lexemeId": "equipment.n",
+      "ko": "장비, 기기 (셀 수 없는 명사: an equipment ✕)",
+      "example": "Please return the equipment by Friday."
+    },
+    {
+      "id": "contact.v.1",
+      "lexemeId": "contact.v",
+      "ko": "연락하다 (contact + 사람: contact to ✕)",
+      "example": "Please contact our office."
+    },
+    {
+      "id": "facility.n.1",
+      "lexemeId": "facility.n",
+      "ko": "시설 (facilities team: 시설 관리팀)",
+      "example": "The facilities team fixed the light."
+    },
+    {
+      "id": "advance.n.1",
+      "lexemeId": "advance.n",
+      "ko": "(in advance) 미리, 사전에",
+      "example": "Please register in advance."
+    },
+    {
+      "id": "appreciate.v.1",
+      "lexemeId": "appreciate.v",
+      "ko": "감사하다, 고맙게 여기다",
+      "example": "We appreciate your help."
+    },
+    {
+      "id": "patience.n.1",
+      "lexemeId": "patience.n",
+      "ko": "인내, 참을성 (We appreciate your patience: 기다려 주셔서 감사합니다)",
+      "example": "Thank you for your patience."
+    },
+    {
+      "id": "sale.n.1",
+      "lexemeId": "sale.n",
+      "ko": "할인 판매, 세일",
+      "example": "The store is having a sale."
+    },
+    {
+      "id": "sale.n.2",
+      "lexemeId": "sale.n",
+      "ko": "(sales) 매출, 판매량",
+      "example": "Sales increased by 10 percent."
+    },
+    {
+      "id": "furniture.n.1",
+      "lexemeId": "furniture.n",
+      "ko": "가구 (셀 수 없는 명사: furnitures ✕)",
+      "example": "We sell office furniture."
+    },
+    {
+      "id": "customer.n.1",
+      "lexemeId": "customer.n",
+      "ko": "고객, 손님",
+      "example": "Customers can return items within 30 days."
+    },
+    {
+      "id": "receive.v.1",
+      "lexemeId": "receive.v",
+      "ko": "받다",
+      "example": "You will receive an email."
+    },
+    {
+      "id": "delivery.n.1",
+      "lexemeId": "delivery.n",
+      "ko": "배송, 배달",
+      "example": "Delivery is free."
+    },
+    {
+      "id": "website.n.1",
+      "lexemeId": "website.n",
+      "ko": "웹사이트",
+      "example": "Visit our website for details."
+    },
+    {
+      "id": "offer.n.1",
+      "lexemeId": "offer.n",
+      "ko": "(할인) 혜택, 제안",
+      "example": "This offer ends on Sunday."
+    },
+    {
+      "id": "combine.v.1",
+      "lexemeId": "combine.v",
+      "ko": "결합하다, 함께 쓰다 (be combined with: ~와 함께 적용되다)",
+      "example": "This coupon cannot be combined with other offers."
+    },
+    {
+      "id": "discount.n.1",
+      "lexemeId": "discount.n",
+      "ko": "할인",
+      "example": "Members get a 10 percent discount."
+    },
+    {
+      "id": "local.adj.1",
+      "lexemeId": "local.adj",
+      "ko": "지역의, 현지의",
+      "example": "She works for a local company."
+    },
+    {
+      "id": "location.n.1",
+      "lexemeId": "location.n",
+      "ko": "지점, 위치",
+      "example": "The new location opens in June."
+    },
+    {
+      "id": "owner.n.1",
+      "lexemeId": "owner.n",
+      "ko": "주인, 소유자",
+      "example": "The owner of the shop is very kind."
+    },
+    {
+      "id": "increase.v.1",
+      "lexemeId": "increase.v",
+      "ko": "늘다, 증가하다",
+      "example": "Prices increased last year."
+    },
+    {
+      "id": "hire.v.1",
+      "lexemeId": "hire.v",
+      "ko": "고용하다",
+      "example": "The company will hire new staff."
+    },
+    {
+      "id": "expand.v.1",
+      "lexemeId": "expand.v",
+      "ko": "확장하다, 넓히다",
+      "example": "They plan to expand the business."
+    },
+    {
+      "id": "plan.v.1",
+      "lexemeId": "plan.v",
+      "ko": "계획하다 (plan to + 동사원형: ~할 계획이다)",
+      "example": "We plan to open a new store."
+    },
+    {
+      "id": "client.n.1",
+      "lexemeId": "client.n",
+      "ko": "고객, 의뢰인 (주로 서비스·거래 상대)",
+      "example": "I have a meeting with a client."
+    },
+    {
+      "id": "document.n.1",
+      "lexemeId": "document.n",
+      "ko": "서류, 문서",
+      "example": "Please sign the documents."
+    },
+    {
+      "id": "available.adj.1",
+      "lexemeId": "available.adj",
+      "ko": "(사람이) 시간이 되는, (물건이) 구할 수 있는",
+      "example": "Is Mr. Kim available this afternoon?"
     }
   ],
   "families": []

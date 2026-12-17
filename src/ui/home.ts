@@ -1,22 +1,47 @@
-import type { Passage } from '../domain/types';
+import { GENRE_LABEL } from '../domain/labels';
+import type { Genre } from '../domain/types';
+import { loadPassageList } from '../store/content';
+import { LOCAL_USER_ID } from '../store/user';
+import type { AppContext } from './app';
+import { h } from './dom';
 
-type PassageMeta = Omit<Passage, 'sentences'>;
+let filter: Genre | 'all' = 'all';
 
-export async function renderHome(root: HTMLElement): Promise<void> {
-  root.innerHTML = '<h1>영어공부</h1><p class="muted">뼈대 (M1)</p><p id="status">콘텐츠 불러오는 중…</p>';
-  const status = root.querySelector('#status')!;
-  try {
-    const res = await fetch('./content/passages.json');
-    const data = (await res.json()) as { version: number; passages: PassageMeta[] };
-    status.textContent = `콘텐츠 v${data.version} · 글 ${data.passages.length}개`;
-    const list = document.createElement('ul');
-    for (const p of data.passages) {
-      const li = document.createElement('li');
-      li.textContent = `${p.title} (${p.genre}, ${p.level}, ${p.wordCount}단어)`;
-      list.append(li);
-    }
-    root.append(list);
-  } catch {
-    status.textContent = '콘텐츠를 불러오지 못했습니다. npm run content 를 먼저 실행했는지 확인하세요.';
-  }
+export async function renderHome(root: HTMLElement, ctx: AppContext): Promise<void> {
+  const [list, words] = await Promise.all([loadPassageList(), ctx.db.listUserWords(LOCAL_USER_ID)]);
+
+  const header = h('header', { class: 'top' },
+    h('h1', {}, '영어공부'),
+    h('a', { class: 'btn', href: '#/words' }, `내 단어장 ${words.length}`),
+  );
+
+  const genres = Object.keys(GENRE_LABEL) as Genre[];
+  const chips = h('div', { class: 'chips', role: 'group', 'aria-label': '글 종류' });
+  const listEl = h('ul', { class: 'passages' });
+
+  const draw = () => {
+    chips.replaceChildren(
+      ...(['all', ...genres] as const).map((g) =>
+        h('button', {
+          class: 'chip' + (filter === g ? ' on' : ''),
+          'aria-pressed': String(filter === g),
+          onclick: () => { filter = g; draw(); },
+        }, g === 'all' ? '전체' : GENRE_LABEL[g]),
+      ),
+    );
+    const shown = list.filter((p) => filter === 'all' || p.genre === filter);
+    listEl.replaceChildren(
+      ...shown.map((p) =>
+        h('li', {},
+          h('a', { href: `#/p/${p.id}` },
+            h('span', { class: 'tag' }, GENRE_LABEL[p.genre]),
+            h('strong', {}, p.title),
+            h('span', { class: 'muted' }, `${p.level} · ${p.wordCount}단어 · ${p.topic}`),
+          ),
+        ),
+      ),
+    );
+  };
+  draw();
+  root.append(header, h('p', { class: 'muted' }, 'Part 7 글 종류별로 골라 읽어요. 모르는 단어는 눌러 보세요.'), chips, listEl);
 }

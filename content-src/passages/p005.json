@@ -1,0 +1,65 @@
+{
+  "source": "직접 작성 (2026-12-18)",
+  "license": "own",
+  "id": "p005",
+  "title": "Running late",
+  "level": "A2",
+  "genre": "chat",
+  "topic": "회의 일정 문자",
+  "sentences": [
+    {
+      "text": "Tom (9:02): Hi Jenny, are you coming to the client meeting at 10?",
+      "ko": "톰 (9:02): 안녕 제니, 10시 고객 회의에 올 거예요?",
+      "words": [
+        {
+          "text": "client",
+          "sense": "client.n.1"
+        }
+      ]
+    },
+    {
+      "text": "Jenny (9:04): Yes, but my train is running late.",
+      "ko": "제니 (9:04): 네, 그런데 기차가 늦어지고 있어요.",
+      "words": []
+    },
+    {
+      "text": "Jenny (9:04): Could you start without me?",
+      "ko": "제니 (9:04): 저 없이 먼저 시작해 줄 수 있어요?",
+      "words": []
+    },
+    {
+      "text": "Tom (9:05): Sure. I'll send you the documents now.",
+      "ko": "톰 (9:05): 그럼요. 지금 서류 보내 줄게요.",
+      "words": [
+        {
+          "text": "documents",
+          "sense": "document.n.1"
+        }
+      ]
+    },
+    {
+      "text": "Jenny (9:06): Thanks. I should arrive by 10:20.",
+      "ko": "제니 (9:06): 고마워요. 10시 20분까지는 도착할 거예요.",
+      "words": [
+        {
+          "text": "arrive",
+          "sense": "arrive.v.1"
+        }
+      ]
+    },
+    {
+      "text": "Tom (9:07): No problem. The client is available until noon.",
+      "ko": "톰 (9:07): 괜찮아요. 고객이 정오까지 시간이 돼요.",
+      "words": [
+        {
+          "text": "client",
+          "sense": "client.n.1"
+        },
+        {
+          "text": "available",
+          "sense": "available.adj.1"
+        }
+      ]
+    }
+  ]
+}

@@ -148,11 +148,14 @@ export interface Attempt {
   at: string;
 }
 
+/** 글에서 단어를 한 번 누른 기록. 뜻이 미리 짝지어진 자리면 senseId가 있다. */
 export interface LookupLog {
   id: string;
   userId: string;
-  senseId: string;
+  word: string; // 누른 글자 그대로 (예: "shipped")
+  senseId?: string;
   passageId: string;
+  sentenceNo: number;
   at: string;
 }
 

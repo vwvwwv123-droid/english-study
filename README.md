@@ -6,7 +6,7 @@ tags: [project, 영어공부]
 
 글을 읽다가 모르는 단어를 누르면 뜻이 나오고, 그 단어를 담아 두었다가 퀴즈로 복습하고, 토익·아이엘츠에서 그 단어가 어떤 식으로 나오는지까지 보는 영어 공부 앱.
 
-상태: **M1 뼈대 완료** (2026-12-18) · 다음 M2 읽기
+상태: **M2 읽기 (로컬 완료)** (2026-12-18) · 다음 M3 복습
 
 - 앱 주소: https://vwvwwv123-droid.github.io/english-study/
 - 저장소: https://github.com/vwvwwv123-droid/english-study (공개, 이 폴더만 올라감) · 기록: [[log/2026-12-18_영어공부]] · 설계: [[영어공부/docs/설계]]
@@ -25,6 +25,7 @@ tags: [project, 영어공부]
 | `npm run dev` | 콘텐츠 검사 후 개발 서버 실행 → 브라우저에서 주소 열기 |
 | `npm test` | 자동 테스트 (공부 규칙·콘텐츠 검사) |
 | `npm run content` | `content-src/` 검사 → `public/content/*.json` 생성. 오류가 있으면 실패 |
+| `npm run e2e` | 빌드 후 실제 브라우저로 화면 흐름 확인 (처음 한 번 `npx playwright install chromium`) |
 | `npm run build` | 콘텐츠 검사 + 타입 검사 + 배포용 파일(`dist/`) 만들기 |
 
 ### 배포
@@ -49,7 +50,8 @@ git branch -D english-deploy
 | `src/domain/` | 공부 규칙. 화면·저장을 모른다. 테스트는 같은 폴더의 `*.test.ts` |
 | `src/domain/types.ts` | 데이터 모델 (설계 4장을 코드로 옮김) |
 | `src/ui/` | 화면 |
-| `src/store/` | 저장 (M2에서 만든다) |
+| `src/store/` | 저장: 기기 DB(IndexedDB), 콘텐츠 불러오기 |
+| `e2e/` | 화면 흐름 테스트 (Playwright) |
 | `content-src/` | 콘텐츠 원본. 사람이 쓰는 곳 |
 | `scripts/` | 콘텐츠 검사·생성 스크립트 |
 | `public/content/`, `dist/` | 자동 생성. git에 올리지 않음 |

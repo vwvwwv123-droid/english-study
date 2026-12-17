@@ -1,0 +1,83 @@
+{
+  "source": "직접 작성 (2026-12-18)",
+  "license": "own",
+  "id": "p004",
+  "title": "Local Bakery Expands",
+  "level": "B1",
+  "genre": "article",
+  "topic": "지역 업체 소식",
+  "sentences": [
+    {
+      "text": "Sunny Bakery, a popular local business, will open a second location next month.",
+      "ko": "인기 있는 지역 업체인 써니 베이커리가 다음 달 두 번째 지점을 엽니다.",
+      "chunks": [
+        "Sunny Bakery, / a popular local business, / will open / a second location / next month."
+      ],
+      "words": [
+        {
+          "text": "local",
+          "sense": "local.adj.1"
+        },
+        {
+          "text": "location",
+          "sense": "location.n.1"
+        }
+      ]
+    },
+    {
+      "text": "The owner, Maria Lopez, started the business ten years ago.",
+      "ko": "주인 마리아 로페즈는 10년 전에 가게를 시작했습니다.",
+      "words": [
+        {
+          "text": "owner",
+          "sense": "owner.n.1"
+        }
+      ]
+    },
+    {
+      "text": "Since then, sales have increased every year.",
+      "ko": "그 뒤로 매출이 해마다 늘었습니다.",
+      "words": [
+        {
+          "text": "sales",
+          "sense": "sale.n.2"
+        },
+        {
+          "text": "increased",
+          "sense": "increase.v.1"
+        }
+      ]
+    },
+    {
+      "text": "The new store will hire fifteen employees.",
+      "ko": "새 가게는 직원 15명을 고용할 예정입니다.",
+      "words": [
+        {
+          "text": "hire",
+          "sense": "hire.v.1"
+        },
+        {
+          "text": "employees",
+          "sense": "employee.n.1"
+        }
+      ]
+    },
+    {
+      "text": "Ms. Lopez said she plans to expand the menu as well.",
+      "ko": "로페즈 씨는 메뉴도 늘릴 계획이라고 말했습니다.",
+      "chunks": [
+        "Ms. Lopez said / she plans to expand the menu / as well."
+      ],
+      "words": [
+        {
+          "text": "plans",
+          "sense": "plan.v.1"
+        },
+        {
+          "text": "expand",
+          "sense": "expand.v.1"
+        }
+      ]
+    }
+  ]
+}

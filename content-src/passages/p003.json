@@ -1,0 +1,84 @@
+{
+  "source": "직접 작성 (2026-12-18)",
+  "license": "own",
+  "id": "p003",
+  "title": "Spring Sale at Green Home",
+  "level": "A2",
+  "genre": "ad",
+  "topic": "가구점 할인 광고",
+  "sentences": [
+    {
+      "text": "Green Home is having its biggest sale of the year!",
+      "ko": "그린 홈이 올해 가장 큰 할인 행사를 엽니다!",
+      "words": [
+        {
+          "text": "sale",
+          "sense": "sale.n.1"
+        }
+      ]
+    },
+    {
+      "text": "All furniture is 30 percent off until April 30.",
+      "ko": "모든 가구를 4월 30일까지 30% 할인합니다.",
+      "words": [
+        {
+          "text": "furniture",
+          "sense": "furniture.n.1"
+        }
+      ]
+    },
+    {
+      "text": "Customers who spend more than $200 will receive free delivery.",
+      "ko": "200달러 넘게 구매하는 고객은 무료 배송을 받습니다.",
+      "chunks": [
+        "Customers / who spend more than $200 / will receive / free delivery."
+      ],
+      "words": [
+        {
+          "text": "Customers",
+          "sense": "customer.n.1"
+        },
+        {
+          "text": "receive",
+          "sense": "receive.v.1"
+        },
+        {
+          "text": "delivery",
+          "sense": "delivery.n.1"
+        }
+      ]
+    },
+    {
+      "text": "Visit our store on Main Street or order online on our website.",
+      "ko": "메인 스트리트 매장을 방문하거나 웹사이트에서 온라인으로 주문하세요.",
+      "words": [
+        {
+          "text": "order",
+          "sense": "order.v.1"
+        },
+        {
+          "text": "website",
+          "sense": "website.n.1"
+        }
+      ]
+    },
+    {
+      "text": "This offer cannot be combined with other discounts.",
+      "ko": "이 혜택은 다른 할인과 함께 적용되지 않습니다.",
+      "words": [
+        {
+          "text": "offer",
+          "sense": "offer.n.1"
+        },
+        {
+          "text": "combined",
+          "sense": "combine.v.1"
+        },
+        {
+          "text": "discounts",
+          "sense": "discount.n.1"
+        }
+      ]
+    }
+  ]
+}

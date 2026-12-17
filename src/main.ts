@@ -1,6 +1,6 @@
-// 앱 시작점. 지금(M1)은 콘텐츠가 제대로 실리는지만 보여 주는 빈 화면.
+// 앱 시작점
 import './ui/style.css';
-import { renderHome } from './ui/home';
+import { startApp } from './ui/app';
 
 const root = document.querySelector<HTMLDivElement>('#app');
-if (root) void renderHome(root);
+if (root) void startApp(root);
