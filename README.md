@@ -6,7 +6,10 @@ tags: [project, 영어공부]
 
 글을 읽다가 모르는 단어를 누르면 뜻이 나오고, 그 단어를 담아 두었다가 퀴즈로 복습하고, 토익·아이엘츠에서 그 단어가 어떤 식으로 나오는지까지 보는 영어 공부 앱.
 
-상태: **M1 뼈대 (로컬 완료, 배포 전)** · 기록: [[log/2026-12-18_영어공부]] · 설계: [[영어공부/docs/설계]]
+상태: **M1 뼈대 완료** (2026-12-18) · 다음 M2 읽기
+
+- 앱 주소: https://vwvwwv123-droid.github.io/english-study/
+- 저장소: https://github.com/vwvwwv123-droid/english-study (공개, 이 폴더만 올라감) · 기록: [[log/2026-12-18_영어공부]] · 설계: [[영어공부/docs/설계]]
 
 ## 이번 프로젝트의 목표
 
@@ -23,6 +26,21 @@ tags: [project, 영어공부]
 | `npm test` | 자동 테스트 (공부 규칙·콘텐츠 검사) |
 | `npm run content` | `content-src/` 검사 → `public/content/*.json` 생성. 오류가 있으면 실패 |
 | `npm run build` | 콘텐츠 검사 + 타입 검사 + 배포용 파일(`dist/`) 만들기 |
+
+### 배포
+
+이 폴더는 vault 저장소 안에 있고, **이 폴더만** 떼어 공개 저장소 main에 올린다. main에 올라가면 GitHub Actions(`.github/workflows/deploy.yml`)가 테스트 → 콘텐츠 검사·빌드 → Pages 배포를 한다. 1~2분 뒤 앱 주소에 반영.
+
+vault 폴더(`challenge`)에서, 커밋한 뒤:
+
+```
+git -c core.quotepath=false subtree split --prefix=영어공부 -b english-deploy
+git push https://vwvwwv123-droid@github.com/vwvwwv123-droid/english-study.git english-deploy:main
+git branch -D english-deploy
+```
+
+- `-c core.quotepath=false`를 빼면 한글 폴더 이름 때문에 실패한다 → [[영어공부/docs/문제해결/2026-12-18_subtree-한글폴더]]
+- 공개 저장소다. 비밀번호·키·개인 정보를 이 폴더에 넣지 않는다.
 
 ### 폴더
 
