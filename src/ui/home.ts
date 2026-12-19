@@ -1,18 +1,25 @@
 import { GENRE_LABEL } from '../domain/labels';
 import type { Genre } from '../domain/types';
+import { dueCards } from '../domain/review';
+import { DEFAULT_DAILY } from '../domain/settings';
 import { loadPassageList } from '../store/content';
 import { LOCAL_USER_ID } from '../store/user';
 import type { AppContext } from './app';
 import { h } from './dom';
+import { loadCards } from './review';
 
 let filter: Genre | 'all' = 'all';
 
 export async function renderHome(root: HTMLElement, ctx: AppContext): Promise<void> {
   const [list, words] = await Promise.all([loadPassageList(), ctx.db.listUserWords(LOCAL_USER_ID)]);
+  const due = dueCards(await loadCards(ctx, words), new Date(), DEFAULT_DAILY.dailyReviews).length;
 
   const header = h('header', { class: 'top' },
     h('h1', {}, '영어공부'),
-    h('a', { class: 'btn', href: '#/words' }, `내 단어장 ${words.length}`),
+    h('div', { class: 'row' },
+      h('a', { class: 'btn' + (due > 0 ? ' primary' : ''), href: '#/review' }, `복습 ${due}`),
+      h('a', { class: 'btn', href: '#/words' }, `내 단어장 ${words.length}`),
+    ),
   );
 
   const genres = Object.keys(GENRE_LABEL) as Genre[];

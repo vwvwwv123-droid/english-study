@@ -28,6 +28,11 @@ export class Dictionary {
     return this.lexemes.get(id);
   }
 
+  /** 모든 뜻 (뜻 고르기 퀴즈의 다른 보기용) */
+  allSenses(): Sense[] {
+    return [...this.senses.values()];
+  }
+
   sensesOf(lexemeId: string): Sense[] {
     return this.sensesByLexeme.get(lexemeId) ?? [];
   }

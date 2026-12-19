@@ -54,3 +54,19 @@ a { color: var(--accent); }
 .hint { display: grid; gap: 6px; }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #24292f; color: #fff;
   padding: 8px 16px; border-radius: 999px; z-index: 20; font-size: .95rem; }
+/* 복습 (M3) */
+.quiz { display: grid; gap: 12px; }
+.q-word { font-size: 2rem; }
+.choices { display: grid; gap: 8px; }
+.choice { text-align: left; padding: 12px; }
+.choice.right { border-color: var(--saved); background: #dafbe1; opacity: 1; }
+.choice.wrong { border-color: #cf222e; background: #ffebe9; opacity: 1; }
+.blank-sent { font-size: 1.2rem; line-height: 1.8; margin: 0; }
+.gap { color: var(--accent); font-weight: bold; }
+.blank-form { display: flex; gap: 8px; }
+.blank-form input { flex: 1; padding: 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+.feedback { padding: 12px; border-radius: 10px; display: grid; gap: 6px; }
+.feedback.ok { background: #dafbe1; }
+.feedback.no { background: #ffebe9; }
+.rates { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+.rate { display: grid; gap: 2px; justify-items: center; }

@@ -2,6 +2,7 @@
 import { openLocalDb, type LocalDb } from '../store/local-db';
 import { renderHome } from './home';
 import { renderReader } from './reader';
+import { renderReview } from './review';
 import { renderWords } from './words';
 
 export interface AppContext {
@@ -27,6 +28,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
       const m = hash.match(/^\/p\/([\w-]+)$/);
       if (m) await renderReader(root, ctx, m[1]!);
       else if (hash === '/words') await renderWords(root, ctx);
+      else if (hash === '/review') await renderReview(root, ctx);
       else await renderHome(root, ctx);
     } catch (e) {
       root.textContent = '화면을 여는 중 문제가 생겼습니다: ' + (e instanceof Error ? e.message : String(e));

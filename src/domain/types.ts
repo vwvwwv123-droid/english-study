@@ -119,6 +119,7 @@ export interface Card {
   due: string;
   reps: number;
   lapses: number;
+  lastReviewedAt?: string; // 마지막 복습 시각. FSRS가 지난 날 수를 계산할 때 쓴다
 }
 
 export type Rating = 1 | 2 | 3 | 4; // 몰라요 / 어려움 / 알아요 / 쉬움
