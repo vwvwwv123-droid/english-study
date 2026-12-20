@@ -5,7 +5,7 @@ import type { Question, WrongCause } from '../domain/types';
 import { loadDictionary, loadPart5 } from '../store/content';
 import { LOCAL_USER_ID, newId } from '../store/user';
 import type { AppContext } from './app';
-import { h, toast } from './dom';
+import { h, iconLink, toast } from './dom';
 import { loadToday, nextStepButton } from './today';
 
 const CAUSES = Object.keys(CAUSE_LABEL) as WrongCause[];
@@ -18,10 +18,10 @@ export async function renderPart5(root: HTMLElement, ctx: AppContext): Promise<v
     : pickQuestions(part5.questions, attempts, ctx.query.has('today') ? today.part5Left : today.settings.dailyPart5 || 10);
   const points = new Map(part5.examPoints.map((e) => [e.id, e]));
 
-  const progress = h('span', { class: 'muted' });
-  const stage = h('section', { class: 'quiz' });
+  const progress = h('span', { class: 'muted num small' });
+  const stage = h('section', { class: 'quiz part5' });
   root.append(
-    h('header', { class: 'top' }, h('a', { class: 'btn small', href: '#/' }, '← 홈'), h('h1', {}, cause ? '오답 다시 풀기' : 'Part 5'), progress),
+    h('header', { class: 'top' }, iconLink('close', '그만하기', '#/'), h('h1', {}, cause ? '오답 다시 풀기' : 'Part 5 · 품사 자리'), progress),
     stage,
   );
   if (queue.length === 0) {
@@ -47,6 +47,7 @@ export async function renderPart5(root: HTMLElement, ctx: AppContext): Promise<v
     }
     const started = performance.now();
     const [before, after] = q.stem.split('_____');
+    const gap = h('span', { class: 'gap' }, '_____');
     const save = async (chosen: number, c?: WrongCause): Promise<boolean> => {
       try {
         await ctx.db.addAttempt(attemptOf(q, chosen, performance.now() - started, new Date(), newId(), LOCAL_USER_ID, c));
@@ -63,16 +64,19 @@ export async function renderPart5(root: HTMLElement, ctx: AppContext): Promise<v
       choices[q.answer]!.classList.add('right');
       const ok = k === q.answer;
       if (!ok) choices[k]!.classList.add('wrong');
+      gap.textContent = q.choices[q.answer]!;
+      gap.classList.add('done');
       const ep = 'examPointId' in q.target ? points.get(q.target.examPointId) : undefined;
       const family = ep ? dict.familyOf(ep.lexemeId) : [];
+      const answerIds = new Set(dict.lookup(q.choices[q.answer]!).map((x) => x.lexeme.id));
       stage.append(
-        h('div', { class: 'feedback ' + (ok ? 'ok' : 'no') },
-          h('strong', {}, ok ? '정답!' : '아쉬워요'),
-          h('p', { class: 'ex' }, before, h('strong', {}, q.choices[q.answer]!), after),
-          h('p', {}, q.explanation),
+        h('section', { class: 'explain' },
+          h('div', { class: 'verdict ' + (ok ? 'ok' : 'no') }, ok ? '정답!' : '아쉬워요'),
+          h('div', {}, q.explanation),
           family.length
-            ? h('table', { class: 'family' }, h('caption', {}, '단어 가족'),
-                ...family.map((l) => h('tr', {}, h('td', {}, h('strong', {}, l.lemma)), h('td', { class: 'muted' }, POS_LABEL[l.pos]), h('td', {}, dict.sensesOf(l.id)[0]?.ko ?? ''))))
+            ? h('div', { class: 'family', role: 'group', 'aria-label': '단어 가족' },
+                ...family.map((l) => h('div', { class: answerIds.has(l.id) ? 'on' : '' },
+                  h('small', {}, POS_LABEL[l.pos]), h('b', {}, l.lemma), h('div', { class: 'ko' }, dict.sensesOf(l.id)[0]?.ko ?? ''))))
             : null,
         ),
       );
@@ -85,7 +89,7 @@ export async function renderPart5(root: HTMLElement, ctx: AppContext): Promise<v
       } else {
         // 원인을 골라야 기록된다 (D3: 기록은 나중에 고치지 않으므로 한 번에 저장)
         stage.append(
-          h('p', { class: 'muted' }, '왜 틀렸나요?'),
+          h('div', {}, h('strong', {}, '왜 틀렸나요? '), h('span', { class: 'muted small' }, '골라야 다음 문제로')),
           h('div', { class: 'causes' },
             ...CAUSES.map((c) => h('button', { class: 'btn', onclick: async (e) => {
               (e.currentTarget as HTMLButtonElement).disabled = true;
@@ -95,10 +99,10 @@ export async function renderPart5(root: HTMLElement, ctx: AppContext): Promise<v
       }
     };
     const choices = q.choices.map((c, k) =>
-      h('button', { class: 'btn choice', onclick: () => void choose(k) }, `(${'ABCD'[k] ?? k + 1}) ${c}`));
+      h('button', { class: 'choice', onclick: () => void choose(k) }, h('span', { class: 'letter' }, `(${'ABCD'[k] ?? k + 1})`), c));
     stage.replaceChildren(
-      h('p', { class: 'muted' }, '빈칸에 알맞은 말을 고르세요'),
-      h('p', { class: 'blank-sent' }, before, h('span', { class: 'gap' }, '_____'), after),
+      h('p', { class: 'muted small', style: 'margin: 0' }, '빈칸에 알맞은 말을 고르세요'),
+      h('p', { class: 'blank-sent' }, before, gap, after),
       h('div', { class: 'choices' }, ...choices),
     );
   };

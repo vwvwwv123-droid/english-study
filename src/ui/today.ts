@@ -6,7 +6,7 @@ import type { Settings } from '../domain/types';
 import { loadPassageList, type PassageMeta } from '../store/content';
 import { LOCAL_USER_ID, nowIso } from '../store/user';
 import type { AppContext } from './app';
-import { h } from './dom';
+import { h, icon, iconLink } from './dom';
 import { loadCards } from './review';
 
 const STEP_LABEL: Record<StepKey, string> = { review: '복습', passage: '새 글 읽기', part5: 'Part 5 문제' };
@@ -73,23 +73,42 @@ export function nextStepButton(ctx: AppContext): HTMLElement | null {
   return ctx.query.has('today') ? h('a', { class: 'btn primary', href: '#/today/next' }, '다음 단계 →') : null;
 }
 
-export async function renderToday(root: HTMLElement, ctx: AppContext): Promise<void> {
-  const s = await loadToday(ctx);
+const STEP_SUB: Record<StepKey, (s: TodayState, st: TodayStep) => string> = {
+  review: (_s, st) => (st.goal === 0 ? '복습할 단어 없음' : st.complete ? `${st.done}장 끝` : `오늘 ${st.goal}장`),
+  passage: (s) => (s.passage ? s.passage.title : '읽을 글 없음'),
+  part5: (_s, st) => `품사 자리 ${st.goal}문제`,
+};
+
+/** 3단계 목록 (홈과 오늘 할 일 화면이 같이 쓴다) */
+export function stepList(s: TodayState): HTMLElement {
   const next = nextStep(s.steps);
-  root.append(
-    h('header', { class: 'top' }, h('a', { class: 'btn small', href: '#/' }, '← 홈'), h('h1', {}, '오늘 할 일'), h('a', { class: 'btn small', href: '#/settings' }, '목표량')),
-    h('ol', { class: 'steps' },
-      ...s.steps.map((st) =>
-        h('li', { class: st.complete ? 'done' : st.key === next ? 'now' : '' },
-          h('span', { class: 'mark' }, st.complete ? '✓' : ''),
-          h('strong', {}, STEP_LABEL[st.key]),
-          h('span', { class: 'muted' }, st.key === 'review' && st.goal === 0 ? '복습할 단어 없음' : `${st.done} / ${st.goal}`),
-          st.key === 'passage' && !st.complete && s.passage ? h('span', { class: 'muted small' }, s.passage.title) : null,
-        ),
+  return h('ol', { class: 'steps' },
+    ...s.steps.map((st) =>
+      h('li', { class: st.complete ? 'done' : st.key === next ? 'now' : '' },
+        h('span', { class: 'mark' }, st.complete ? icon('check', 16) : ''),
+        h('span', { class: 'txt' }, h('strong', {}, STEP_LABEL[st.key]), h('span', {}, STEP_SUB[st.key](s, st))),
+        h('span', { class: 'cnt' }, st.key === 'review' && st.goal === 0 ? '' : `${st.done}/${st.goal}`),
       ),
     ),
-    next
-      ? h('a', { class: 'btn primary big', href: stepHref(next, s) }, s.steps.some((st) => st.done > 0) ? '이어서 하기' : '시작하기')
-      : h('div', { class: 'feedback ok' }, h('strong', {}, '오늘 할 일 끝 🎉'), h('span', {}, '내일 또 만나요.')),
+  );
+}
+
+export function nextButton(s: TodayState): HTMLElement {
+  const next = nextStep(s.steps);
+  if (!next) return h('div', { class: 'btn hi big', role: 'status' }, '오늘 할 일 끝 🎉');
+  return h('a', { class: 'btn hi big', href: stepHref(next, s) },
+    s.steps.some((st) => st.done > 0) ? '이어서 하기' : '시작하기', icon('arrow', 20));
+}
+
+export async function renderToday(root: HTMLElement, ctx: AppContext): Promise<void> {
+  const s = await loadToday(ctx);
+  const doneCount = s.steps.filter((st) => st.complete).length;
+  root.append(
+    h('header', { class: 'top' }, iconLink('back', '홈으로', '#/'), h('h1', {}, '오늘 할 일'), h('a', { class: 'btn small', href: '#/settings' }, '목표량')),
+    h('section', { class: 'today-card' },
+      h('div', { class: 'head' }, h('span', {}, '복습 → 새 글 → Part 5'), h('span', {}, `${doneCount} / 3 완료`)),
+      stepList(s),
+      nextButton(s),
+    ),
   );
 }

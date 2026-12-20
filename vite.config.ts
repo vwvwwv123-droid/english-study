@@ -18,7 +18,7 @@ export default defineConfig({
       },
       workbox: {
         // 앱 파일과 콘텐츠(JSON)를 미리 받아 두어 오프라인에서도 열린다 (N1)
-        globPatterns: ['**/*.{js,css,html,svg,json}'],
+        globPatterns: ['**/*.{js,css,html,svg,json,woff2}'],
       },
     }),
   ],

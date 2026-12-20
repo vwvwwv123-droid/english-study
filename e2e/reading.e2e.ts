@@ -4,7 +4,8 @@ test('글을 읽고, 단어를 눌러 담고, 단어장에서 본다', async ({ 
   await page.goto('./');
   await expect(page.getByRole('link', { name: /내 단어장 0/ })).toBeVisible();
 
-  // 글 종류로 거르기
+  // 읽기 탭 → 글 종류로 거르기
+  await page.getByRole('navigation', { name: '하단 메뉴' }).getByRole('link', { name: '읽기' }).click();
   await page.getByRole('button', { name: '광고' }).click();
   await expect(page.locator('.passages li')).toHaveCount(1);
   await page.getByText('Spring Sale at Green Home').click();

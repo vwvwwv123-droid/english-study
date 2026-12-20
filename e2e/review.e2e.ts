@@ -4,6 +4,7 @@ test('담은 단어를 퀴즈로 복습하고, 다음 날짜가 정해진다', a
   // 단어 하나 담기 (광고 글의 order = 주문하다)
   await page.goto('./');
   await expect(page.getByRole('link', { name: '복습 0' })).toBeVisible();
+  await page.goto('./#/read');
   await page.getByRole('button', { name: '광고' }).click();
   await page.getByText('Spring Sale at Green Home').click();
   await page.locator('button.w', { hasText: /^order$/ }).click();

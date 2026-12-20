@@ -7,7 +7,7 @@ import { displayOf } from '../domain/wordbook';
 import { loadDictionary, loadPassage } from '../store/content';
 import { LOCAL_USER_ID, newId, nowIso } from '../store/user';
 import type { AppContext } from './app';
-import { h, speak, toast } from './dom';
+import { h, icon, iconLink, speak, toast } from './dom';
 import { loadToday, nextStepButton } from './today';
 
 const RATING_LABEL: Record<Rating, string> = { 1: '몰라요', 2: '어려움', 3: '알아요', 4: '쉬움' };
@@ -28,9 +28,10 @@ export async function renderReview(root: HTMLElement, ctx: AppContext): Promise<
   const wordById = new Map(words.map((w) => [w.id, w]));
   const others = [...dict.allSenses().map((s) => s.ko), ...words.flatMap((w) => (w.customKo ? [w.customKo] : []))];
 
-  const progress = h('span', { class: 'muted' });
+  const progress = h('span', { class: 'muted num small' });
+  const bar = h('i', { style: 'width: 0%' });
   const stage = h('section', { class: 'quiz' });
-  root.append(h('header', { class: 'top' }, h('a', { class: 'btn small', href: '#/' }, '← 목록'), h('h1', {}, '복습'), progress), stage);
+  root.append(h('header', { class: 'top' }, iconLink('close', '그만하기', '#/'), h('div', { class: 'progress', 'aria-hidden': 'true' }, bar), progress), stage);
 
   if (queue.length === 0) {
     const next = cards.map((c) => c.due).sort()[0];
@@ -56,12 +57,13 @@ export async function renderReview(root: HTMLElement, ctx: AppContext): Promise<
   let done = 0;
   const show = async () => {
     progress.textContent = `${Math.min(i + 1, queue.length)} / ${queue.length}`;
+    bar.style.width = `${Math.round((i / Math.max(1, queue.length)) * 100)}%`;
     const card = queue[i];
     if (!card) {
       stage.replaceChildren(
         h('h2', {}, '오늘 복습 끝 🎉'),
         h('p', {}, `${done}개 복습했어요. 몰라요를 누른 단어는 10분 뒤에 다시 나와요.`),
-        nextStepButton(ctx) ?? h('a', { class: 'btn primary', href: '#/' }, '목록으로'),
+        nextStepButton(ctx) ?? h('a', { class: 'btn primary', href: '#/' }, '홈으로'),
       );
       return;
     }
@@ -90,12 +92,12 @@ export async function renderReview(root: HTMLElement, ctx: AppContext): Promise<
         await show();
       };
       const btn = (r: Rating, primary = false) =>
-        h('button', { class: 'btn rate' + (primary ? ' primary' : ''), onclick: () => void rate(r) },
+        h('button', { class: 'rate' + (primary ? ' primary' : ''), onclick: () => void rate(r) },
           h('strong', {}, RATING_LABEL[r]), h('span', { class: 'small' }, intervalLabel(p[r].days)));
       stage.append(
         h('div', { class: 'feedback ' + (correct ? 'ok' : 'no') },
-          h('strong', {}, correct ? '정답!' : '아쉬워요'),
-          h('div', { class: 'row' }, h('strong', {}, en), h('span', {}, ko), h('button', { class: 'btn small', 'aria-label': '발음 듣기', onclick: () => speak(en) }, '🔊')),
+          h('div', { class: 'row' }, h('strong', {}, correct ? '정답!' : '아쉬워요'), h('span', { class: 'muted small' }, correct ? '얼마나 쉽게 떠올렸나요?' : '10분 뒤에 다시 나와요')),
+          h('div', { class: 'row' }, h('strong', { class: 'en' }, en), h('span', {}, ko), h('span', { class: 'grow' }), h('button', { class: 'btn round', 'aria-label': '발음 듣기', onclick: () => speak(en) }, icon('sound', 20))),
           sent ? h('div', { class: 'ex' }, sent.text) : null,
         ),
         // 틀리면 몰라요로 기록. 맞히면 얼마나 쉽게 떠올렸는지 고른다
@@ -105,7 +107,7 @@ export async function renderReview(root: HTMLElement, ctx: AppContext): Promise<
 
     if (quiz.type === 'meaning') {
       const choices = quiz.choices.map((c, k) =>
-        h('button', { class: 'btn choice', onclick: () => {
+        h('button', { class: 'choice', onclick: () => {
           for (const b of choices) b.disabled = true;
           choices[quiz.answer]!.classList.add('right');
           if (k !== quiz.answer) choices[k]!.classList.add('wrong');
@@ -113,8 +115,8 @@ export async function renderReview(root: HTMLElement, ctx: AppContext): Promise<
         } }, c));
       stage.replaceChildren(
         h('p', { class: 'muted' }, '뜻을 고르세요'),
-        h('div', { class: 'row' }, h('h2', { class: 'q-word' }, en), h('button', { class: 'btn small', 'aria-label': '발음 듣기', onclick: () => speak(en) }, '🔊')),
-        ...(sent ? [h('p', { class: 'ex' }, sent.text)] : []),
+        h('div', { class: 'row' }, h('h2', { class: 'q-word' }, en), h('button', { class: 'btn round', 'aria-label': '발음 듣기', onclick: () => speak(en) }, icon('sound', 20))),
+        ...(sent ? [h('p', { class: 'src-sent' }, sent.text)] : []),
         h('div', { class: 'choices' }, ...choices),
       );
     } else {
@@ -130,7 +132,7 @@ export async function renderReview(root: HTMLElement, ctx: AppContext): Promise<
       } }, input, submit);
       stage.replaceChildren(
         h('p', { class: 'muted' }, `빈칸에 들어갈 단어를 쓰세요 (뜻: ${ko})`),
-        h('p', { class: 'blank-sent' }, quiz.before, h('span', { class: 'gap' }, '_____'), quiz.after),
+        h('p', { class: 'blank-sent src-sent' }, quiz.before, h('span', { class: 'gap' }, '_____'), quiz.after),
         form,
       );
       input.focus();

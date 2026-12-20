@@ -23,11 +23,12 @@ test('목표 설정 → 홈에 목표와 D-day', async ({ page }) => {
   await page.getByLabel('목표 점수').fill('800');
   await page.getByLabel('시험 날짜').fill('2027-03-21');
   await page.getByRole('button', { name: '저장' }).click();
-  await expect(page.locator('.goal')).toHaveText('목표 800점 · D-90');
+  await expect(page.locator('.goal-score')).toHaveText('800점');
+  await expect(page.locator('.dday')).toHaveText('D-90');
 
   // 새로고침해도 남는다
   await page.reload();
-  await expect(page.locator('.goal')).toHaveText('목표 800점 · D-90');
+  await expect(page.locator('.dday')).toHaveText('D-90');
 });
 
 test('오늘 할 일: 새 글 → Part 5 → 끝, 틀린 문제는 오답 노트로', async ({ page }) => {
@@ -56,10 +57,13 @@ test('오늘 할 일: 새 글 → Part 5 → 끝, 틀린 문제는 오답 노트
   const firstStem = (await page.locator('.blank-sent').textContent())!;
   await page.locator('.choice').nth((a1 + 1) % 4).click();
   await expect(page.getByText('아쉬워요')).toBeVisible();
-  await expect(page.locator('.family')).toContainText('단어 가족');
+  await expect(page.locator('.family > div')).not.toHaveCount(0);
+  await expect(page.locator('.family > div.on')).toHaveCount(1);
   await page.getByRole('button', { name: '해석이 안 돼서' }).click();
 
   // 둘째 문제: 맞히기
+  // 다음 문제: 빈칸이 다시 비어 있다
+  await expect(page.locator('.blank-sent .gap')).toHaveText('_____');
   await expect(page.locator('.blank-sent')).not.toHaveText(firstStem);
   await page.locator('.choice').nth(await answerOf(page, questions)).click();
   await expect(page.getByText('정답!')).toBeVisible();

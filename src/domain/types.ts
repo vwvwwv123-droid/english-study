@@ -172,6 +172,8 @@ export interface ReadingLog {
 
 /** 설정. 사용자 한 명당 하나 (D12). */
 export interface Settings {
+  /** 영어 글씨체, 화면 영역별 (D15). 비우면 기본값 */
+  fonts?: Partial<Record<'reading' | 'word' | 'question', 'exam' | 'source-serif' | 'literata' | 'inter' | 'atkinson'>>;
   userId: string;
   targetScore?: number; // 10~990, 5점 단위
   targetDate?: string; // YYYY-MM-DD

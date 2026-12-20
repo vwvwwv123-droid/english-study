@@ -1,3 +1,4 @@
+import { isFontId } from './fonts';
 import type { Settings } from './types';
 
 export const DEFAULT_DAILY = { dailyReviews: 50, dailyPassages: 1, dailyPart5: 10 } as const;
@@ -17,6 +18,9 @@ export function validateSettings(s: Settings): string[] {
   }
   if (s.targetDate !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(s.targetDate)) {
     errors.push('시험 날짜는 YYYY-MM-DD');
+  }
+  for (const [area, id] of Object.entries(s.fonts ?? {})) {
+    if (!isFontId(id)) errors.push(`글씨체가 잘못됨: ${area}`);
   }
   for (const k of ['dailyReviews', 'dailyPassages', 'dailyPart5'] as const) {
     if (!Number.isInteger(s[k]) || s[k] < 0) errors.push(k + '는 0 이상의 정수');

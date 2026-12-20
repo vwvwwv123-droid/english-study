@@ -4,7 +4,7 @@ import { customWord, displayOf, isCustomSaved, isSaved, newestFirst, wordFromSen
 import { loadDictionary, loadPassage, loadPassageList } from '../store/content';
 import { LOCAL_USER_ID, newId, nowIso } from '../store/user';
 import type { AppContext } from './app';
-import { h, speak, toast } from './dom';
+import { h, icon, speak, toast } from './dom';
 
 export async function renderWords(root: HTMLElement, ctx: AppContext): Promise<void> {
   const [dict, metas] = await Promise.all([loadDictionary(), loadPassageList()]);
@@ -37,7 +37,7 @@ export async function renderWords(root: HTMLElement, ctx: AppContext): Promise<v
       return h('li', {},
         h('div', { class: 'row' },
           h('strong', {}, en),
-          h('button', { class: 'btn small', 'aria-label': '발음 듣기', onclick: () => speak(en) }, '🔊'),
+          h('button', { class: 'btn round', 'aria-label': '발음 듣기', onclick: () => speak(en) }, icon('sound', 20)),
           h('span', { class: 'grow' }),
           h('button', { class: 'btn small danger', onclick: () => void remove(w) }, '삭제'),
         ),
@@ -96,7 +96,7 @@ export async function renderWords(root: HTMLElement, ctx: AppContext): Promise<v
   } }, enInput, koInput, h('button', { class: 'btn primary', type: 'submit' }, '담기'), hint);
 
   root.append(
-    h('header', { class: 'top' }, h('a', { class: 'btn small', href: '#/' }, '← 목록'), h('h1', {}, '내 단어장 ', countEl)),
+    h('header', { class: 'top' }, h('h1', {}, '내 단어장 ', countEl)),
     h('details', { class: 'add-box', ...(prefill ? { open: true } : {}) }, h('summary', {}, '+ 직접 입력'), form),
     listEl,
   );

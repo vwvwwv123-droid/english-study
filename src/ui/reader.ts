@@ -6,7 +6,7 @@ import { loadDictionary, loadPassage } from '../store/content';
 import { LOCAL_USER_ID, newId, nowIso } from '../store/user';
 import { nextStepButton } from './today';
 import type { AppContext } from './app';
-import { h, speak, toast } from './dom';
+import { h, icon, iconLink, speak, toast } from './dom';
 
 let showKo = false;
 
@@ -69,7 +69,7 @@ export async function renderReader(root: HTMLElement, ctx: AppContext, passageId
 
   const senseRow = (sense: Sense, s: Sentence, here: boolean) => {
     const already = isSaved(saved, sense.id);
-    const btn = h('button', { class: 'btn primary small', onclick: (e) => void saveSense(sense.id, s, e.currentTarget as HTMLButtonElement) }, already ? '담김 ✓' : '담기');
+    const btn = h('button', { class: 'btn primary', onclick: (e) => void saveSense(sense.id, s, e.currentTarget as HTMLButtonElement) }, already ? '담김 ✓' : '단어장에 담기');
     btn.disabled = already;
     return h('li', { class: here ? 'here' : '' },
       here ? h('span', { class: 'badge' }, '이 문장에서') : null,
@@ -84,10 +84,10 @@ export async function renderReader(root: HTMLElement, ctx: AppContext, passageId
     const found = here ? [{ lexeme: dict.lexeme(here.lexemeId)!, senses: dict.sensesOf(here.lexemeId) }] : dict.lookup(text);
     if (found.length === 0 || !found[0]?.lexeme) {
       return h('div', {},
-        h('h2', {}, text),
+        h('h2', { class: 'sheet-word' }, text),
         h('p', { class: 'muted' }, '앱 사전에 아직 없는 단어예요.'),
         h('div', { class: 'row' },
-          h('button', { class: 'btn', onclick: () => speak(text) }, '🔊 듣기'),
+          h('button', { class: 'btn', onclick: () => speak(text) }, icon('sound', 20), '듣기'),
           h('a', { class: 'btn primary', href: `#/words?add=${encodeURIComponent(text)}` }, '직접 입력해서 담기'),
         ),
       );
@@ -96,9 +96,10 @@ export async function renderReader(root: HTMLElement, ctx: AppContext, passageId
       ...found.map(({ lexeme, senses }) =>
         h('section', {},
           h('div', { class: 'row' },
-            h('h2', {}, lexeme.lemma),
-            h('span', { class: 'muted' }, POS_LABEL[lexeme.pos] + (lexeme.ipa ? ' · ' + lexeme.ipa : '') + ' · ' + lexeme.level),
-            h('button', { class: 'btn small', 'aria-label': '발음 듣기', onclick: () => speak(lexeme.lemma) }, '🔊'),
+            h('h2', { class: 'sheet-word' }, lexeme.lemma),
+            h('span', { class: 'muted small' }, POS_LABEL[lexeme.pos] + (lexeme.ipa ? ' · ' + lexeme.ipa : '') + ' · ' + lexeme.level),
+            h('span', { class: 'grow' }),
+            h('button', { class: 'btn round', 'aria-label': '발음 듣기', onclick: () => speak(lexeme.lemma) }, icon('sound', 20)),
           ),
           text.toLowerCase() !== lexeme.lemma ? h('p', { class: 'muted' }, `글에서는 "${text}" (기본형 ${lexeme.lemma})`) : null,
           h('ul', { class: 'senses' },
@@ -137,10 +138,11 @@ export async function renderReader(root: HTMLElement, ctx: AppContext, passageId
 
   root.append(
     h('header', { class: 'top' },
-      h('a', { class: 'btn small', href: '#/' }, '← 목록'),
+      iconLink('back', '글 목록으로', '#/read'),
+      h('span', { class: 'grow' }),
       toggle,
     ),
-    h('p', { class: 'muted' }, `${GENRE_LABEL[passage.genre]} · ${passage.level} · ${passage.wordCount}단어`),
+    h('div', { class: 'meta' }, `${GENRE_LABEL[passage.genre]} · ${passage.level} · ${passage.wordCount}단어`),
     h('h1', { class: 'title' }, passage.title),
     body,
     h('p', { class: 'muted small' }, '밑줄 단어 = 토익 핵심 단어 · 다른 단어도 누르면 사전에서 찾아요'),
@@ -153,7 +155,7 @@ function showSheet(content: HTMLElement): void {
   document.querySelector('.sheet-back')?.remove();
   const close = () => back.remove();
   const sheet = h('div', { class: 'sheet', role: 'dialog', 'aria-modal': 'true' },
-    h('button', { class: 'sheet-close', 'aria-label': '닫기', onclick: close }, '✕'),
+    h('button', { class: 'icon-btn sheet-close', 'aria-label': '닫기', onclick: close }, icon('close')),
     content,
   );
   const back = h('div', { class: 'sheet-back', onclick: (e) => { if (e.target === back) close(); } }, sheet);
