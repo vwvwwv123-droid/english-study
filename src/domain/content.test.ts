@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkDictionary, checkQuestion, compilePassage, countWords, findWord, type DictionarySource, type PassageSource } from './content';
+import { checkDictionary, checkPart5, checkQuestion, compilePassage, countWords, findWord, type DictionarySource, type PassageSource, type Part5Source } from './content';
 
 const dict: DictionarySource = {
   lexemes: [
@@ -56,5 +56,33 @@ describe('글 만들기', () => {
 describe('문제 검사', () => {
   it('정답 번호가 보기 밖이면 잡는다', () => {
     expect(checkQuestion({ id: 'q1', target: { examPointId: 'e1' }, part: 5, skill: 'pos', stem: 's', choices: ['a', 'b'], answer: 2, explanation: 'x' })).toHaveLength(1);
+  });
+});
+
+describe('Part 5 검사', () => {
+  const d: DictionarySource = {
+    lexemes: [
+      { id: 'success.n', lemma: 'success', pos: 'n', level: 'B1', tags: [] },
+      { id: 'succeed.v', lemma: 'succeed', pos: 'v', level: 'B1', tags: [] },
+      { id: 'successful.adj', lemma: 'successful', pos: 'adj', level: 'B1', tags: [] },
+      { id: 'order.n', lemma: 'order', pos: 'n', level: 'A2', tags: [] },
+    ],
+    forms: [{ form: 'succeeded', lexemeId: 'succeed.v' }],
+    senses: [],
+    families: [{ familyId: 'success', lexemeId: 'success.n' }, { familyId: 'success', lexemeId: 'succeed.v' }, { familyId: 'success', lexemeId: 'successful.adj' }],
+  };
+  const src = (choices: string[], examPointId = 'ep.success'): Part5Source => ({
+    source: '직접 작성', license: 'own',
+    examPoints: [{ id: 'ep.success', lexemeId: 'success.n', exam: 'TOEIC', part: 5, type: 'pos-slot', note: '' }],
+    questions: [{ id: 'q1', target: { examPointId }, part: 5, skill: 'pos', stem: 'The _____ of', choices, answer: 0, explanation: '명사 자리' }],
+  });
+  it('보기가 모두 단어 가족(변형 포함)이면 통과', () => {
+    expect(checkPart5(src(['success', 'succeeded', 'successful']), d)).toEqual([]);
+  });
+  it('가족이 아닌 보기를 잡는다', () => {
+    expect(checkPart5(src(['success', 'order']), d)).toHaveLength(1);
+  });
+  it('없는 출제 포인트를 잡는다', () => {
+    expect(checkPart5(src(['success', 'succeed'], 'ep.none'), d)).toHaveLength(1);
   });
 });

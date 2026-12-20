@@ -1,4 +1,4 @@
-import type { DictionarySource } from './content';
+import { familyOf, type DictionarySource } from './content';
 import { buildLemmaIndex, findLexemes, type LemmaIndex } from './lemma';
 import type { Lexeme, Sense } from './types';
 
@@ -8,6 +8,7 @@ export class Dictionary {
   private readonly lexemes: Map<string, Lexeme>;
   private readonly sensesByLexeme = new Map<string, Sense[]>();
   private readonly index: LemmaIndex;
+  private readonly families: DictionarySource['families'];
 
   constructor(src: DictionarySource) {
     this.senses = new Map(src.senses.map((s) => [s.id, s]));
@@ -18,6 +19,13 @@ export class Dictionary {
       this.sensesByLexeme.set(s.lexemeId, list);
     }
     this.index = buildLemmaIndex(src.lexemes, src.forms);
+    this.families = src.families;
+  }
+
+  /** 단어 가족 (예: success → success, succeed, successful, successfully). 사전 순서대로 */
+  familyOf(lexemeId: string): Lexeme[] {
+    const ids = familyOf(lexemeId, this.families);
+    return [...ids].map((id) => this.lexemes.get(id)).filter((l): l is Lexeme => l !== undefined);
   }
 
   sense(id: string): Sense | undefined {

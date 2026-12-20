@@ -323,6 +323,528 @@
       "tags": [
         "toeic"
       ]
+    },
+    {
+      "id": "success.n",
+      "lemma": "success",
+      "pos": "n",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "succeed.v",
+      "lemma": "succeed",
+      "pos": "v",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "successful.adj",
+      "lemma": "successful",
+      "pos": "adj",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "successfully.adv",
+      "lemma": "successfully",
+      "pos": "adv",
+      "level": "B2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "effect.n",
+      "lemma": "effect",
+      "pos": "n",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "effective.adj",
+      "lemma": "effective",
+      "pos": "adj",
+      "level": "B2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "effectively.adv",
+      "lemma": "effectively",
+      "pos": "adv",
+      "level": "B2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "effectiveness.n",
+      "lemma": "effectiveness",
+      "pos": "n",
+      "level": "C1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "decide.v",
+      "lemma": "decide",
+      "pos": "v",
+      "level": "A2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "decision.n",
+      "lemma": "decision",
+      "pos": "n",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "decisive.adj",
+      "lemma": "decisive",
+      "pos": "adj",
+      "level": "C1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "decisively.adv",
+      "lemma": "decisively",
+      "pos": "adv",
+      "level": "C1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "care.n",
+      "lemma": "care",
+      "pos": "n",
+      "level": "A2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "care.v",
+      "lemma": "care",
+      "pos": "v",
+      "level": "A2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "careful.adj",
+      "lemma": "careful",
+      "pos": "adj",
+      "level": "A2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "carefully.adv",
+      "lemma": "carefully",
+      "pos": "adv",
+      "level": "A2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "complete.v",
+      "lemma": "complete",
+      "pos": "v",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "completion.n",
+      "lemma": "completion",
+      "pos": "n",
+      "level": "B2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "completely.adv",
+      "lemma": "completely",
+      "pos": "adv",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "produce.v",
+      "lemma": "produce",
+      "pos": "v",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "productive.adj",
+      "lemma": "productive",
+      "pos": "adj",
+      "level": "B2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "productively.adv",
+      "lemma": "productively",
+      "pos": "adv",
+      "level": "C1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "productivity.n",
+      "lemma": "productivity",
+      "pos": "n",
+      "level": "C1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "expansion.n",
+      "lemma": "expansion",
+      "pos": "n",
+      "level": "B2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "expansive.adj",
+      "lemma": "expansive",
+      "pos": "adj",
+      "level": "C2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "expansively.adv",
+      "lemma": "expansively",
+      "pos": "adv",
+      "level": "C2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "respond.v",
+      "lemma": "respond",
+      "pos": "v",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "response.n",
+      "lemma": "response",
+      "pos": "n",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "responsive.adj",
+      "lemma": "responsive",
+      "pos": "adj",
+      "level": "C1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "responsively.adv",
+      "lemma": "responsively",
+      "pos": "adv",
+      "level": "C2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "attract.v",
+      "lemma": "attract",
+      "pos": "v",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "attraction.n",
+      "lemma": "attraction",
+      "pos": "n",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "attractive.adj",
+      "lemma": "attractive",
+      "pos": "adj",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "attractively.adv",
+      "lemma": "attractively",
+      "pos": "adv",
+      "level": "B2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "rely.v",
+      "lemma": "rely",
+      "pos": "v",
+      "level": "B2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "reliable.adj",
+      "lemma": "reliable",
+      "pos": "adj",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "reliably.adv",
+      "lemma": "reliably",
+      "pos": "adv",
+      "level": "C1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "reliability.n",
+      "lemma": "reliability",
+      "pos": "n",
+      "level": "C1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "efficient.adj",
+      "lemma": "efficient",
+      "pos": "adj",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "efficiently.adv",
+      "lemma": "efficiently",
+      "pos": "adv",
+      "level": "B2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "efficiency.n",
+      "lemma": "efficiency",
+      "pos": "n",
+      "level": "B2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "inefficient.adj",
+      "lemma": "inefficient",
+      "pos": "adj",
+      "level": "B2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "comprehend.v",
+      "lemma": "comprehend",
+      "pos": "v",
+      "level": "C1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "comprehension.n",
+      "lemma": "comprehension",
+      "pos": "n",
+      "level": "C1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "comprehensive.adj",
+      "lemma": "comprehensive",
+      "pos": "adj",
+      "level": "B2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "comprehensively.adv",
+      "lemma": "comprehensively",
+      "pos": "adv",
+      "level": "C1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "profit.n",
+      "lemma": "profit",
+      "pos": "n",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "profitable.adj",
+      "lemma": "profitable",
+      "pos": "adj",
+      "level": "B2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "profitably.adv",
+      "lemma": "profitably",
+      "pos": "adv",
+      "level": "C1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "profitability.n",
+      "lemma": "profitability",
+      "pos": "n",
+      "level": "C1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "consider.v",
+      "lemma": "consider",
+      "pos": "v",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "consideration.n",
+      "lemma": "consideration",
+      "pos": "n",
+      "level": "B2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "considerable.adj",
+      "lemma": "considerable",
+      "pos": "adj",
+      "level": "B2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "considerably.adv",
+      "lemma": "considerably",
+      "pos": "adv",
+      "level": "B2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "compete.v",
+      "lemma": "compete",
+      "pos": "v",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "competition.n",
+      "lemma": "competition",
+      "pos": "n",
+      "level": "B1",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "competitive.adj",
+      "lemma": "competitive",
+      "pos": "adj",
+      "level": "B2",
+      "tags": [
+        "toeic"
+      ]
+    },
+    {
+      "id": "competitively.adv",
+      "lemma": "competitively",
+      "pos": "adv",
+      "level": "C1",
+      "tags": [
+        "toeic"
+      ]
     }
   ],
   "forms": [
@@ -453,6 +975,18 @@
     {
       "form": "documents",
       "lexemeId": "document.n"
+    },
+    {
+      "form": "decided",
+      "lexemeId": "decide.v"
+    },
+    {
+      "form": "cared",
+      "lexemeId": "care.v"
+    },
+    {
+      "form": "completed",
+      "lexemeId": "complete.v"
     }
   ],
   "senses": [
@@ -680,7 +1214,534 @@
       "lexemeId": "available.adj",
       "ko": "(사람이) 시간이 되는, (물건이) 구할 수 있는",
       "example": "Is Mr. Kim available this afternoon?"
+    },
+    {
+      "id": "success.n.1",
+      "lexemeId": "success.n",
+      "ko": "성공"
+    },
+    {
+      "id": "succeed.v.1",
+      "lexemeId": "succeed.v",
+      "ko": "성공하다"
+    },
+    {
+      "id": "successful.adj.1",
+      "lexemeId": "successful.adj",
+      "ko": "성공적인"
+    },
+    {
+      "id": "successfully.adv.1",
+      "lexemeId": "successfully.adv",
+      "ko": "성공적으로"
+    },
+    {
+      "id": "effect.n.1",
+      "lexemeId": "effect.n",
+      "ko": "효과, 영향"
+    },
+    {
+      "id": "effective.adj.1",
+      "lexemeId": "effective.adj",
+      "ko": "효과적인; (규정이) 시행되는"
+    },
+    {
+      "id": "effectively.adv.1",
+      "lexemeId": "effectively.adv",
+      "ko": "효과적으로"
+    },
+    {
+      "id": "effectiveness.n.1",
+      "lexemeId": "effectiveness.n",
+      "ko": "효과, 유효성"
+    },
+    {
+      "id": "decide.v.1",
+      "lexemeId": "decide.v",
+      "ko": "결정하다"
+    },
+    {
+      "id": "decision.n.1",
+      "lexemeId": "decision.n",
+      "ko": "결정"
+    },
+    {
+      "id": "decisive.adj.1",
+      "lexemeId": "decisive.adj",
+      "ko": "결정적인, 단호한"
+    },
+    {
+      "id": "decisively.adv.1",
+      "lexemeId": "decisively.adv",
+      "ko": "단호하게"
+    },
+    {
+      "id": "care.n.1",
+      "lexemeId": "care.n",
+      "ko": "주의, 조심; 돌봄"
+    },
+    {
+      "id": "care.v.1",
+      "lexemeId": "care.v",
+      "ko": "신경 쓰다, 돌보다"
+    },
+    {
+      "id": "careful.adj.1",
+      "lexemeId": "careful.adj",
+      "ko": "조심하는, 신중한"
+    },
+    {
+      "id": "carefully.adv.1",
+      "lexemeId": "carefully.adv",
+      "ko": "주의 깊게"
+    },
+    {
+      "id": "complete.v.1",
+      "lexemeId": "complete.v",
+      "ko": "완료하다, 끝내다"
+    },
+    {
+      "id": "completion.n.1",
+      "lexemeId": "completion.n",
+      "ko": "완료, 완공"
+    },
+    {
+      "id": "completely.adv.1",
+      "lexemeId": "completely.adv",
+      "ko": "완전히"
+    },
+    {
+      "id": "produce.v.1",
+      "lexemeId": "produce.v",
+      "ko": "생산하다"
+    },
+    {
+      "id": "productive.adj.1",
+      "lexemeId": "productive.adj",
+      "ko": "생산적인"
+    },
+    {
+      "id": "productively.adv.1",
+      "lexemeId": "productively.adv",
+      "ko": "생산적으로"
+    },
+    {
+      "id": "productivity.n.1",
+      "lexemeId": "productivity.n",
+      "ko": "생산성"
+    },
+    {
+      "id": "expansion.n.1",
+      "lexemeId": "expansion.n",
+      "ko": "확장"
+    },
+    {
+      "id": "expansive.adj.1",
+      "lexemeId": "expansive.adj",
+      "ko": "넓은, 광범위한"
+    },
+    {
+      "id": "expansively.adv.1",
+      "lexemeId": "expansively.adv",
+      "ko": "널리, 광범위하게"
+    },
+    {
+      "id": "respond.v.1",
+      "lexemeId": "respond.v",
+      "ko": "응답하다, 대응하다"
+    },
+    {
+      "id": "response.n.1",
+      "lexemeId": "response.n",
+      "ko": "응답, 반응"
+    },
+    {
+      "id": "responsive.adj.1",
+      "lexemeId": "responsive.adj",
+      "ko": "즉각 반응하는"
+    },
+    {
+      "id": "responsively.adv.1",
+      "lexemeId": "responsively.adv",
+      "ko": "민감하게 반응하여"
+    },
+    {
+      "id": "attract.v.1",
+      "lexemeId": "attract.v",
+      "ko": "끌어들이다, 유치하다"
+    },
+    {
+      "id": "attraction.n.1",
+      "lexemeId": "attraction.n",
+      "ko": "명소; 끌림"
+    },
+    {
+      "id": "attractive.adj.1",
+      "lexemeId": "attractive.adj",
+      "ko": "매력적인, 끌리는"
+    },
+    {
+      "id": "attractively.adv.1",
+      "lexemeId": "attractively.adv",
+      "ko": "매력적으로"
+    },
+    {
+      "id": "rely.v.1",
+      "lexemeId": "rely.v",
+      "ko": "의지하다, 믿다"
+    },
+    {
+      "id": "reliable.adj.1",
+      "lexemeId": "reliable.adj",
+      "ko": "믿을 수 있는"
+    },
+    {
+      "id": "reliably.adv.1",
+      "lexemeId": "reliably.adv",
+      "ko": "믿을 수 있게, 안정적으로"
+    },
+    {
+      "id": "reliability.n.1",
+      "lexemeId": "reliability.n",
+      "ko": "신뢰성"
+    },
+    {
+      "id": "efficient.adj.1",
+      "lexemeId": "efficient.adj",
+      "ko": "효율적인"
+    },
+    {
+      "id": "efficiently.adv.1",
+      "lexemeId": "efficiently.adv",
+      "ko": "효율적으로"
+    },
+    {
+      "id": "efficiency.n.1",
+      "lexemeId": "efficiency.n",
+      "ko": "효율"
+    },
+    {
+      "id": "inefficient.adj.1",
+      "lexemeId": "inefficient.adj",
+      "ko": "비효율적인"
+    },
+    {
+      "id": "comprehend.v.1",
+      "lexemeId": "comprehend.v",
+      "ko": "이해하다"
+    },
+    {
+      "id": "comprehension.n.1",
+      "lexemeId": "comprehension.n",
+      "ko": "이해(력)"
+    },
+    {
+      "id": "comprehensive.adj.1",
+      "lexemeId": "comprehensive.adj",
+      "ko": "포괄적인, 종합적인"
+    },
+    {
+      "id": "comprehensively.adv.1",
+      "lexemeId": "comprehensively.adv",
+      "ko": "포괄적으로"
+    },
+    {
+      "id": "profit.n.1",
+      "lexemeId": "profit.n",
+      "ko": "이익, 수익"
+    },
+    {
+      "id": "profitable.adj.1",
+      "lexemeId": "profitable.adj",
+      "ko": "수익성 있는"
+    },
+    {
+      "id": "profitably.adv.1",
+      "lexemeId": "profitably.adv",
+      "ko": "이익을 내며"
+    },
+    {
+      "id": "profitability.n.1",
+      "lexemeId": "profitability.n",
+      "ko": "수익성"
+    },
+    {
+      "id": "consider.v.1",
+      "lexemeId": "consider.v",
+      "ko": "고려하다"
+    },
+    {
+      "id": "consideration.n.1",
+      "lexemeId": "consideration.n",
+      "ko": "고려, 검토"
+    },
+    {
+      "id": "considerable.adj.1",
+      "lexemeId": "considerable.adj",
+      "ko": "상당한"
+    },
+    {
+      "id": "considerably.adv.1",
+      "lexemeId": "considerably.adv",
+      "ko": "상당히"
+    },
+    {
+      "id": "compete.v.1",
+      "lexemeId": "compete.v",
+      "ko": "경쟁하다"
+    },
+    {
+      "id": "competition.n.1",
+      "lexemeId": "competition.n",
+      "ko": "경쟁; 대회"
+    },
+    {
+      "id": "competitive.adj.1",
+      "lexemeId": "competitive.adj",
+      "ko": "경쟁력 있는"
+    },
+    {
+      "id": "competitively.adv.1",
+      "lexemeId": "competitively.adv",
+      "ko": "경쟁력 있게"
     }
   ],
-  "families": []
+  "families": [
+    {
+      "familyId": "success",
+      "lexemeId": "success.n"
+    },
+    {
+      "familyId": "success",
+      "lexemeId": "succeed.v"
+    },
+    {
+      "familyId": "success",
+      "lexemeId": "successful.adj"
+    },
+    {
+      "familyId": "success",
+      "lexemeId": "successfully.adv"
+    },
+    {
+      "familyId": "effect",
+      "lexemeId": "effect.n"
+    },
+    {
+      "familyId": "effect",
+      "lexemeId": "effective.adj"
+    },
+    {
+      "familyId": "effect",
+      "lexemeId": "effectively.adv"
+    },
+    {
+      "familyId": "effect",
+      "lexemeId": "effectiveness.n"
+    },
+    {
+      "familyId": "decide",
+      "lexemeId": "decide.v"
+    },
+    {
+      "familyId": "decide",
+      "lexemeId": "decision.n"
+    },
+    {
+      "familyId": "decide",
+      "lexemeId": "decisive.adj"
+    },
+    {
+      "familyId": "decide",
+      "lexemeId": "decisively.adv"
+    },
+    {
+      "familyId": "care",
+      "lexemeId": "care.n"
+    },
+    {
+      "familyId": "care",
+      "lexemeId": "care.v"
+    },
+    {
+      "familyId": "care",
+      "lexemeId": "careful.adj"
+    },
+    {
+      "familyId": "care",
+      "lexemeId": "carefully.adv"
+    },
+    {
+      "familyId": "complete",
+      "lexemeId": "complete.v"
+    },
+    {
+      "familyId": "complete",
+      "lexemeId": "completion.n"
+    },
+    {
+      "familyId": "complete",
+      "lexemeId": "completely.adv"
+    },
+    {
+      "familyId": "produce",
+      "lexemeId": "produce.v"
+    },
+    {
+      "familyId": "produce",
+      "lexemeId": "productive.adj"
+    },
+    {
+      "familyId": "produce",
+      "lexemeId": "productively.adv"
+    },
+    {
+      "familyId": "produce",
+      "lexemeId": "productivity.n"
+    },
+    {
+      "familyId": "expand",
+      "lexemeId": "expand.v"
+    },
+    {
+      "familyId": "expand",
+      "lexemeId": "expansion.n"
+    },
+    {
+      "familyId": "expand",
+      "lexemeId": "expansive.adj"
+    },
+    {
+      "familyId": "expand",
+      "lexemeId": "expansively.adv"
+    },
+    {
+      "familyId": "respond",
+      "lexemeId": "respond.v"
+    },
+    {
+      "familyId": "respond",
+      "lexemeId": "response.n"
+    },
+    {
+      "familyId": "respond",
+      "lexemeId": "responsive.adj"
+    },
+    {
+      "familyId": "respond",
+      "lexemeId": "responsively.adv"
+    },
+    {
+      "familyId": "attract",
+      "lexemeId": "attract.v"
+    },
+    {
+      "familyId": "attract",
+      "lexemeId": "attraction.n"
+    },
+    {
+      "familyId": "attract",
+      "lexemeId": "attractive.adj"
+    },
+    {
+      "familyId": "attract",
+      "lexemeId": "attractively.adv"
+    },
+    {
+      "familyId": "rely",
+      "lexemeId": "rely.v"
+    },
+    {
+      "familyId": "rely",
+      "lexemeId": "reliable.adj"
+    },
+    {
+      "familyId": "rely",
+      "lexemeId": "reliably.adv"
+    },
+    {
+      "familyId": "rely",
+      "lexemeId": "reliability.n"
+    },
+    {
+      "familyId": "efficient",
+      "lexemeId": "efficient.adj"
+    },
+    {
+      "familyId": "efficient",
+      "lexemeId": "efficiently.adv"
+    },
+    {
+      "familyId": "efficient",
+      "lexemeId": "efficiency.n"
+    },
+    {
+      "familyId": "efficient",
+      "lexemeId": "inefficient.adj"
+    },
+    {
+      "familyId": "comprehend",
+      "lexemeId": "comprehend.v"
+    },
+    {
+      "familyId": "comprehend",
+      "lexemeId": "comprehension.n"
+    },
+    {
+      "familyId": "comprehend",
+      "lexemeId": "comprehensive.adj"
+    },
+    {
+      "familyId": "comprehend",
+      "lexemeId": "comprehensively.adv"
+    },
+    {
+      "familyId": "profit",
+      "lexemeId": "profit.n"
+    },
+    {
+      "familyId": "profit",
+      "lexemeId": "profitable.adj"
+    },
+    {
+      "familyId": "profit",
+      "lexemeId": "profitably.adv"
+    },
+    {
+      "familyId": "profit",
+      "lexemeId": "profitability.n"
+    },
+    {
+      "familyId": "consider",
+      "lexemeId": "consider.v"
+    },
+    {
+      "familyId": "consider",
+      "lexemeId": "consideration.n"
+    },
+    {
+      "familyId": "consider",
+      "lexemeId": "considerable.adj"
+    },
+    {
+      "familyId": "consider",
+      "lexemeId": "considerably.adv"
+    },
+    {
+      "familyId": "compete",
+      "lexemeId": "compete.v"
+    },
+    {
+      "familyId": "compete",
+      "lexemeId": "competition.n"
+    },
+    {
+      "familyId": "compete",
+      "lexemeId": "competitive.adj"
+    },
+    {
+      "familyId": "compete",
+      "lexemeId": "competitively.adv"
+    }
+  ]
 }

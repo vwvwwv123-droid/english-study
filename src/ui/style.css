@@ -70,3 +70,26 @@ a { color: var(--accent); }
 .feedback.no { background: #ffebe9; }
 .rates { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
 .rate { display: grid; gap: 2px; justify-items: center; }
+/* 오늘 할 일·Part 5·설정 (M4) */
+.dash { display: grid; gap: 10px; margin: 4px 0 18px; }
+.goal { margin: 0; font-weight: bold; color: var(--accent); }
+.btn.big { display: block; text-align: center; padding: 14px; font-size: 1.1rem; font-weight: bold; }
+.steps { list-style: none; padding: 0; margin: 8px 0 16px; display: grid; gap: 8px; }
+.steps li { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 4px 8px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
+.steps li .small { grid-column: 2 / 4; }
+.steps li.now { border-color: var(--accent); background: var(--soft); }
+.steps li.done { color: var(--muted); }
+.steps .mark { width: 22px; height: 22px; border: 2px solid var(--line); border-radius: 50%; display: grid; place-items: center; font-size: .8rem; }
+.steps li.done .mark { border-color: var(--saved); background: var(--saved); color: #fff; }
+.causes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.family { border-collapse: collapse; font-size: .95rem; }
+.family caption { text-align: left; color: var(--muted); font-size: .85rem; }
+.family td { padding: 2px 10px 2px 0; }
+.wrong-group { margin-bottom: 16px; }
+.wrong-group h2 { font-size: 1.1rem; }
+.finish { margin-top: 20px; }
+.settings { display: grid; gap: 12px; }
+.settings h2 { font-size: 1.1rem; margin-top: 8px; }
+.field { display: grid; gap: 4px; }
+.field input { padding: 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+.errors { color: #cf222e; margin: 0; }

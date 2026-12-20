@@ -1,5 +1,5 @@
 // 콘텐츠 불러오기. public/content/*.json을 받는다. 서비스워커가 캐시해 두므로 오프라인에서도 된다 (N1).
-import type { DictionarySource } from '../domain/content';
+import type { DictionarySource, Part5Source } from '../domain/content';
 import { Dictionary } from '../domain/dictionary';
 import type { Passage } from '../domain/types';
 
@@ -9,6 +9,7 @@ const base = './content/';
 let dictPromise: Promise<Dictionary> | undefined;
 let listPromise: Promise<PassageMeta[]> | undefined;
 const passages = new Map<string, Promise<Passage>>();
+let part5Promise: Promise<Part5Source> | undefined;
 
 async function getJson<T>(path: string): Promise<T> {
   const res = await fetch(base + path);
@@ -33,4 +34,10 @@ export function loadPassage(id: string): Promise<Passage> {
     passages.set(id, p);
   }
   return p;
+}
+
+/** Part 5 출제 포인트·문제 */
+export function loadPart5(): Promise<Part5Source> {
+  part5Promise ??= getJson<Part5Source>('part5.json');
+  return part5Promise;
 }

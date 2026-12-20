@@ -4,6 +4,7 @@ import type { Sense, Sentence, UserWord } from '../domain/types';
 import { isSaved, wordFromSense } from '../domain/wordbook';
 import { loadDictionary, loadPassage } from '../store/content';
 import { LOCAL_USER_ID, newId, nowIso } from '../store/user';
+import { nextStepButton } from './today';
 import type { AppContext } from './app';
 import { h, speak, toast } from './dom';
 
@@ -16,6 +17,8 @@ export async function renderReader(root: HTMLElement, ctx: AppContext, passageId
     ctx.db.listUserWords(LOCAL_USER_ID),
   ]);
   const saved = [...words];
+  const startedAt = nowIso();
+  let lookups = 0;
 
   const body = h('article', { class: 'passage' + (passage.genre === 'chat' ? ' chat' : '') });
   const drawBody = () => {
@@ -40,6 +43,7 @@ export async function renderReader(root: HTMLElement, ctx: AppContext, passageId
 
   const openWord = async (text: string, senseId: string | undefined, s: Sentence) => {
     // 누른 기록 (모르는 단어 비율 계산용, 추가만)
+    lookups++;
     void ctx.db.addLookup({
       id: newId(), userId: LOCAL_USER_ID, word: text, passageId: passage.id, sentenceNo: s.no, at: nowIso(),
       ...(senseId ? { senseId } : {}),
@@ -106,6 +110,24 @@ export async function renderReader(root: HTMLElement, ctx: AppContext, passageId
     );
   };
 
+  // 다 읽으면 읽은 기록 한 줄 (오늘 할 일의 "새 글"을 센다)
+  const finishBox = h('div', { class: 'row finish' });
+  const finishBtn = h('button', { class: 'btn primary', onclick: async () => {
+    finishBtn.disabled = true;
+    try {
+      await ctx.db.addReadingLog({ id: newId(), userId: LOCAL_USER_ID, passageId: passage.id, startedAt, finishedAt: nowIso(), lookups });
+    } catch {
+      finishBtn.disabled = false;
+      toast('저장하지 못했어요');
+      return;
+    }
+    finishBtn.textContent = '읽음 ✓';
+    toast('읽은 글로 기록했어요');
+    const next = nextStepButton(ctx);
+    if (next) finishBox.append(next);
+  } }, '다 읽었어요');
+  finishBox.append(finishBtn);
+
   const toggle = h('button', { class: 'btn small', 'aria-pressed': String(showKo), onclick: (e) => {
     showKo = !showKo;
     (e.currentTarget as HTMLElement).setAttribute('aria-pressed', String(showKo));
@@ -122,6 +144,7 @@ export async function renderReader(root: HTMLElement, ctx: AppContext, passageId
     h('h1', { class: 'title' }, passage.title),
     body,
     h('p', { class: 'muted small' }, '밑줄 단어 = 토익 핵심 단어 · 다른 단어도 누르면 사전에서 찾아요'),
+    finishBox,
   );
   drawBody();
 }

@@ -2,13 +2,13 @@
 import { intervalLabel, preview } from '../domain/fsrs';
 import { blankQuiz, checkBlank, meaningQuiz, pickQuizType, type Quiz } from '../domain/quiz';
 import { applyRating, cardsToCreate, dueCards, memoryOf, reviewLogOf } from '../domain/review';
-import { DEFAULT_DAILY } from '../domain/settings';
 import type { Card, Rating, Sentence, UserWord } from '../domain/types';
 import { displayOf } from '../domain/wordbook';
 import { loadDictionary, loadPassage } from '../store/content';
 import { LOCAL_USER_ID, newId, nowIso } from '../store/user';
 import type { AppContext } from './app';
 import { h, speak, toast } from './dom';
+import { loadToday, nextStepButton } from './today';
 
 const RATING_LABEL: Record<Rating, string> = { 1: '몰라요', 2: '어려움', 3: '알아요', 4: '쉬움' };
 
@@ -21,9 +21,10 @@ export async function loadCards(ctx: AppContext, words: UserWord[]): Promise<Car
 }
 
 export async function renderReview(root: HTMLElement, ctx: AppContext): Promise<void> {
-  const [dict, words] = await Promise.all([loadDictionary(), ctx.db.listUserWords(LOCAL_USER_ID)]);
+  const [dict, words, today] = await Promise.all([loadDictionary(), ctx.db.listUserWords(LOCAL_USER_ID), loadToday(ctx)]);
   const cards = await loadCards(ctx, words);
-  const queue = dueCards(cards, new Date(), DEFAULT_DAILY.dailyReviews);
+  // 하루 목표량(설정)에서 오늘 한 수를 뺀 만큼만
+  const queue = dueCards(cards, new Date(), today.reviewLimit);
   const wordById = new Map(words.map((w) => [w.id, w]));
   const others = [...dict.allSenses().map((s) => s.ko), ...words.flatMap((w) => (w.customKo ? [w.customKo] : []))];
 
@@ -34,8 +35,10 @@ export async function renderReview(root: HTMLElement, ctx: AppContext): Promise<
   if (queue.length === 0) {
     const next = cards.map((c) => c.due).sort()[0];
     stage.append(
-      h('p', {}, words.length === 0 ? '아직 담은 단어가 없어요. 글을 읽다가 단어를 담아 보세요.' : '지금 복습할 단어가 없어요.'),
+      h('p', {}, words.length === 0 ? '아직 담은 단어가 없어요. 글을 읽다가 단어를 담아 보세요.'
+        : today.reviewLimit === 0 ? `오늘 목표량(${today.settings.dailyReviews}장)을 다 했어요.` : '지금 복습할 단어가 없어요.'),
       ...(next ? [h('p', { class: 'muted' }, '다음 복습: ' + new Date(next).toLocaleString('ko-KR', { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' }))] : []),
+      nextStepButton(ctx) ?? '',
     );
     return;
   }
@@ -58,7 +61,7 @@ export async function renderReview(root: HTMLElement, ctx: AppContext): Promise<
       stage.replaceChildren(
         h('h2', {}, '오늘 복습 끝 🎉'),
         h('p', {}, `${done}개 복습했어요. 몰라요를 누른 단어는 10분 뒤에 다시 나와요.`),
-        h('a', { class: 'btn primary', href: '#/' }, '목록으로'),
+        nextStepButton(ctx) ?? h('a', { class: 'btn primary', href: '#/' }, '목록으로'),
       );
       return;
     }

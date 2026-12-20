@@ -82,3 +82,53 @@ describe('기기 DB 버전 2 (복습)', () => {
     expect(await db.listReviewLogs('c1')).toHaveLength(1);
   });
 });
+
+describe('기기 DB 버전 3 (Part 5·오늘 할 일)', () => {
+  it('버전 2에서 올려도 카드와 복습 기록이 남고, 예전 기록도 사용자별로 찾힌다', async () => {
+    const f = new IDBFactory();
+    // M3 때 만들어진 버전 2 DB를 흉내 낸다
+    await new Promise<void>((resolve, reject) => {
+      const open = f.open('english-study', 2);
+      open.onupgradeneeded = () => {
+        const db = open.result;
+        db.createObjectStore('user_word', { keyPath: 'id' }).createIndex('by_user', 'userId');
+        db.createObjectStore('lookup_log', { keyPath: 'id' }).createIndex('by_user_passage', ['userId', 'passageId']);
+        const c = db.createObjectStore('card', { keyPath: 'id' });
+        c.createIndex('by_user', 'userId');
+        c.createIndex('by_user_word', 'userWordId');
+        db.createObjectStore('review_log', { keyPath: 'id' }).createIndex('by_card', 'cardId');
+        const tx = open.transaction!;
+        tx.objectStore('user_word').put(word('old'));
+        tx.objectStore('card').put({ id: 'c1', userId: 'local', userWordId: 'old', kind: 'en-ko', stability: 1, difficulty: 5, due: '2026-12-21T00:00:00Z', reps: 1, lapses: 0 });
+        tx.objectStore('review_log').put({ id: 'r1', userId: 'local', cardId: 'c1', rating: 3, quizType: 'meaning', answerMs: 900, reviewedAt: '2026-12-20T05:00:00Z' });
+      };
+      open.onsuccess = () => { open.result.close(); resolve(); };
+      open.onerror = () => reject(open.error);
+    });
+    const db = await openLocalDb(f);
+    expect((await db.listUserWords('local')).map((w) => w.id)).toEqual(['old']);
+    expect((await db.listCards('local')).map((c) => c.id)).toEqual(['c1']);
+    expect((await db.listUserReviewLogs('local')).map((l) => l.id)).toEqual(['r1']);
+    expect(await db.getSettings('local')).toBeUndefined();
+    expect(await db.listAttempts('local')).toEqual([]);
+  });
+
+  it('설정은 한 줄을 덮어쓴다', async () => {
+    const db = await openLocalDb(new IDBFactory());
+    const s = { userId: 'local', dailyReviews: 50, dailyPassages: 1, dailyPart5: 10, updatedAt: '2026-12-21T00:00:00Z' };
+    await db.saveSettings(s);
+    await db.saveSettings({ ...s, targetScore: 800, updatedAt: '2026-12-21T01:00:00Z' });
+    expect(await db.getSettings('local')).toMatchObject({ targetScore: 800 });
+  });
+
+  it('문제 푼 기록과 읽은 기록은 쌓이고, 같은 id는 두 번 못 들어간다', async () => {
+    const db = await openLocalDb(new IDBFactory());
+    const a = (id: string) => ({ id, userId: 'local', questionId: 'q5.001', chosen: 0, correct: false, cause: 'word' as const, timeMs: 3000, at: '2026-12-21T00:00:00Z' });
+    await db.addAttempt(a('a1'));
+    await db.addAttempt(a('a2'));
+    await expect(db.addAttempt(a('a1'))).rejects.toBeInstanceOf(Error);
+    expect(await db.listAttempts('local')).toHaveLength(2);
+    await db.addReadingLog({ id: 'g1', userId: 'local', passageId: 'p001', startedAt: '2026-12-21T00:00:00Z', finishedAt: '2026-12-21T00:05:00Z', lookups: 2 });
+    expect((await db.listReadingLogs('local'))[0]?.passageId).toBe('p001');
+  });
+});

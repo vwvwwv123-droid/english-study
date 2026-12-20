@@ -1,7 +1,7 @@
 // 콘텐츠 원본(content-src)을 앱용 데이터로 바꾸고, 규칙에 맞는지 검사한다 (설계 6장, N5).
 // 화면·파일과 무관한 순수 함수라서 테스트할 수 있다. 파일 읽기·쓰기는 scripts/build-content.ts가 한다.
 import { buildLemmaIndex, findLexemes } from './lemma';
-import type { Cefr, Form, Genre, Lexeme, Passage, Question, Sense, Sentence, Token, WordFamilyMember } from './types';
+import type { Cefr, ExamPoint, Form, Genre, Lexeme, Passage, Question, Sense, Sentence, Token, WordFamilyMember } from './types';
 
 export interface DictionarySource {
   lexemes: Lexeme[];
@@ -107,6 +107,53 @@ export function compilePassage(src: PassageSource, d: DictionarySource): { passa
     sentences,
   };
   return { passage, errors };
+}
+
+/** Part 5 원본: 출제 포인트와 문제 (content-src/part5.json) */
+export interface Part5Source {
+  source: string;
+  license: string;
+  examPoints: ExamPoint[];
+  questions: Question[];
+}
+
+/**
+ * Part 5 검사. 문제 하나하나의 규칙(checkQuestion)에 더해
+ * - 출제 포인트가 사전에 있는 단어를 가리키는지
+ * - 품사 자리 문제의 보기가 모두 그 단어 가족(변형 포함)인지
+ */
+export function checkPart5(src: Part5Source, d: DictionarySource): string[] {
+  const errors: string[] = [];
+  if (!src.source.trim()) errors.push('Part 5: 출처(source)가 비어 있음');
+  if (!src.license.trim()) errors.push('Part 5: 라이선스(license)가 비어 있음');
+  for (const id of duplicates(src.examPoints.map((e) => e.id))) errors.push(`출제 포인트 id 중복: ${id}`);
+  for (const id of duplicates(src.questions.map((q) => q.id))) errors.push(`문제 id 중복: ${id}`);
+
+  const lexIds = new Set(d.lexemes.map((l) => l.id));
+  const points = new Map(src.examPoints.map((e) => [e.id, e]));
+  const index = buildLemmaIndex(d.lexemes, d.forms);
+  for (const e of src.examPoints) if (!lexIds.has(e.lexemeId)) errors.push(`출제 포인트 ${e.id}: 없는 단어 ${e.lexemeId}`);
+
+  for (const q of src.questions) {
+    errors.push(...checkQuestion(q));
+    if (!q.stem.includes('_____')) errors.push(`문제 ${q.id}: 빈칸(_____)이 없음`);
+    if (!('examPointId' in q.target)) continue;
+    const e = points.get(q.target.examPointId);
+    if (!e) { errors.push(`문제 ${q.id}: 없는 출제 포인트 ${q.target.examPointId}`); continue; }
+    if (e.type !== 'pos-slot') continue;
+    const family = familyOf(e.lexemeId, d.families);
+    if (family.size === 0) { errors.push(`문제 ${q.id}: ${e.lexemeId}의 단어 가족이 사전에 없음`); continue; }
+    for (const c of q.choices) {
+      if (!findLexemes(c, index).some((id) => family.has(id))) errors.push(`문제 ${q.id}: 보기 "${c}"가 ${e.lexemeId} 가족이 아님 (사전·변형 목록 확인)`);
+    }
+  }
+  return errors;
+}
+
+/** 단어가 속한 가족의 단어 id 모음 (자기 자신 포함). 가족이 없으면 빈 모음 */
+export function familyOf(lexemeId: string, families: WordFamilyMember[]): Set<string> {
+  const ids = new Set(families.filter((m) => m.lexemeId === lexemeId).map((m) => m.familyId));
+  return new Set(families.filter((m) => ids.has(m.familyId)).map((m) => m.lexemeId));
 }
 
 export function checkQuestion(q: Question): string[] {

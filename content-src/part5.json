@@ -1,0 +1,638 @@
+{
+  "source": "직접 작성 (토익 Part 5 품사 자리 유형을 보고 만든 연습 문제, 기출 아님)",
+  "license": "own",
+  "examPoints": [
+    {
+      "id": "ep.success",
+      "lexemeId": "success.n",
+      "exam": "TOEIC",
+      "part": 5,
+      "type": "pos-slot",
+      "note": "success / succeed / successful / successfully: 빈칸 앞뒤를 보고 품사 자리를 고른다"
+    },
+    {
+      "id": "ep.effect",
+      "lexemeId": "effect.n",
+      "exam": "TOEIC",
+      "part": 5,
+      "type": "pos-slot",
+      "note": "effect / effective / effectively / effectiveness: 빈칸 앞뒤를 보고 품사 자리를 고른다"
+    },
+    {
+      "id": "ep.decide",
+      "lexemeId": "decide.v",
+      "exam": "TOEIC",
+      "part": 5,
+      "type": "pos-slot",
+      "note": "decide / decision / decisive / decisively: 빈칸 앞뒤를 보고 품사 자리를 고른다"
+    },
+    {
+      "id": "ep.care",
+      "lexemeId": "care.n",
+      "exam": "TOEIC",
+      "part": 5,
+      "type": "pos-slot",
+      "note": "care / careful / carefully: 빈칸 앞뒤를 보고 품사 자리를 고른다"
+    },
+    {
+      "id": "ep.complete",
+      "lexemeId": "complete.v",
+      "exam": "TOEIC",
+      "part": 5,
+      "type": "pos-slot",
+      "note": "complete / completion / completely: 빈칸 앞뒤를 보고 품사 자리를 고른다"
+    },
+    {
+      "id": "ep.produce",
+      "lexemeId": "produce.v",
+      "exam": "TOEIC",
+      "part": 5,
+      "type": "pos-slot",
+      "note": "produce / productive / productively / productivity: 빈칸 앞뒤를 보고 품사 자리를 고른다"
+    },
+    {
+      "id": "ep.expand",
+      "lexemeId": "expand.v",
+      "exam": "TOEIC",
+      "part": 5,
+      "type": "pos-slot",
+      "note": "expand / expansion / expansive / expansively: 빈칸 앞뒤를 보고 품사 자리를 고른다"
+    },
+    {
+      "id": "ep.respond",
+      "lexemeId": "respond.v",
+      "exam": "TOEIC",
+      "part": 5,
+      "type": "pos-slot",
+      "note": "respond / response / responsive / responsively: 빈칸 앞뒤를 보고 품사 자리를 고른다"
+    },
+    {
+      "id": "ep.attract",
+      "lexemeId": "attract.v",
+      "exam": "TOEIC",
+      "part": 5,
+      "type": "pos-slot",
+      "note": "attract / attraction / attractive / attractively: 빈칸 앞뒤를 보고 품사 자리를 고른다"
+    },
+    {
+      "id": "ep.rely",
+      "lexemeId": "rely.v",
+      "exam": "TOEIC",
+      "part": 5,
+      "type": "pos-slot",
+      "note": "rely / reliable / reliably / reliability: 빈칸 앞뒤를 보고 품사 자리를 고른다"
+    },
+    {
+      "id": "ep.efficient",
+      "lexemeId": "efficient.adj",
+      "exam": "TOEIC",
+      "part": 5,
+      "type": "pos-slot",
+      "note": "efficient / efficiently / efficiency / inefficient: 빈칸 앞뒤를 보고 품사 자리를 고른다"
+    },
+    {
+      "id": "ep.comprehend",
+      "lexemeId": "comprehend.v",
+      "exam": "TOEIC",
+      "part": 5,
+      "type": "pos-slot",
+      "note": "comprehend / comprehension / comprehensive / comprehensively: 빈칸 앞뒤를 보고 품사 자리를 고른다"
+    },
+    {
+      "id": "ep.profit",
+      "lexemeId": "profit.n",
+      "exam": "TOEIC",
+      "part": 5,
+      "type": "pos-slot",
+      "note": "profit / profitable / profitably / profitability: 빈칸 앞뒤를 보고 품사 자리를 고른다"
+    },
+    {
+      "id": "ep.consider",
+      "lexemeId": "consider.v",
+      "exam": "TOEIC",
+      "part": 5,
+      "type": "pos-slot",
+      "note": "consider / consideration / considerable / considerably: 빈칸 앞뒤를 보고 품사 자리를 고른다"
+    },
+    {
+      "id": "ep.compete",
+      "lexemeId": "compete.v",
+      "exam": "TOEIC",
+      "part": 5,
+      "type": "pos-slot",
+      "note": "compete / competition / competitive / competitively: 빈칸 앞뒤를 보고 품사 자리를 고른다"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q5.001",
+      "target": {
+        "examPointId": "ep.success"
+      },
+      "part": 5,
+      "skill": "pos",
+      "stem": "The new marketing campaign was launched _____ last month.",
+      "choices": [
+        "success",
+        "succeed",
+        "successful",
+        "successfully"
+      ],
+      "answer": 3,
+      "explanation": "빈칸 앞 동사(was launched)를 꾸미는 자리라 부사 successfully."
+    },
+    {
+      "id": "q5.002",
+      "target": {
+        "examPointId": "ep.success"
+      },
+      "part": 5,
+      "skill": "pos",
+      "stem": "Ms. Kim's _____ as a team leader impressed the board members.",
+      "choices": [
+        "success",
+        "succeed",
+        "successful",
+        "successfully"
+      ],
+      "answer": 0,
+      "explanation": "소유격(Ms. Kim's) 뒤, 동사(impressed) 앞의 주어 자리라 명사 success."
+    },
+    {
+      "id": "q5.003",
+      "target": {
+        "examPointId": "ep.effect"
+      },
+      "part": 5,
+      "skill": "pos",
+      "stem": "The new refund policy will become _____ on March 1.",
+      "choices": [
+        "effect",
+        "effective",
+        "effectively",
+        "effectiveness"
+      ],
+      "answer": 1,
+      "explanation": "become 뒤는 보어 자리라 형용사 effective(시행되는)."
+    },
+    {
+      "id": "q5.004",
+      "target": {
+        "examPointId": "ep.effect"
+      },
+      "part": 5,
+      "skill": "pos",
+      "stem": "Managers should communicate _____ with their staff.",
+      "choices": [
+        "effect",
+        "effective",
+        "effectively",
+        "effectiveness"
+      ],
+      "answer": 2,
+      "explanation": "자동사 communicate를 꾸미는 자리라 부사 effectively."
+    },
+    {
+      "id": "q5.005",
+      "target": {
+        "examPointId": "ep.decide"
+      },
+      "part": 5,
+      "skill": "pos",
+      "stem": "The committee will announce its final _____ next week.",
+      "choices": [
+        "decide",
+        "decision",
+        "decisive",
+        "decisively"
+      ],
+      "answer": 1,
+      "explanation": "형용사 final 뒤, 동사 announce의 목적어 자리라 명사 decision."
+    },
+    {
+      "id": "q5.006",
+      "target": {
+        "examPointId": "ep.decide"
+      },
+      "part": 5,
+      "skill": "pos",
+      "stem": "Mr. Park has _____ to open a second branch in Busan.",
+      "choices": [
+        "decided",
+        "decision",
+        "decisive",
+        "decisively"
+      ],
+      "answer": 0,
+      "explanation": "has + 과거분사(현재완료) 자리라 동사 decided."
+    },
+    {
+      "id": "q5.007",
+      "target": {
+        "examPointId": "ep.care"
+      },
+      "part": 5,
+      "skill": "pos",
+      "stem": "Please read the safety instructions _____ before using the machine.",
+      "choices": [
+        "care",
+        "careful",
+        "carefully",
+        "cared"
+      ],
+      "answer": 2,
+      "explanation": "완전한 문장(read the instructions) 뒤에서 동사를 꾸미는 부사 carefully."
+    },
+    {
+      "id": "q5.008",
+      "target": {
+        "examPointId": "ep.care"
+      },
+      "part": 5,
+      "skill": "pos",
+      "stem": "The package was handled with great _____.",
+      "choices": [
+        "care",
+        "careful",
+        "carefully",
+        "cared"
+      ],
+      "answer": 0,
+      "explanation": "전치사 with + 형용사 great 뒤는 명사 자리라 care."
+    },
+    {
+      "id": "q5.009",
+      "target": {
+        "examPointId": "ep.complete"
+      },
+      "part": 5,
+      "skill": "pos",
+      "stem": "The _____ of the new office building is expected in June.",
+      "choices": [
+        "complete",
+        "completion",
+        "completely",
+        "completed"
+      ],
+      "answer": 1,
+      "explanation": "관사 The와 전치사 of 사이는 명사 자리라 completion."
+    },
+    {
+      "id": "q5.010",
+      "target": {
+        "examPointId": "ep.complete"
+      },
+      "part": 5,
+      "skill": "pos",
+      "stem": "The warehouse was _____ renovated last year.",
+      "choices": [
+        "complete",
+        "completion",
+        "completely",
+        "completed"
+      ],
+      "answer": 2,
+      "explanation": "be동사와 과거분사(renovated) 사이에서 꾸미는 부사 completely."
+    },
+    {
+      "id": "q5.011",
+      "target": {
+        "examPointId": "ep.produce"
+      },
+      "part": 5,
+      "skill": "pos",
+      "stem": "The factory's _____ increased by 20 percent after the new equipment was installed.",
+      "choices": [
+        "produce",
+        "productive",
+        "productively",
+        "productivity"
+      ],
+      "answer": 3,
+      "explanation": "소유격 뒤, 동사(increased) 앞의 주어 자리라 명사 productivity."
+    },
+    {
+      "id": "q5.012",
+      "target": {
+        "examPointId": "ep.produce"
+      },
+      "part": 5,
+      "skill": "pos",
+      "stem": "The meeting was short but very _____.",
+      "choices": [
+        "produce",
+        "productive",
+        "productively",
+        "productivity"
+      ],
+      "answer": 1,
+      "explanation": "be동사(was)의 보어이고 very가 꾸미므로 형용사 productive."
+    },
+    {
+      "id": "q5.013",
+      "target": {
+        "examPointId": "ep.expand"
+      },
+      "part": 5,
+      "skill": "pos",
+      "stem": "The company announced plans for the _____ of its online store.",
+      "choices": [
+        "expand",
+        "expansion",
+        "expansive",
+        "expansively"
+      ],
+      "answer": 1,
+      "explanation": "관사 the와 전치사 of 사이는 명사 자리라 expansion."
+    },
+    {
+      "id": "q5.014",
+      "target": {
+        "examPointId": "ep.expand"
+      },
+      "part": 5,
+      "skill": "pos",
+      "stem": "Green Home plans to _____ its delivery service to rural areas.",
+      "choices": [
+        "expand",
+        "expansion",
+        "expansive",
+        "expansively"
+      ],
+      "answer": 0,
+      "explanation": "to 부정사(to + 동사원형) 자리라 동사 expand."
+    },
+    {
+      "id": "q5.015",
+      "target": {
+        "examPointId": "ep.respond"
+      },
+      "part": 5,
+      "skill": "pos",
+      "stem": "We received a quick _____ from the supplier.",
+      "choices": [
+        "respond",
+        "response",
+        "responsive",
+        "responsively"
+      ],
+      "answer": 1,
+      "explanation": "관사 a + 형용사 quick 뒤는 명사 자리라 response."
+    },
+    {
+      "id": "q5.016",
+      "target": {
+        "examPointId": "ep.respond"
+      },
+      "part": 5,
+      "skill": "pos",
+      "stem": "Customers prefer companies that are _____ to their feedback.",
+      "choices": [
+        "respond",
+        "response",
+        "responsive",
+        "responsively"
+      ],
+      "answer": 2,
+      "explanation": "be동사(are)의 보어 자리라 형용사 responsive. be responsive to = ~에 즉각 반응하다."
+    },
+    {
+      "id": "q5.017",
+      "target": {
+        "examPointId": "ep.attract"
+      },
+      "part": 5,
+      "skill": "pos",
+      "stem": "The hotel offers _____ discounts for groups of ten or more.",
+      "choices": [
+        "attract",
+        "attraction",
+        "attractive",
+        "attractively"
+      ],
+      "answer": 2,
+      "explanation": "명사 discounts를 앞에서 꾸미는 형용사 attractive."
+    },
+    {
+      "id": "q5.018",
+      "target": {
+        "examPointId": "ep.attract"
+      },
+      "part": 5,
+      "skill": "pos",
+      "stem": "The new shopping mall is expected to _____ many visitors.",
+      "choices": [
+        "attract",
+        "attraction",
+        "attractive",
+        "attractively"
+      ],
+      "answer": 0,
+      "explanation": "to 부정사 자리이고 뒤에 목적어(many visitors)가 있어 동사 attract."
+    },
+    {
+      "id": "q5.019",
+      "target": {
+        "examPointId": "ep.rely"
+      },
+      "part": 5,
+      "skill": "pos",
+      "stem": "Ace Logistics is known for its _____ delivery service.",
+      "choices": [
+        "rely",
+        "reliable",
+        "reliably",
+        "reliability"
+      ],
+      "answer": 1,
+      "explanation": "소유격 its와 명사 delivery service 사이에서 명사를 꾸미는 형용사 reliable."
+    },
+    {
+      "id": "q5.020",
+      "target": {
+        "examPointId": "ep.rely"
+      },
+      "part": 5,
+      "skill": "pos",
+      "stem": "The new software runs _____ even with large files.",
+      "choices": [
+        "rely",
+        "reliable",
+        "reliably",
+        "reliability"
+      ],
+      "answer": 2,
+      "explanation": "자동사 runs를 꾸미는 부사 reliably."
+    },
+    {
+      "id": "q5.021",
+      "target": {
+        "examPointId": "ep.efficient"
+      },
+      "part": 5,
+      "skill": "pos",
+      "stem": "The new system will improve the _____ of our shipping process.",
+      "choices": [
+        "efficiency",
+        "efficient",
+        "efficiently",
+        "inefficient"
+      ],
+      "answer": 0,
+      "explanation": "관사 the와 전치사 of 사이는 명사 자리라 efficiency."
+    },
+    {
+      "id": "q5.022",
+      "target": {
+        "examPointId": "ep.efficient"
+      },
+      "part": 5,
+      "skill": "pos",
+      "stem": "Employees completed the project _____ and under budget.",
+      "choices": [
+        "efficiency",
+        "efficient",
+        "efficiently",
+        "inefficient"
+      ],
+      "answer": 2,
+      "explanation": "완전한 문장 뒤에서 동사 completed를 꾸미는 부사 efficiently."
+    },
+    {
+      "id": "q5.023",
+      "target": {
+        "examPointId": "ep.comprehend"
+      },
+      "part": 5,
+      "skill": "pos",
+      "stem": "New employees receive a _____ training manual on their first day.",
+      "choices": [
+        "comprehend",
+        "comprehension",
+        "comprehensive",
+        "comprehensively"
+      ],
+      "answer": 2,
+      "explanation": "관사 a와 명사(training manual) 사이에서 꾸미는 형용사 comprehensive."
+    },
+    {
+      "id": "q5.024",
+      "target": {
+        "examPointId": "ep.comprehend"
+      },
+      "part": 5,
+      "skill": "pos",
+      "stem": "The report explains the survey results _____.",
+      "choices": [
+        "comprehend",
+        "comprehension",
+        "comprehensive",
+        "comprehensively"
+      ],
+      "answer": 3,
+      "explanation": "완전한 문장 끝에서 동사 explains를 꾸미는 부사 comprehensively."
+    },
+    {
+      "id": "q5.025",
+      "target": {
+        "examPointId": "ep.profit"
+      },
+      "part": 5,
+      "skill": "pos",
+      "stem": "The bakery became _____ within its first year.",
+      "choices": [
+        "profit",
+        "profitable",
+        "profitably",
+        "profitability"
+      ],
+      "answer": 1,
+      "explanation": "became 뒤 보어 자리라 형용사 profitable."
+    },
+    {
+      "id": "q5.026",
+      "target": {
+        "examPointId": "ep.profit"
+      },
+      "part": 5,
+      "skill": "pos",
+      "stem": "The store has been operating _____ since it moved to Main Street.",
+      "choices": [
+        "profit",
+        "profitable",
+        "profitably",
+        "profitability"
+      ],
+      "answer": 2,
+      "explanation": "자동사 operating을 꾸미는 부사 profitably."
+    },
+    {
+      "id": "q5.027",
+      "target": {
+        "examPointId": "ep.consider"
+      },
+      "part": 5,
+      "skill": "pos",
+      "stem": "Sales have increased _____ since the spring sale.",
+      "choices": [
+        "consider",
+        "consideration",
+        "considerable",
+        "considerably"
+      ],
+      "answer": 3,
+      "explanation": "자동사 increased를 꾸미는 부사 considerably."
+    },
+    {
+      "id": "q5.028",
+      "target": {
+        "examPointId": "ep.consider"
+      },
+      "part": 5,
+      "skill": "pos",
+      "stem": "Thank you for your _____ of our proposal.",
+      "choices": [
+        "consider",
+        "consideration",
+        "considerable",
+        "considerably"
+      ],
+      "answer": 1,
+      "explanation": "소유격 your와 전치사 of 사이는 명사 자리라 consideration."
+    },
+    {
+      "id": "q5.029",
+      "target": {
+        "examPointId": "ep.compete"
+      },
+      "part": 5,
+      "skill": "pos",
+      "stem": "Our prices are _____ with those of other local stores.",
+      "choices": [
+        "compete",
+        "competition",
+        "competitive",
+        "competitively"
+      ],
+      "answer": 2,
+      "explanation": "be동사(are)의 보어 자리라 형용사 competitive."
+    },
+    {
+      "id": "q5.030",
+      "target": {
+        "examPointId": "ep.compete"
+      },
+      "part": 5,
+      "skill": "pos",
+      "stem": "The two companies will _____ for the government contract.",
+      "choices": [
+        "compete",
+        "competition",
+        "competitive",
+        "competitively"
+      ],
+      "answer": 0,
+      "explanation": "조동사 will 뒤는 동사원형 자리라 compete."
+    }
+  ]
+}

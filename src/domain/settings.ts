@@ -2,6 +2,11 @@ import type { Settings } from './types';
 
 export const DEFAULT_DAILY = { dailyReviews: 50, dailyPassages: 1, dailyPart5: 10 } as const;
 
+/** 아직 설정을 저장한 적 없을 때 쓰는 값 (목표 점수·날짜는 비움) */
+export function defaultSettings(userId: string, now: string): Settings {
+  return { userId, ...DEFAULT_DAILY, updatedAt: now };
+}
+
 /** 설정값이 규칙에 맞는지 검사한다. 문제가 없으면 빈 배열. */
 export function validateSettings(s: Settings): string[] {
   const errors: string[] = [];
