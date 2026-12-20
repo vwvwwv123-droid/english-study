@@ -197,3 +197,11 @@ button { font: inherit; color: inherit; }
 .font-preview .p-body { font-size: 17px; line-height: 1.6; }
 .font-preview .p-word { font-size: 30px; line-height: 1.1; }
 .font-preview .p-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 12px; font-size: 15px; }
+
+/* ===== 동기화 (설정) ===== */
+.sync-box { margin-bottom: 28px; padding: 16px; border: 1.5px solid var(--line); border-radius: 18px; }
+.sync-box h2 { margin-top: 0; }
+.sync-box p { margin: 6px 0; }
+.sync-box .row { gap: 8px; margin-top: 10px; }
+.sync-status.error { color: var(--no); }
+.sync-status.offline { color: var(--mut); }

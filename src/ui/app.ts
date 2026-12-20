@@ -13,12 +13,14 @@ import { renderSettings } from './settings';
 import { goNextStep, renderToday } from './today';
 import { renderWords } from './words';
 import { renderWrong } from './wrong';
+import { createSync, notifyingDb, type SyncController } from './sync';
 
 export interface AppContext {
   db: LocalDb;
   go: (hash: string) => void;
   /** 주소 ? 뒤의 값 (예: #/part5?today=1 → today=1). 화면을 열 때마다 바뀐다 */
   query: URLSearchParams;
+  sync: SyncController;
 }
 
 /** 아래 탭 (홈 · 읽기 · 단어장 · 기록). 이 네 화면에서만 보인다 */
@@ -31,15 +33,23 @@ function tabbar(current: string): HTMLElement {
 }
 
 export async function startApp(root: HTMLElement): Promise<void> {
-  let db: LocalDb;
+  let raw: LocalDb;
   try {
-    db = await openLocalDb();
+    raw = await openLocalDb();
   } catch {
     root.textContent = '이 브라우저에서는 기기 저장소(IndexedDB)를 쓸 수 없습니다. 시크릿 모드라면 일반 창에서 열어 주세요.';
     return;
   }
-  applyFonts((await db.getSettings(LOCAL_USER_ID)) ?? defaultSettings(LOCAL_USER_ID, nowIso()));
-  const ctx: AppContext = { db, go: (hash) => (location.hash = hash), query: new URLSearchParams() };
+  const fonts = async () => applyFonts((await raw.getSettings(LOCAL_USER_ID)) ?? defaultSettings(LOCAL_USER_ID, nowIso()));
+  await fonts();
+  // 다른 기기 기록을 받았으면: 글씨체 다시 적용, 보기만 하는 화면이면 새로 그림 (푸는 중인 화면은 건드리지 않음)
+  const sync = createSync(raw, () => {
+    void fonts();
+    const hash = location.hash.replace(/^#/, '').split('?')[0] || '/';
+    if (['/', '/read', '/words', '/wrong'].includes(hash)) void route();
+  });
+  const db = notifyingDb(raw, () => sync.changed());
+  const ctx: AppContext = { db, go: (hash) => (location.hash = hash), query: new URLSearchParams(), sync };
 
   const route = async () => {
     const [hash = '/', query = ''] = (location.hash.replace(/^#/, '') || '/').split('?');

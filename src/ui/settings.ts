@@ -6,6 +6,7 @@ import { nowIso } from '../store/user';
 import type { AppContext } from './app';
 import { h, iconLink, toast } from './dom';
 import { applyFonts } from './fonts';
+import { syncSection } from './sync-section';
 import { loadSettings } from './today';
 
 /** 영역마다 "이 화면이 이렇게 바뀐다"를 보여 주는 작은 예시 */
@@ -106,5 +107,5 @@ export async function renderSettings(root: HTMLElement, ctx: AppContext): Promis
     errorsEl,
     h('button', { class: 'btn primary big', type: 'submit' }, '저장'),
   );
-  root.append(h('header', { class: 'top' }, iconLink('back', '홈으로', '#/'), h('h1', {}, '설정')), form);
+  root.append(h('header', { class: 'top' }, iconLink('back', '홈으로', '#/'), h('h1', {}, '설정')), syncSection(ctx), form);
 }

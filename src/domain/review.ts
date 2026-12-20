@@ -8,10 +8,13 @@ export function newCard(word: UserWord, id: string, now: string): Card {
 }
 
 /** 카드가 없는 단어(M2 때 담은 단어 포함)에 카드를 만든다 */
-export function cardsToCreate(words: UserWord[], cards: Card[], makeId: () => string, now: string): Card[] {
+export function cardsToCreate(words: UserWord[], cards: Card[], makeId: (w: UserWord) => string, now: string): Card[] {
   const has = new Set(cards.filter((c) => c.kind === 'en-ko').map((c) => c.userWordId));
-  return words.filter((w) => !has.has(w.id)).map((w) => newCard(w, makeId(), now));
+  return words.filter((w) => !has.has(w.id)).map((w) => newCard(w, makeId(w), now));
 }
+
+/** 카드 id는 단어 id로 정한다 (D17). 폰과 PC가 같은 단어에 따로 카드를 만들어도 같은 카드가 된다 */
+export const cardIdOf = (w: UserWord): string => `${w.id}.en-ko`;
 
 /** 복습할 때가 된 카드. 오래 밀린 것부터, 하루 목표량(limit)까지 */
 export function dueCards(cards: Card[], now: Date, limit: number): Card[] {

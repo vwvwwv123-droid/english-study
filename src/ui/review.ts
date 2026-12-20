@@ -1,7 +1,7 @@
 // 복습 화면 (M3, F5·F6). 퀴즈로 먼저 떠올리게 하고, 맞히면 어려움/알아요/쉬움을 고른다.
 import { intervalLabel, preview } from '../domain/fsrs';
 import { blankQuiz, checkBlank, meaningQuiz, pickQuizType, type Quiz } from '../domain/quiz';
-import { applyRating, cardsToCreate, dueCards, memoryOf, reviewLogOf } from '../domain/review';
+import { applyRating, cardIdOf, cardsToCreate, dueCards, memoryOf, reviewLogOf } from '../domain/review';
 import type { Card, Rating, Sentence, UserWord } from '../domain/types';
 import { displayOf } from '../domain/wordbook';
 import { loadDictionary, loadPassage } from '../store/content';
@@ -15,7 +15,7 @@ const RATING_LABEL: Record<Rating, string> = { 1: '몰라요', 2: '어려움', 3
 /** 카드가 없는 단어에 카드를 만들어 저장하고, 전체 카드를 돌려준다 */
 export async function loadCards(ctx: AppContext, words: UserWord[]): Promise<Card[]> {
   const cards = await ctx.db.listCards(LOCAL_USER_ID);
-  const made = cardsToCreate(words, cards, newId, nowIso());
+  const made = cardsToCreate(words, cards, cardIdOf, nowIso());
   await ctx.db.addCards(made);
   return [...cards, ...made];
 }

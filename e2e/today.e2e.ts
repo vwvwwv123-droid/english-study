@@ -18,7 +18,7 @@ test('목표 설정 → 홈에 목표와 D-day', async ({ page }) => {
 
   await page.getByLabel('목표 점수').fill('803');
   await page.getByRole('button', { name: '저장' }).click();
-  await expect(page.getByRole('alert')).toContainText('5점 단위');
+  await expect(page.locator('form.settings ul.errors')).toContainText('5점 단위');
 
   await page.getByLabel('목표 점수').fill('800');
   await page.getByLabel('시험 날짜').fill('2027-03-21');
