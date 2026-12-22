@@ -1,0 +1,768 @@
+{
+  "source": "직접 작성 (영어공부 노트의 문법 강의를 바탕으로 만든 연습 문제, 기출 아님)",
+  "license": "own",
+  "lessons": [
+    {
+      "no": 1,
+      "title": "be동사와 일반동사",
+      "rule": "동작이면 do·does, 상태·장소면 am·is·are. 한 문장에 하나만 쓴다."
+    },
+    {
+      "no": 2,
+      "title": "명사의 단수·복수, a/an",
+      "rule": "하나면 앞에 a·an, 둘 이상이면 뒤에 -s."
+    },
+    {
+      "no": 3,
+      "title": "주어가 he·she·it일 때",
+      "rule": "he·she·it이면 동사에 -s. 단, does·doesn't 뒤는 맨몸."
+    },
+    {
+      "no": 4,
+      "title": "과거형",
+      "rule": "지난 일이면 과거형. did·didn't 뒤는 맨몸."
+    },
+    {
+      "no": 5,
+      "title": "현재진행형",
+      "rule": "지금 하는 중이면 am·is·are + -ing."
+    },
+    {
+      "no": 6,
+      "title": "미래",
+      "rule": "will + 맨몸, be going to + 맨몸."
+    },
+    {
+      "no": 7,
+      "title": "조동사",
+      "rule": "can·must·should 뒤는 맨몸. 주어가 뭐든 그대로."
+    },
+    {
+      "no": 8,
+      "title": "대명사",
+      "rule": "동사 앞은 I, 명사 앞은 my, 동사·전치사 뒤는 me, 혼자면 mine."
+    }
+  ],
+  "questions": [
+    {
+      "id": "g01.001",
+      "target": {
+        "lessonNo": 1
+      },
+      "part": 5,
+      "skill": "verb",
+      "stem": "_____ the manager in her office now?",
+      "choices": [
+        "Does",
+        "Is",
+        "Do",
+        "Are"
+      ],
+      "answer": 1,
+      "explanation": "사무실에 있는지(장소) 묻는 문장이고 동작을 나타내는 말이 없어요. 주어 the manager는 한 명이라 Is.",
+      "ko": "매니저는 지금 사무실에 있나요?"
+    },
+    {
+      "id": "g01.002",
+      "target": {
+        "lessonNo": 1
+      },
+      "part": 5,
+      "skill": "verb",
+      "stem": "Mr. Lee _____ not work on Sundays.",
+      "choices": [
+        "is",
+        "do",
+        "does",
+        "are"
+      ],
+      "answer": 2,
+      "explanation": "work(일하다)는 동작이라 does not을 써요. 주어가 한 사람이라 do가 아니라 does.",
+      "ko": "이 씨는 일요일에 일하지 않습니다."
+    },
+    {
+      "id": "g01.003",
+      "target": {
+        "lessonNo": 1
+      },
+      "part": 5,
+      "skill": "verb",
+      "stem": "The new printers _____ very fast.",
+      "choices": [
+        "is",
+        "do",
+        "does",
+        "are"
+      ],
+      "answer": 3,
+      "explanation": "fast(빠른)는 상태라 be동사 자리예요. printers가 여럿이라 are.",
+      "ko": "새 프린터들은 아주 빠릅니다."
+    },
+    {
+      "id": "g01.004",
+      "target": {
+        "lessonNo": 1
+      },
+      "part": 5,
+      "skill": "verb",
+      "stem": "_____ your store sell office chairs?",
+      "choices": [
+        "Is",
+        "Are",
+        "Do",
+        "Does"
+      ],
+      "answer": 3,
+      "explanation": "sell(팔다)은 동작이라 do 종류로 물어요. your store는 하나라 Does.",
+      "ko": "당신의 가게는 사무용 의자를 파나요?"
+    },
+    {
+      "id": "g01.005",
+      "target": {
+        "lessonNo": 1
+      },
+      "part": 5,
+      "skill": "verb",
+      "stem": "The meeting room _____ on the second floor.",
+      "choices": [
+        "is",
+        "are",
+        "does",
+        "do"
+      ],
+      "answer": 0,
+      "explanation": "2층에 있다(장소)는 말이라 be동사. 주어가 하나라 is.",
+      "ko": "회의실은 2층에 있습니다."
+    },
+    {
+      "id": "g02.001",
+      "target": {
+        "lessonNo": 2
+      },
+      "part": 5,
+      "skill": "number",
+      "stem": "Ms. Park bought two _____ for the office.",
+      "choices": [
+        "printer",
+        "printers",
+        "a printer",
+        "printing"
+      ],
+      "answer": 1,
+      "explanation": "two(둘)가 있으니 뒤에 -s가 붙은 printers. a는 '하나'라서 two와 같이 못 써요.",
+      "ko": "박 씨는 사무실용 프린터 두 대를 샀습니다."
+    },
+    {
+      "id": "g02.002",
+      "target": {
+        "lessonNo": 2
+      },
+      "part": 5,
+      "skill": "number",
+      "stem": "We need _____ assistant for the sales team.",
+      "choices": [
+        "a",
+        "an",
+        "two",
+        "many"
+      ],
+      "answer": 1,
+      "explanation": "assistant는 하나이고 모음 소리(a)로 시작해서 an. two, many 뒤라면 assistants여야 해요.",
+      "ko": "영업팀에 보조 직원 한 명이 필요합니다."
+    },
+    {
+      "id": "g02.003",
+      "target": {
+        "lessonNo": 2
+      },
+      "part": 5,
+      "skill": "number",
+      "stem": "All of the _____ are in the storage room.",
+      "choices": [
+        "box",
+        "a box",
+        "boxes",
+        "boxed"
+      ],
+      "answer": 2,
+      "explanation": "all(모두)과 are가 있으니 여럿, boxes.",
+      "ko": "상자는 모두 창고에 있습니다."
+    },
+    {
+      "id": "g02.004",
+      "target": {
+        "lessonNo": 2
+      },
+      "part": 5,
+      "skill": "number",
+      "stem": "Mr. Han is _____ at a local hospital.",
+      "choices": [
+        "doctor",
+        "doctors",
+        "an doctor",
+        "a doctor"
+      ],
+      "answer": 3,
+      "explanation": "한 사람의 직업이라 a가 필요해요. doctor는 자음 소리로 시작해서 a doctor.",
+      "ko": "한 씨는 지역 병원의 의사입니다."
+    },
+    {
+      "id": "g02.005",
+      "target": {
+        "lessonNo": 2
+      },
+      "part": 5,
+      "skill": "number",
+      "stem": "There are many _____ in the lobby today.",
+      "choices": [
+        "visitor",
+        "a visitor",
+        "visit",
+        "visitors"
+      ],
+      "answer": 3,
+      "explanation": "many(많은) 뒤에는 여럿을 나타내는 -s, visitors.",
+      "ko": "오늘 로비에 방문객이 많습니다."
+    },
+    {
+      "id": "g03.001",
+      "target": {
+        "lessonNo": 3
+      },
+      "part": 5,
+      "skill": "verb",
+      "stem": "The store _____ at 9 A.M. every day.",
+      "choices": [
+        "opens",
+        "open",
+        "opening",
+        "to open"
+      ],
+      "answer": 0,
+      "explanation": "the store는 it과 같아서 동사에 -s, opens.",
+      "ko": "가게는 매일 오전 9시에 엽니다."
+    },
+    {
+      "id": "g03.002",
+      "target": {
+        "lessonNo": 3
+      },
+      "part": 5,
+      "skill": "verb",
+      "stem": "Ms. Kim _____ an e-mail to her team every Monday.",
+      "choices": [
+        "send",
+        "sends",
+        "sending",
+        "to send"
+      ],
+      "answer": 1,
+      "explanation": "Ms. Kim은 she와 같아서 sends. every Monday는 평소 하는 일이에요.",
+      "ko": "김 씨는 월요일마다 팀에 이메일을 보냅니다."
+    },
+    {
+      "id": "g03.003",
+      "target": {
+        "lessonNo": 3
+      },
+      "part": 5,
+      "skill": "verb",
+      "stem": "Our customers _____ fast delivery.",
+      "choices": [
+        "wants",
+        "want",
+        "wanting",
+        "to want"
+      ],
+      "answer": 1,
+      "explanation": "customers는 여럿(they)이라 동사에 -s를 안 붙여요. want.",
+      "ko": "우리 고객들은 빠른 배송을 원합니다."
+    },
+    {
+      "id": "g03.004",
+      "target": {
+        "lessonNo": 3
+      },
+      "part": 5,
+      "skill": "verb",
+      "stem": "The delivery service does not _____ on Sundays.",
+      "choices": [
+        "operates",
+        "operated",
+        "operate",
+        "operating"
+      ],
+      "answer": 2,
+      "explanation": "does not 뒤의 동사는 맨몸. -s는 이미 does로 옮겨 갔어요.",
+      "ko": "배송 서비스는 일요일에 운영하지 않습니다."
+    },
+    {
+      "id": "g03.005",
+      "target": {
+        "lessonNo": 3
+      },
+      "part": 5,
+      "skill": "verb",
+      "stem": "Mr. Choi _____ a meeting every Friday afternoon.",
+      "choices": [
+        "have",
+        "having",
+        "to have",
+        "has"
+      ],
+      "answer": 3,
+      "explanation": "Mr. Choi는 he와 같아요. have는 haves가 아니라 has로 바뀌어요.",
+      "ko": "최 씨는 금요일 오후마다 회의가 있습니다."
+    },
+    {
+      "id": "g04.001",
+      "target": {
+        "lessonNo": 4
+      },
+      "part": 5,
+      "skill": "tense",
+      "stem": "We _____ your order two days ago.",
+      "choices": [
+        "ship",
+        "will ship",
+        "shipped",
+        "are shipping"
+      ],
+      "answer": 2,
+      "explanation": "two days ago(이틀 전)가 있으니 과거형 shipped.",
+      "ko": "이틀 전에 주문하신 물건을 보냈습니다."
+    },
+    {
+      "id": "g04.002",
+      "target": {
+        "lessonNo": 4
+      },
+      "part": 5,
+      "skill": "tense",
+      "stem": "The printer did not _____ yesterday.",
+      "choices": [
+        "work",
+        "worked",
+        "works",
+        "working"
+      ],
+      "answer": 0,
+      "explanation": "did not 뒤는 맨몸. 과거 표시는 did가 이미 했어요.",
+      "ko": "프린터가 어제 작동하지 않았습니다."
+    },
+    {
+      "id": "g04.003",
+      "target": {
+        "lessonNo": 4
+      },
+      "part": 5,
+      "skill": "tense",
+      "stem": "The managers _____ in Busan last week.",
+      "choices": [
+        "was",
+        "were",
+        "are",
+        "did"
+      ],
+      "answer": 1,
+      "explanation": "부산에 있었다(장소)라 be동사. 지난주이고 여럿이라 were.",
+      "ko": "매니저들은 지난주에 부산에 있었습니다."
+    },
+    {
+      "id": "g04.004",
+      "target": {
+        "lessonNo": 4
+      },
+      "part": 5,
+      "skill": "tense",
+      "stem": "Ms. Lee _____ to the Seoul office last Monday.",
+      "choices": [
+        "goes",
+        "went",
+        "go",
+        "will go"
+      ],
+      "answer": 1,
+      "explanation": "last Monday(지난 월요일)는 과거. go의 과거형은 went.",
+      "ko": "이 씨는 지난 월요일에 서울 사무실에 갔습니다."
+    },
+    {
+      "id": "g04.005",
+      "target": {
+        "lessonNo": 4
+      },
+      "part": 5,
+      "skill": "tense",
+      "stem": "_____ you receive the package last night?",
+      "choices": [
+        "Do",
+        "Were",
+        "Did",
+        "Are"
+      ],
+      "answer": 2,
+      "explanation": "receive(받다)는 동작이고 last night(어젯밤)은 과거라 Did.",
+      "ko": "어젯밤에 소포를 받으셨나요?"
+    },
+    {
+      "id": "g05.001",
+      "target": {
+        "lessonNo": 5
+      },
+      "part": 5,
+      "skill": "tense",
+      "stem": "The technician is _____ the copy machine now.",
+      "choices": [
+        "repairing",
+        "repair",
+        "repairs",
+        "repaired"
+      ],
+      "answer": 0,
+      "explanation": "now(지금)가 있고 앞에 is가 있으니 repairing.",
+      "ko": "기술자가 지금 복사기를 고치고 있습니다."
+    },
+    {
+      "id": "g05.002",
+      "target": {
+        "lessonNo": 5
+      },
+      "part": 5,
+      "skill": "tense",
+      "stem": "The workers _____ painting the lobby right now.",
+      "choices": [
+        "is",
+        "do",
+        "are",
+        "have"
+      ],
+      "answer": 2,
+      "explanation": "painting 앞에는 be동사. workers가 여럿이라 are.",
+      "ko": "작업자들이 지금 로비를 칠하고 있습니다."
+    },
+    {
+      "id": "g05.003",
+      "target": {
+        "lessonNo": 5
+      },
+      "part": 5,
+      "skill": "tense",
+      "stem": "Ms. Jung _____ with a customer at the moment.",
+      "choices": [
+        "is talking",
+        "talk",
+        "talking",
+        "are talking"
+      ],
+      "answer": 0,
+      "explanation": "at the moment는 '지금'. 한 사람이라 is talking. talking 혼자서는 동사 자리에 못 와요.",
+      "ko": "정 씨는 지금 고객과 이야기하고 있습니다."
+    },
+    {
+      "id": "g05.004",
+      "target": {
+        "lessonNo": 5
+      },
+      "part": 5,
+      "skill": "tense",
+      "stem": "We are not _____ orders at the moment.",
+      "choices": [
+        "take",
+        "taking",
+        "takes",
+        "took"
+      ],
+      "answer": 1,
+      "explanation": "are not 뒤에 '하는 중'을 나타내는 -ing, taking.",
+      "ko": "지금은 주문을 받고 있지 않습니다."
+    },
+    {
+      "id": "g05.005",
+      "target": {
+        "lessonNo": 5
+      },
+      "part": 5,
+      "skill": "tense",
+      "stem": "_____ the team preparing for the event now?",
+      "choices": [
+        "Does",
+        "Is",
+        "Do",
+        "Did"
+      ],
+      "answer": 1,
+      "explanation": "preparing이 있으니 be동사를 앞으로 보내서 물어요. the team은 하나라 Is.",
+      "ko": "팀이 지금 행사를 준비하고 있나요?"
+    },
+    {
+      "id": "g06.001",
+      "target": {
+        "lessonNo": 6
+      },
+      "part": 5,
+      "skill": "tense",
+      "stem": "The new store _____ next month.",
+      "choices": [
+        "opened",
+        "opening",
+        "was open",
+        "will open"
+      ],
+      "answer": 3,
+      "explanation": "next month(다음 달)는 미래라 will open.",
+      "ko": "새 가게는 다음 달에 엽니다."
+    },
+    {
+      "id": "g06.002",
+      "target": {
+        "lessonNo": 6
+      },
+      "part": 5,
+      "skill": "tense",
+      "stem": "The company will _____ a new product soon.",
+      "choices": [
+        "introduce",
+        "introduces",
+        "introduced",
+        "introducing"
+      ],
+      "answer": 0,
+      "explanation": "will 뒤는 맨몸, introduce.",
+      "ko": "회사는 곧 새 제품을 소개할 것입니다."
+    },
+    {
+      "id": "g06.003",
+      "target": {
+        "lessonNo": 6
+      },
+      "part": 5,
+      "skill": "tense",
+      "stem": "Mr. Park is going to _____ our office tomorrow.",
+      "choices": [
+        "visits",
+        "visited",
+        "visit",
+        "visiting"
+      ],
+      "answer": 2,
+      "explanation": "be going to 뒤는 맨몸, visit.",
+      "ko": "박 씨는 내일 우리 사무실을 방문할 예정입니다."
+    },
+    {
+      "id": "g06.004",
+      "target": {
+        "lessonNo": 6
+      },
+      "part": 5,
+      "skill": "tense",
+      "stem": "The staff members _____ going to attend the workshop next week.",
+      "choices": [
+        "are",
+        "is",
+        "will",
+        "do"
+      ],
+      "answer": 0,
+      "explanation": "going to 앞에는 be동사. staff members가 여럿이라 are. will과 be going to는 겹쳐 쓰지 않아요.",
+      "ko": "직원들은 다음 주에 워크숍에 참석할 예정입니다."
+    },
+    {
+      "id": "g06.005",
+      "target": {
+        "lessonNo": 6
+      },
+      "part": 5,
+      "skill": "tense",
+      "stem": "The manager will _____ busy tomorrow afternoon.",
+      "choices": [
+        "is",
+        "be",
+        "was",
+        "being"
+      ],
+      "answer": 1,
+      "explanation": "busy(바쁜)는 상태라 be동사가 필요하고, will 뒤라서 맨몸 be.",
+      "ko": "매니저는 내일 오후에 바쁠 것입니다."
+    },
+    {
+      "id": "g07.001",
+      "target": {
+        "lessonNo": 7
+      },
+      "part": 5,
+      "skill": "verb",
+      "stem": "Employees must _____ their ID cards at all times.",
+      "choices": [
+        "wears",
+        "wore",
+        "wearing",
+        "wear"
+      ],
+      "answer": 3,
+      "explanation": "must 뒤는 맨몸, wear.",
+      "ko": "직원들은 항상 신분증을 착용해야 합니다."
+    },
+    {
+      "id": "g07.002",
+      "target": {
+        "lessonNo": 7
+      },
+      "part": 5,
+      "skill": "verb",
+      "stem": "Visitors should _____ at the front desk first.",
+      "choices": [
+        "registers",
+        "registered",
+        "registering",
+        "register"
+      ],
+      "answer": 3,
+      "explanation": "should 뒤는 맨몸, register.",
+      "ko": "방문객은 먼저 안내 데스크에서 등록하는 것이 좋습니다."
+    },
+    {
+      "id": "g07.003",
+      "target": {
+        "lessonNo": 7
+      },
+      "part": 5,
+      "skill": "verb",
+      "stem": "You _____ use the parking lot for free.",
+      "choices": [
+        "can",
+        "are",
+        "does",
+        "having"
+      ],
+      "answer": 0,
+      "explanation": "use(쓰다) 앞에서 '~해도 된다'를 더하는 말은 can. are는 동작 앞에 바로 못 오고, you 뒤에는 does를 안 써요.",
+      "ko": "주차장을 무료로 이용할 수 있습니다."
+    },
+    {
+      "id": "g07.004",
+      "target": {
+        "lessonNo": 7
+      },
+      "part": 5,
+      "skill": "verb",
+      "stem": "Ms. Yoon can _____ three languages.",
+      "choices": [
+        "speaks",
+        "spoke",
+        "speak",
+        "speaking"
+      ],
+      "answer": 2,
+      "explanation": "주어가 한 사람이어도 can 뒤는 맨몸, speak.",
+      "ko": "윤 씨는 세 가지 언어를 할 수 있습니다."
+    },
+    {
+      "id": "g07.005",
+      "target": {
+        "lessonNo": 7
+      },
+      "part": 5,
+      "skill": "verb",
+      "stem": "All guests must _____ quiet in the library.",
+      "choices": [
+        "be",
+        "are",
+        "is",
+        "being"
+      ],
+      "answer": 0,
+      "explanation": "quiet(조용한)는 상태라 be동사가 필요하고, must 뒤라서 맨몸 be.",
+      "ko": "모든 손님은 도서관에서 조용히 해야 합니다."
+    },
+    {
+      "id": "g08.001",
+      "target": {
+        "lessonNo": 8
+      },
+      "part": 5,
+      "skill": "pronoun",
+      "stem": "Ms. Kim will send _____ report this afternoon.",
+      "choices": [
+        "she",
+        "hers",
+        "her",
+        "they"
+      ],
+      "answer": 2,
+      "explanation": "뒤에 명사 report가 있으니 '그녀의', her.",
+      "ko": "김 씨는 오늘 오후에 자신의 보고서를 보낼 것입니다."
+    },
+    {
+      "id": "g08.002",
+      "target": {
+        "lessonNo": 8
+      },
+      "part": 5,
+      "skill": "pronoun",
+      "stem": "Please contact _____ if you have any questions.",
+      "choices": [
+        "we",
+        "our",
+        "they",
+        "us"
+      ],
+      "answer": 3,
+      "explanation": "동사 contact 뒤라 '우리에게', us.",
+      "ko": "질문이 있으면 저희에게 연락해 주세요."
+    },
+    {
+      "id": "g08.003",
+      "target": {
+        "lessonNo": 8
+      },
+      "part": 5,
+      "skill": "pronoun",
+      "stem": "After lunch, _____ will meet the new manager.",
+      "choices": [
+        "us",
+        "our",
+        "him",
+        "we"
+      ],
+      "answer": 3,
+      "explanation": "동사 will meet 앞이라 주어 자리, we.",
+      "ko": "점심 후에 우리는 새 매니저를 만날 것입니다."
+    },
+    {
+      "id": "g08.004",
+      "target": {
+        "lessonNo": 8
+      },
+      "part": 5,
+      "skill": "pronoun",
+      "stem": "This desk is mine, and that one is _____.",
+      "choices": [
+        "yours",
+        "your",
+        "my",
+        "their"
+      ],
+      "answer": 0,
+      "explanation": "뒤에 명사 없이 혼자 있으니 '너의 것', yours. 나머지는 뒤에 명사가 있어야 해요.",
+      "ko": "이 책상은 제 것이고 저것은 당신 것입니다."
+    },
+    {
+      "id": "g08.005",
+      "target": {
+        "lessonNo": 8
+      },
+      "part": 5,
+      "skill": "pronoun",
+      "stem": "The employees finished _____ work early.",
+      "choices": [
+        "they",
+        "them",
+        "their",
+        "theirs"
+      ],
+      "answer": 2,
+      "explanation": "뒤에 명사 work가 있으니 '그들의', their.",
+      "ko": "직원들은 일을 일찍 끝냈습니다."
+    }
+  ]
+}

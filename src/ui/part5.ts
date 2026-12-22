@@ -1,6 +1,6 @@
-// Part 5 품사 자리 훈련 (F12) + 틀리면 원인 고르기 (F13)
+// Part 5: 품사 자리 훈련 (F12), 문법 강의 문제 (F18) + 틀리면 원인 고르기 (F13)
 import { CAUSE_LABEL, POS_LABEL } from '../domain/labels';
-import { attemptOf, pickQuestions, wrongNote } from '../domain/part5';
+import { attemptOf, lessonQuestions, pickQuestions, wrongNote } from '../domain/part5';
 import type { Question, WrongCause } from '../domain/types';
 import { loadDictionary, loadPart5 } from '../store/content';
 import { LOCAL_USER_ID, newId } from '../store/user';
@@ -13,7 +13,11 @@ const CAUSES = Object.keys(CAUSE_LABEL) as WrongCause[];
 export async function renderPart5(root: HTMLElement, ctx: AppContext): Promise<void> {
   const [part5, dict, attempts, today] = await Promise.all([loadPart5(), loadDictionary(), ctx.db.listAttempts(LOCAL_USER_ID), loadToday(ctx)]);
   const cause = ctx.query.get('cause') as WrongCause | null;
-  const queue: Question[] = cause && cause in CAUSE_LABEL
+  const lesson = part5.lessons.find((l) => String(l.no) === ctx.query.get('lesson'));
+  const back = lesson ? '#/grammar' : '#/';
+  const queue: Question[] = lesson
+    ? pickQuestions(lessonQuestions(part5.questions, lesson.no), attempts, Infinity)
+    : cause && cause in CAUSE_LABEL
     ? wrongNote(part5.questions, attempts)[cause]
     : pickQuestions(part5.questions, attempts, ctx.query.has('today') ? today.part5Left : today.settings.dailyPart5 || 10);
   const points = new Map(part5.examPoints.map((e) => [e.id, e]));
@@ -22,7 +26,7 @@ export async function renderPart5(root: HTMLElement, ctx: AppContext): Promise<v
   const stage = h('section', { class: 'quiz part5' });
   const dock = panel('답 고르기');
   root.append(
-    h('header', { class: 'top' }, iconLink('close', '그만하기', '#/'), h('h1', {}, cause ? '오답 다시 풀기' : 'Part 5 · 품사 자리'), progress),
+    h('header', { class: 'top' }, iconLink('close', '그만하기', back), h('h1', {}, lesson ? `${lesson.no}강 ${lesson.title}` : cause ? '오답 다시 풀기' : 'Part 5'), progress),
     stage, dock,
   );
   if (queue.length === 0) {
@@ -39,7 +43,7 @@ export async function renderPart5(root: HTMLElement, ctx: AppContext): Promise<v
     if (!q) {
       stage.replaceChildren(h('h2', {}, `${queue.length}문제 중 ${right}개 맞혔어요`));
       setPanel(dock,
-        nextStepButton(ctx) ?? h('a', { class: 'btn hi big', href: '#/' }, '홈으로'),
+        lesson ? h('a', { class: 'btn hi big', href: back }, '다른 강의 고르기') : nextStepButton(ctx) ?? h('a', { class: 'btn hi big', href: '#/' }, '홈으로'),
         h('a', { class: 'btn big', href: '#/wrong' }, '틀린 문제 보기'),
       );
       return;
@@ -63,6 +67,8 @@ export async function renderPart5(root: HTMLElement, ctx: AppContext): Promise<v
       const ok = k === q.answer;
       gap.textContent = q.choices[q.answer]!;
       gap.classList.add('done');
+      const lessonNo = 'lessonNo' in q.target ? q.target.lessonNo : undefined;
+      const rule = part5.lessons.find((l) => l.no === lessonNo);
       const ep = 'examPointId' in q.target ? points.get(q.target.examPointId) : undefined;
       const family = ep ? dict.familyOf(ep.lexemeId) : [];
       // care처럼 명사·동사 모양이 같으면 둘 다 찾아진다. 해설에 적힌 품사만 형광펜으로 표시한다
@@ -74,6 +80,8 @@ export async function renderPart5(root: HTMLElement, ctx: AppContext): Promise<v
           h('div', { class: 'verdict ' + (ok ? 'ok' : 'no') }, ok ? '맞았어요' : '아쉬워요'),
           ok ? null : h('div', { class: 'muted' }, `내가 고른 답: ${q.choices[k]!}`),
           h('div', {}, q.explanation),
+          q.ko ? h('div', { class: 'muted' }, q.ko) : null,
+          rule ? h('div', { class: 'lesson-rule' }, h('b', {}, `${rule.no}강 `), rule.rule) : null,
           family.length
             ? h('div', { class: 'family', role: 'group', 'aria-label': '단어 가족' },
                 ...family.map((l) => h('div', { class: answerIds.has(l.id) ? 'on' : '' },

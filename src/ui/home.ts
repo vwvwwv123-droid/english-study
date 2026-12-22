@@ -36,6 +36,7 @@ export async function renderHome(root: HTMLElement, ctx: AppContext): Promise<vo
     stepTiles(today),
     h('div', { class: 'rows' },
       wrong > 0 ? row('#/wrong', `지난번에 틀린 ${wrong}문제`, '다시 풀기') : null,
+      row('#/grammar', '문법 문제', `${Math.max(...part5.lessons.map((l) => l.no))}강까지`),
       row('#/words', '내 단어장', `${words.length}개`),
     ),
   );

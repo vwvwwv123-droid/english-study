@@ -1,5 +1,5 @@
 // Part 5 문제 고르기·오답 노트 (설계 5장 "오늘 할 일", "문제 풀기"). 기록(attempt)만 보고 계산한다.
-import type { Attempt, Question, Skill, WrongCause } from './types';
+import type { Attempt, Lesson, Question, Skill, WrongCause } from './types';
 
 /** 문제마다 가장 최근에 푼 기록 */
 export function lastAttempts(attempts: Attempt[]): Map<string, Attempt> {
@@ -59,6 +59,20 @@ export function wrongNote(questions: Question[], attempts: Attempt[]): Record<Wr
     if (a && !a.correct) note[a.cause ?? 'grammar'].push(q);
   }
   return note;
+}
+
+/** 강의 하나의 문제 */
+export function lessonQuestions(questions: Question[], no: number): Question[] {
+  return questions.filter((q) => 'lessonNo' in q.target && q.target.lessonNo === no);
+}
+
+/** 강의마다 문제 수와, 마지막에 맞힌 문제 수 */
+export function lessonProgress(lessons: Lesson[], questions: Question[], attempts: Attempt[]): { lesson: Lesson; total: number; right: number; tried: number }[] {
+  const last = lastAttempts(attempts);
+  return lessons.map((lesson) => {
+    const qs = lessonQuestions(questions, lesson.no);
+    return { lesson, total: qs.length, tried: qs.filter((q) => last.has(q.id)).length, right: qs.filter((q) => last.get(q.id)?.correct).length };
+  });
 }
 
 /** 문제 한 번 푼 기록 (추가만, D3). 틀렸으면 원인이 있어야 한다 */

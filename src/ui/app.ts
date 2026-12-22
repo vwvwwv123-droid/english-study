@@ -4,6 +4,7 @@ import { openLocalDb, type LocalDb } from '../store/local-db';
 import { LOCAL_USER_ID, nowIso } from '../store/user';
 import { h, icon, type IconName } from './dom';
 import { applyFonts } from './fonts';
+import { renderGrammar } from './grammar';
 import { renderHome } from './home';
 import { renderPart5 } from './part5';
 import { renderReadList } from './readlist';
@@ -66,6 +67,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
       else if (hash === '/today') await renderToday(root, ctx);
       else if (hash === '/today/next') await goNextStep(ctx);
       else if (hash === '/part5') await renderPart5(root, ctx);
+      else if (hash === '/grammar') await renderGrammar(root, ctx);
       else if (hash === '/wrong') await renderWrong(root, ctx);
       else if (hash === '/settings') await renderSettings(root, ctx);
       else await renderHome(root, ctx);

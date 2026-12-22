@@ -1,7 +1,7 @@
 // 콘텐츠 원본(content-src)을 앱용 데이터로 바꾸고, 규칙에 맞는지 검사한다 (설계 6장, N5).
 // 화면·파일과 무관한 순수 함수라서 테스트할 수 있다. 파일 읽기·쓰기는 scripts/build-content.ts가 한다.
 import { buildLemmaIndex, findLexemes } from './lemma';
-import type { Cefr, ExamPoint, Form, Genre, Lexeme, Passage, Question, Sense, Sentence, Token, WordFamilyMember } from './types';
+import type { Cefr, ExamPoint, Form, Genre, Lesson, Lexeme, Passage, Question, Sense, Sentence, Token, WordFamilyMember } from './types';
 
 export interface DictionarySource {
   lexemes: Lexeme[];
@@ -109,6 +109,14 @@ export function compilePassage(src: PassageSource, d: DictionarySource): { passa
   return { passage, errors };
 }
 
+/** 문법 원본: 강의와 강의별 문제 (content-src/grammar.json) */
+export interface GrammarSource {
+  source: string;
+  license: string;
+  lessons: Lesson[];
+  questions: Question[];
+}
+
 /** Part 5 원본: 출제 포인트와 문제 (content-src/part5.json) */
 export interface Part5Source {
   source: string;
@@ -150,6 +158,26 @@ export function checkPart5(src: Part5Source, d: DictionarySource): string[] {
   return errors;
 }
 
+/** 문법 문제 검사 (F18): 모든 문제가 있는 강의를 가리키고, 문제 없는 강의가 없어야 한다 */
+export function checkGrammar(src: GrammarSource): string[] {
+  const errors: string[] = [];
+  if (!src.source.trim()) errors.push('문법: 출처(source)가 비어 있음');
+  if (!src.license.trim()) errors.push('문법: 라이선스(license)가 비어 있음');
+  for (const no of duplicates(src.lessons.map((l) => String(l.no)))) errors.push(`강의 번호 중복: ${no}`);
+  for (const id of duplicates(src.questions.map((q) => q.id))) errors.push(`문제 id 중복: ${id}`);
+  const used = new Set<number>();
+  const nos = new Set(src.lessons.map((l) => l.no));
+  for (const q of src.questions) {
+    errors.push(...checkQuestion(q));
+    if (!q.stem.includes('_____')) errors.push(`문제 ${q.id}: 빈칸(_____)이 없음`);
+    if (!q.ko?.trim()) errors.push(`문제 ${q.id}: 해석이 비어 있음`);
+    if (!('lessonNo' in q.target) || !nos.has(q.target.lessonNo)) errors.push(`문제 ${q.id}: 없는 강의를 가리킴`);
+    else used.add(q.target.lessonNo);
+  }
+  for (const l of src.lessons) if (!used.has(l.no)) errors.push(`${l.no}강: 문제가 없음`);
+  return errors;
+}
+
 /** 단어가 속한 가족의 단어 id 모음 (자기 자신 포함). 가족이 없으면 빈 모음 */
 export function familyOf(lexemeId: string, families: WordFamilyMember[]): Set<string> {
   const ids = new Set(families.filter((m) => m.lexemeId === lexemeId).map((m) => m.familyId));
@@ -159,6 +187,7 @@ export function familyOf(lexemeId: string, families: WordFamilyMember[]): Set<st
 export function checkQuestion(q: Question): string[] {
   const errors: string[] = [];
   if (q.choices.length < 2) errors.push(`문제 ${q.id}: 보기가 2개 미만`);
+  if (new Set(q.choices).size !== q.choices.length) errors.push(`문제 ${q.id}: 같은 보기가 두 번 나옴`);
   if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.choices.length) errors.push(`문제 ${q.id}: 정답 번호가 보기 밖`);
   if (!q.explanation.trim()) errors.push(`문제 ${q.id}: 해설이 비어 있음`);
   return errors;

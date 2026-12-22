@@ -2,7 +2,7 @@
 // 오류가 하나라도 있으면 파일을 만들지 않고 실패한다 (설계 6장, N5).
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { checkDictionary, checkPart5, compilePassage, type DictionarySource, type PassageSource, type Part5Source } from '../src/domain/content';
+import { checkDictionary, checkGrammar, checkPart5, compilePassage, type DictionarySource, type GrammarSource, type PassageSource, type Part5Source } from '../src/domain/content';
 
 const SRC = 'content-src';
 const OUT = join('public', 'content');
@@ -25,6 +25,8 @@ for (const f of files) {
 
 const part5 = await readJson<Part5Source>(join(SRC, 'part5.json'));
 errors.push(...checkPart5(part5, dict));
+const grammar = await readJson<GrammarSource>(join(SRC, 'grammar.json'));
+errors.push(...checkGrammar(grammar));
 
 if (errors.length) {
   console.error(`콘텐츠 검사 실패 (${errors.length}건)`);
@@ -43,4 +45,5 @@ await writeFile(
 );
 for (const p of passages) await writeFile(join(OUT, 'passages', p.id + '.json'), JSON.stringify(p));
 await writeFile(join(OUT, 'part5.json'), JSON.stringify({ version: CONTENT_VERSION, ...part5 }));
-console.log(`콘텐츠 검사 통과: 단어 ${dict.lexemes.length}, 뜻 ${dict.senses.length}, 글 ${passages.length}, Part 5 문제 ${part5.questions.length}`);
+await writeFile(join(OUT, 'grammar.json'), JSON.stringify({ version: CONTENT_VERSION, ...grammar }));
+console.log(`콘텐츠 검사 통과: 단어 ${dict.lexemes.length}, 뜻 ${dict.senses.length}, 글 ${passages.length}, Part 5 문제 ${part5.questions.length}, 문법 문제 ${grammar.questions.length} (${grammar.lessons.length}강)`);

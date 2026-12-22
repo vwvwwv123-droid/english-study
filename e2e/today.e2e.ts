@@ -32,7 +32,8 @@ test('목표 설정 → 홈에 목표와 D-day', async ({ page }) => {
 });
 
 test('오늘 할 일: 새 글 → Part 5 → 끝, 틀린 문제는 오답 노트로', async ({ page }) => {
-  const { questions } = (await (await page.request.get('./content/part5.json')).json()) as { questions: Q[] };
+  const load = async (f: string) => ((await (await page.request.get(`./content/${f}.json`)).json()) as { questions: Q[] }).questions;
+  const questions = [...(await load('part5')), ...(await load('grammar'))];
 
   // Part 5는 2문제로 줄여 둔다
   await page.goto('./#/settings');
@@ -56,8 +57,8 @@ test('오늘 할 일: 새 글 → Part 5 → 끝, 틀린 문제는 오답 노트
   const firstStem = (await page.locator('.blank-sent').textContent())!;
   await page.locator('.choice').nth((a1 + 1) % 4).click();
   await expect(page.getByText('아쉬워요')).toBeVisible();
-  await expect(page.locator('.family > div')).not.toHaveCount(0);
-  await expect(page.locator('.family > div.on')).toHaveCount(1);
+  // 품사 문제면 단어 가족(정답 하나만 형광펜), 문법 문제면 강의 규칙이 나온다
+  await expect(page.locator('.family > div.on, .lesson-rule')).toHaveCount(1);
   await page.getByRole('button', { name: '해석이 꼬였어요' }).click();
 
   // 둘째 문제: 맞히기

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkDictionary, checkPart5, checkQuestion, compilePassage, countWords, findWord, type DictionarySource, type PassageSource, type Part5Source } from './content';
+import { checkDictionary, checkGrammar, checkPart5, checkQuestion, compilePassage, countWords, findWord, type DictionarySource, type PassageSource, type GrammarSource, type Part5Source } from './content';
 
 const dict: DictionarySource = {
   lexemes: [
@@ -85,4 +85,15 @@ describe('Part 5 검사', () => {
   it('없는 출제 포인트를 잡는다', () => {
     expect(checkPart5(src(['success', 'succeed'], 'ep.none'), d)).toHaveLength(1);
   });
+});
+
+describe('문법 문제 검사', () => {
+  const src = (over: Partial<GrammarSource['questions'][0]> = {}): GrammarSource => ({
+    source: '직접 작성', license: 'own', lessons: [{ no: 7, title: '조동사', rule: '뒤는 맨몸' }],
+    questions: [{ id: 'g1', target: { lessonNo: 7 }, part: 5, skill: 'verb', stem: 'You must _____ it.', choices: ['wear', 'wears'], answer: 0, explanation: '맨몸', ko: '입어야 한다', ...over }],
+  });
+  it('올바르면 통과', () => expect(checkGrammar(src())).toEqual([]));
+  it('없는 강의를 가리키면 잡는다 (그 강의에 문제가 없는 것도)', () => expect(checkGrammar(src({ target: { lessonNo: 9 } }))).toHaveLength(2));
+  it('같은 보기가 두 번이면 잡는다', () => expect(checkGrammar(src({ choices: ['wear', 'wear'] }))).toHaveLength(1));
+  it('해석이 비면 잡는다', () => expect(checkGrammar(src({ ko: '' }))).toHaveLength(1));
 });

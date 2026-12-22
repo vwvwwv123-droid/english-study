@@ -79,18 +79,25 @@ export interface ExamPoint {
 }
 
 export type Skill =
-  | 'pos' | 'tense' | 'prep' | 'vocab' | 'collocation' | 'paraphrase' | 'conj' | 'pronoun' | 'comprehension';
+  | 'pos' | 'verb' | 'number' | 'tense' | 'prep' | 'vocab' | 'collocation' | 'paraphrase' | 'conj' | 'pronoun' | 'comprehension';
 
 export interface Question {
   id: string;
-  target: { passageId: string } | { examPointId: string };
+  target: { passageId: string } | { examPointId: string } | { lessonNo: number };
   part: 5 | 6 | 7;
   skill: Skill;
-  lessonNo?: number; // 영어공부 노트의 문법 강의 번호
   stem: string;
   choices: string[];
   answer: number; // choices의 번호 (0부터)
   explanation: string;
+  ko?: string; // 문장 해석 (채점 뒤에 보여 준다)
+}
+
+/** 영어공부 노트의 문법 강의 하나. 마친 강의만 넣는다 (D19) */
+export interface Lesson {
+  no: number;
+  title: string;
+  rule: string; // 한 줄 규칙
 }
 
 // ===== 사용자: 사람마다 다른 데이터 (모두 userId를 가진다) =====
