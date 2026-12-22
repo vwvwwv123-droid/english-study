@@ -3,6 +3,23 @@ import type { Settings } from './types';
 
 export const DEFAULT_DAILY = { dailyReviews: 50, dailyPassages: 1, dailyPart5: 10 } as const;
 
+export type DailyKey = keyof typeof DEFAULT_DAILY;
+
+/** 하루 목표량 세 가지: 굴리는 숫자의 최대값과 간격. 간격에 없는 수(예: 43)는 직접 입력한다 */
+export const DAILY_ITEMS: { key: DailyKey; label: string; unit: string; max: number; step: number }[] = [
+  { key: 'dailyReviews', label: '단어 복습', unit: '개', max: 300, step: 5 },
+  { key: 'dailyPassages', label: '글 읽기', unit: '편', max: 20, step: 1 },
+  { key: 'dailyPart5', label: 'Part 5', unit: '문제', max: 100, step: 1 },
+];
+
+/** 굴리는 숫자 목록. 지금 값이 간격에 안 맞거나 최대보다 커도 목록에 끼워 넣는다 */
+export function wheelValues(max: number, step: number, current: number): number[] {
+  const out: number[] = [];
+  for (let n = 0; n <= max; n += step) out.push(n);
+  if (!out.includes(current)) out.push(current);
+  return out.sort((a, b) => a - b);
+}
+
 /** 아직 설정을 저장한 적 없을 때 쓰는 값 (목표 점수·날짜는 비움) */
 export function defaultSettings(userId: string, now: string): Settings {
   return { userId, ...DEFAULT_DAILY, updatedAt: now };

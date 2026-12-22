@@ -1,7 +1,7 @@
 // 오늘 할 일 화면 (F11). 복습 → 새 글 → Part 5를 버튼 하나로 이어서 한다.
 import { GENRE_LABEL } from '../domain/labels';
 import { dueCards } from '../domain/review';
-import { defaultSettings } from '../domain/settings';
+import { defaultSettings, validateSettings } from '../domain/settings';
 import { isToday, nextStep, pickPassage, reviewsLeftToday, todaySteps, type StepKey, type TodayStep } from '../domain/today';
 import type { Settings } from '../domain/types';
 import { loadPassageList, type PassageMeta } from '../store/content';
@@ -10,7 +10,30 @@ import type { AppContext } from './app';
 import { h, iconLink } from './dom';
 import { loadCards } from './review';
 
+// 설정은 바꾸는 즉시 저장한다. 저장을 차례로 하고, 읽기는 저장이 끝난 뒤에 한다 (바꾸고 바로 홈에 가도 새 값이 보이게)
+let saving: Promise<unknown> = Promise.resolve();
+
 export async function loadSettings(ctx: AppContext): Promise<Settings> {
+  await saving;
+  return readSettings(ctx);
+}
+
+/** 바꾼 항목만 저장한다. 저장 직전에 다시 읽어서, 그 사이 다른 기기에서 받은 값을 덮어쓰지 않는다. undefined = 비우기 */
+export function updateSettings(ctx: AppContext, patch: Partial<Settings>): Promise<Settings> {
+  const run = saving.then(async () => {
+    const next: Settings = { ...(await readSettings(ctx)), ...patch, updatedAt: nowIso() };
+    if (next.targetScore === undefined) delete next.targetScore;
+    if (next.targetDate === undefined) delete next.targetDate;
+    const errors = validateSettings(next);
+    if (errors.length) throw new Error(errors.join(', '));
+    await ctx.db.saveSettings(next);
+    return next;
+  });
+  saving = run.catch(() => undefined);
+  return run;
+}
+
+async function readSettings(ctx: AppContext): Promise<Settings> {
   return (await ctx.db.getSettings(LOCAL_USER_ID)) ?? defaultSettings(LOCAL_USER_ID, nowIso());
 }
 

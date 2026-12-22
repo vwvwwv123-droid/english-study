@@ -12,7 +12,7 @@ test('동기화: 로그인 전에는 로그인 칸만 보이고, 앱은 서버 �
 
   await page.goto('./#/settings');
   const box = page.locator('.sync-box');
-  await expect(box.getByRole('heading', { name: '폰 ↔ PC 동기화' })).toBeVisible();
+  await page.getByRole('button', { name: /동기화.*로그인 안 함/ }).click();
   await box.getByRole('button', { name: '로그인' }).click();
   await expect(box.getByRole('alert')).toHaveText('이메일과 비밀번호를 넣어 주세요');
   expect(serverCalls).toEqual([]);

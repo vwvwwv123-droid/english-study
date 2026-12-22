@@ -16,13 +16,13 @@ test('목표 설정 → 홈에 목표와 D-day', async ({ page }) => {
   await expect(page.getByRole('link', { name: '목표 점수·시험 날짜 정하기' })).toBeVisible();
   await page.getByRole('link', { name: '설정' }).click();
 
-  await page.getByLabel('목표 점수').fill('803');
-  await page.getByRole('button', { name: '저장' }).click();
-  await expect(page.locator('form.settings ul.errors')).toContainText('5점 단위');
-
-  await page.getByLabel('목표 점수').fill('800');
+  // 수험표를 펼쳐서 고치면 저장 버튼 없이 바로 저장된다
+  await page.getByRole('button', { name: /목표 정하기/ }).click();
+  await page.getByRole('button', { name: '800', exact: true }).click();
   await page.getByLabel('시험 날짜').fill('2027-03-21');
-  await page.getByRole('button', { name: '저장' }).click();
+  await expect(page.locator('.ticket')).toContainText('800점');
+  await expect(page.locator('.ticket')).toContainText('D-90');
+  await page.getByRole('link', { name: '홈으로' }).click();
   await expect(page.locator('.goal-score')).toHaveText('800점');
   await expect(page.locator('.dday')).toHaveText('D-90');
 
@@ -37,8 +37,10 @@ test('오늘 할 일: 새 글 → Part 5 → 끝, 틀린 문제는 오답 노트
 
   // Part 5는 2문제로 줄여 둔다
   await page.goto('./#/settings');
-  await page.getByLabel('Part 5 문제 수').fill('2');
-  await page.getByRole('button', { name: '저장' }).click();
+  await page.getByRole('button', { name: /^Part 5/ }).click();
+  await page.getByLabel('Part 5 직접 입력').fill('2');
+  await page.getByRole('button', { name: '이만큼 할게요' }).click();
+  await page.getByRole('link', { name: '홈으로' }).click();
 
   // 담은 단어가 없으니 복습은 끝난 것으로
   await expect(page.locator('.trio a').first()).toContainText('할 게 없어요');

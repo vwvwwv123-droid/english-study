@@ -7,17 +7,19 @@ export type FontId = 'exam' | 'source-serif' | 'literata' | 'inter' | 'atkinson'
 export interface FontOption {
   id: FontId;
   name: string;
+  /** 고르는 칸에 쓰는 짧은 이름 */
+  short: string;
   note: string;
   /** CSS font-family. 앱에 들어 있는 글꼴을 마지막 대안으로 둔다 (오프라인에서도 같은 모양) */
   stack: string;
 }
 
 export const FONTS: FontOption[] = [
-  { id: 'exam', name: '시험지 글씨 (Arial)', note: '토익 공식 샘플 문제지의 문제·보기 글씨. Arial이 없는 기기는 같은 폭의 Arimo로', stack: "Arial, Arimo, 'Helvetica Neue', Helvetica, sans-serif" },
-  { id: 'source-serif', name: 'Source Serif', note: '긴 글을 읽기 편한 책 글씨 (기본 읽기 글씨)', stack: "'Source Serif 4', Georgia, serif" },
-  { id: 'literata', name: 'Literata', note: '전자책용 글씨. 작은 화면에서도 또렷함', stack: "Literata, Georgia, serif" },
-  { id: 'inter', name: 'Inter', note: '화면용 깔끔한 글씨', stack: "Inter, Arimo, sans-serif" },
-  { id: 'atkinson', name: 'Atkinson Hyperlegible', note: 'l · I · 1, O · 0처럼 헷갈리는 글자를 잘 구분', stack: "'Atkinson Hyperlegible', Arimo, sans-serif" },
+  { id: 'exam', name: '시험지 글씨 (Arial)', short: '시험지', note: '토익 공식 샘플 문제지의 문제·보기 글씨. Arial이 없는 기기는 같은 폭의 Arimo로', stack: "Arial, Arimo, 'Helvetica Neue', Helvetica, sans-serif" },
+  { id: 'source-serif', name: 'Source Serif', short: 'Source', note: '긴 글을 읽기 편한 책 글씨 (기본 읽기 글씨)', stack: "'Source Serif 4', Georgia, serif" },
+  { id: 'literata', name: 'Literata', short: 'Literata', note: '전자책용 글씨. 작은 화면에서도 또렷함', stack: "Literata, Georgia, serif" },
+  { id: 'inter', name: 'Inter', short: 'Inter', note: '화면용 깔끔한 글씨', stack: "Inter, Arimo, sans-serif" },
+  { id: 'atkinson', name: 'Atkinson Hyperlegible', short: 'Atkinson', note: 'l · I · 1, O · 0처럼 헷갈리는 글자를 잘 구분', stack: "'Atkinson Hyperlegible', Arimo, sans-serif" },
 ];
 
 export const FONT_AREAS: { id: FontArea; label: string; where: string }[] = [
