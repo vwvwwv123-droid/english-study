@@ -9,10 +9,10 @@ export const GENRE_LABEL: Record<Genre, string> = {
 };
 
 export const CAUSE_LABEL: Record<WrongCause, string> = {
-  word: '단어를 몰라서',
-  grammar: '문법(자리)을 몰라서',
-  reading: '해석이 안 돼서',
-  time: '시간이 부족해서',
+  word: '단어를 몰랐어요',
+  grammar: '자리를 몰랐어요',
+  reading: '해석이 꼬였어요',
+  time: '시간이 없었어요',
 };
 
 export const POS_LABEL: Record<Pos, string> = {

@@ -39,11 +39,10 @@ test('오늘 할 일: 새 글 → Part 5 → 끝, 틀린 문제는 오답 노트
   await page.getByLabel('Part 5 문제 수').fill('2');
   await page.getByRole('button', { name: '저장' }).click();
 
-  await page.getByRole('link', { name: /오늘 할 일/ }).click();
   // 담은 단어가 없으니 복습은 끝난 것으로
-  await expect(page.locator('.steps li').first()).toContainText('복습할 단어 없음');
-  await expect(page.locator('.steps li.now')).toContainText('새 글 읽기');
-  await page.getByRole('link', { name: '시작하기' }).click();
+  await expect(page.locator('.trio a').first()).toContainText('할 게 없어요');
+  await expect(page.locator('.trio a.now')).toContainText('이메일 읽기');
+  await page.locator('.trio a.now').click();
 
   // 새 글: 다 읽었어요 → 다음 단계
   await page.getByRole('button', { name: '다 읽었어요' }).click();
@@ -51,7 +50,7 @@ test('오늘 할 일: 새 글 → Part 5 → 끝, 틀린 문제는 오답 노트
   await page.getByRole('link', { name: '다음 단계 →' }).click();
 
   // Part 5 첫 문제: 일부러 틀리고 원인 고르기
-  await expect(page.getByText('빈칸에 알맞은 말을 고르세요')).toBeVisible();
+  await expect(page.getByText('빈칸에 들어갈 말은?')).toBeVisible();
   await expect(page.locator('.choice')).toHaveCount(4);
   const a1 = await answerOf(page, questions);
   const firstStem = (await page.locator('.blank-sent').textContent())!;
@@ -59,29 +58,30 @@ test('오늘 할 일: 새 글 → Part 5 → 끝, 틀린 문제는 오답 노트
   await expect(page.getByText('아쉬워요')).toBeVisible();
   await expect(page.locator('.family > div')).not.toHaveCount(0);
   await expect(page.locator('.family > div.on')).toHaveCount(1);
-  await page.getByRole('button', { name: '해석이 안 돼서' }).click();
+  await page.getByRole('button', { name: '해석이 꼬였어요' }).click();
 
   // 둘째 문제: 맞히기
   // 다음 문제: 빈칸이 다시 비어 있다
   await expect(page.locator('.blank-sent .gap')).toHaveText('_____');
   await expect(page.locator('.blank-sent')).not.toHaveText(firstStem);
   await page.locator('.choice').nth(await answerOf(page, questions)).click();
-  await expect(page.getByText('정답!')).toBeVisible();
-  await page.getByRole('button', { name: '다음' }).click();
+  await expect(page.getByText('맞았어요')).toBeVisible();
+  await page.getByRole('button', { name: '다음 문제' }).click();
   await expect(page.getByText('2문제 중 1개 맞혔어요')).toBeVisible();
 
   await page.getByRole('link', { name: '다음 단계 →' }).click();
-  await expect(page.getByText('오늘 할 일 끝')).toBeVisible();
+  await expect(page.getByText('오늘 할 일, 다 끝냈어요')).toBeVisible();
 
   // 오답 노트 → 다시 풀어 맞히면 빠진다
   await page.goto('./#/wrong');
-  await expect(page.locator('.wrong-group')).toContainText('해석이 안 돼서 1');
+  await expect(page.locator('.wrong-group')).toContainText('해석이 꼬였어요 1');
   await page.getByRole('link', { name: '다시 풀기' }).click();
   await expect(page.locator('.blank-sent')).toHaveText(firstStem);
   await page.locator('.choice').nth(a1).click();
-  await page.getByRole('button', { name: '다음' }).click();
+  await page.getByRole('button', { name: '다음 문제' }).click();
   await page.goto('./#/wrong');
   await expect(page.getByText('틀린 문제가 없어요.')).toBeVisible();
   await page.goto('./');
-  await expect(page.getByRole('link', { name: '오답 노트 0' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /내 단어장/ })).toBeVisible();
+  await expect(page.getByText('지난번에 틀린')).toHaveCount(0);
 });

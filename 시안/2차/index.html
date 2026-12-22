@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>영어공부 앱 시안 2차</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#222;font:15px/1.6 'IBM Plex Sans KR','Malgun Gothic',sans-serif;word-break:keep-all}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid #1d3fbb;outline-offset:3px}
+p,h1,h2,h3,ol,ul{margin:0;padding:0;list-style:none}
+.pick{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid #ccc;padding:0 24px;display:flex;gap:24px;overflow-x:auto}
+.pick button{padding:14px 0 11px;border-bottom:3px solid transparent;white-space:nowrap;color:#666}
+.pick button[aria-pressed=true]{border-color:#222;color:#222;font-weight:700}
+.about{padding:20px 24px 0;max-width:720px}
+.about p{color:#444}
+.set{display:none}.set.on{display:block}
+.phones{display:flex;flex-wrap:wrap;gap:28px 24px;padding:20px 24px 60px}
+.wrap{width:375px;max-width:100%}
+.cap{display:flex;justify-content:space-between;font-size:13px;color:#666;margin-bottom:6px}
+.cap button{text-decoration:underline;padding:0 4px}
+.phone{height:740px;overflow:auto;border:1px solid #bbb;position:relative;display:flex;flex-direction:column}
+.phone>*{flex:none}
+.push{margin-top:auto}
+.w{border-radius:2px}
+@media (prefers-reduced-motion:no-preference){
+ .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .35s ease-out forwards}
+ @keyframes draw{to{stroke-dashoffset:0}}
+}
+
+/* ---------- A 시험지 ---------- */
+.A .phone{--ink:#26262a;--omr:#c93a6b;--pale:#f3c3d2;background:#fff;color:var(--ink);font-family:'Nanum Myeongjo',serif;padding:22px 22px 0 34px}
+.A .phone::before{content:'';position:absolute;left:8px;top:24px;width:11px;height:690px;background:repeating-linear-gradient(#26262a 0 4px,transparent 4px 23px)}
+.A .en{font-family:Arial,Helvetica,sans-serif}
+.A .idbox{border:1px solid var(--omr);display:grid;grid-template-columns:1fr 1fr 1fr}
+.A .idbox div{padding:6px 10px 8px}.A .idbox div+div{border-left:1px solid var(--omr)}
+.A .idbox small{display:block;font-size:11px;color:var(--omr)}
+.A .idbox b{font-size:17px}
+.A h1{font-size:23px;font-weight:800;margin:30px 0 4px}
+.A .sheet button{display:block;width:100%;padding:15px 0;border-bottom:1px solid var(--pale)}
+.A .sheet .t{display:flex;justify-content:space-between;font-weight:700;font-size:16px;margin-bottom:9px}
+.A .sheet .t span{font-weight:400;font-size:13px}
+.A .dots{display:flex;gap:6px}
+.A .o{position:relative;display:inline-flex;align-items:center;justify-content:center;width:21px;height:30px;flex:none;border:1.3px solid var(--omr);border-radius:50%;color:var(--omr);font:11px Arial,sans-serif;overflow:hidden}
+.A .o svg{position:absolute;inset:0;width:100%;height:100%}
+.A .o path{fill:none;stroke:#3a3a40;stroke-width:5}
+.A .go{display:block;width:100%;background:var(--ink);color:#fff;text-align:center;padding:14px;font-weight:700;font-size:16px;margin-top:20px}
+.A .side{margin-top:20px;font-size:14px;line-height:2}
+.A .side button{text-decoration:underline;text-underline-offset:4px}
+.A .tabs{display:flex;justify-content:space-between;border-top:1px solid var(--ink);padding:14px 4px 18px;margin-top:auto;font-size:14px}
+.A .tabs b{font-weight:800}
+.A .dir{font-size:14px;line-height:1.7;border-bottom:1px solid var(--ink);padding-bottom:12px;margin-bottom:22px}
+.A .bar{display:flex;justify-content:space-between;font-size:13px;margin-bottom:16px}
+.A .q{display:grid;grid-template-columns:38px 1fr;font:17px/1.65 Arial,sans-serif}
+.A .q>b{font-size:17px}
+.A .opts{margin:16px 0 0 38px}
+.A .opts button{display:flex;align-items:center;gap:14px;width:100%;min-height:46px;font-size:17px}
+.A .opts.p5 button{font-family:Arial,sans-serif}
+.A .opts button.right{font-weight:700}
+.A .opts button.right::after{content:'정답';font:700 12px 'Nanum Myeongjo',serif;color:var(--omr)}
+.A .after{margin:16px 0 20px;border-top:1px solid var(--ink);padding-top:14px;font-size:15px;line-height:1.75}
+.A .fam{margin:10px 0;font-size:14px}
+.A .fam li{display:grid;grid-template-columns:110px 56px 1fr}
+.A .causes button,.A .rates button{display:flex;gap:10px;align-items:center;min-height:40px;width:100%}
+.A .causes button::before,.A .rates button::before{content:'';width:13px;height:13px;border:1px solid var(--ink)}
+.A .causes button[aria-pressed=true]::before,.A .rates button[aria-pressed=true]::before{background:var(--ink);box-shadow:inset 0 0 0 2px #fff}
+.A .rates span{margin-left:auto;font-size:13px}
+.A .paper{border:1px solid var(--ink);padding:18px 16px;font:17px/1.85 Arial,sans-serif}
+.A .paper h2{font-size:17px;border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:12px}
+.A .w{border-bottom:1.5px solid var(--omr)}
+.A .w.cur{background:#26262a;color:#fff;border-color:#26262a}
+.A .gloss{margin-top:16px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}
+.A .gloss .en{font-weight:700;font-size:20px}
+.A .gloss button{grid-row:1/3;grid-column:2;border:1px solid var(--ink);padding:9px 14px;font-weight:700}
+.A .big{font:700 34px/1.2 Arial,sans-serif;margin:4px 0 8px}
+
+/* ---------- B 말 거는 문장 ---------- */
+.B .phone{--ink:#10303f;--acc:#d63d14;background:#c4e2f0;color:var(--ink);font-family:'Gowun Dodum','Malgun Gothic',sans-serif;padding:26px 24px 0}
+.B .say{font-size:33px;line-height:1.62;letter-spacing:-.02em;margin-top:22px}
+.B .say button{border-bottom:3px solid var(--acc);line-height:1.25}
+.B .say button.done{border-color:transparent;opacity:.5;text-decoration:line-through;text-decoration-thickness:2px}
+.B .bar{display:flex;justify-content:space-between;font-size:14px}
+.B .go{background:var(--ink);color:#fff;font-size:18px;padding:15px 24px;border-radius:30px;align-self:flex-start;margin-top:28px}
+.B .aside{font-size:16px;line-height:1.7;margin-top:28px}
+.B .aside button{text-decoration:underline;text-underline-offset:4px}
+.B .tabs{display:flex;gap:24px;margin-top:auto;padding:16px 0 22px;font-size:17px}
+.B .tabs span:not(.on){opacity:.65}
+.B .stem{font-size:27px;line-height:1.6;margin-top:26px;letter-spacing:-.01em}
+.B .slot{display:inline-block;min-width:112px;border-bottom:3px solid var(--ink);line-height:1.2;text-align:center}
+.B .slot.no{color:var(--acc);text-decoration:line-through}
+.B .slot.ok{background:#fff;border-color:#fff;padding:0 8px}
+.B .loose{display:flex;flex-wrap:wrap;gap:12px 10px;margin-top:34px}
+.B .loose button{background:#fff;padding:9px 16px 11px;font-size:20px;border-radius:4px;transition:transform .15s}
+.B .loose button:hover{transform:translateY(-3px)}
+.B .loose button.used{background:rgba(255,255,255,.35);color:transparent}
+.B .loose button.right:not(.used){box-shadow:inset 0 -4px var(--acc)}
+.B .after{margin:28px 0 24px;font-size:18px;line-height:1.7}
+.B .after .v{font-size:25px}
+.B .fam{margin:10px 0;font-size:16px}
+.B .fam li{display:inline}.B .fam li::after{content:', '}.B .fam li:last-child::after{content:''}
+.B .fam em{display:none}.B .fam i{font-style:normal;opacity:.75;margin-left:5px}
+.B .causes button,.B .rates button{display:block;font-size:19px;padding:7px 0;border-bottom:2px solid rgba(16,48,63,.25)}
+.B .causes button[aria-pressed=true],.B .rates button[aria-pressed=true]{border-color:var(--acc)}
+.B .rates span{font-size:14px;margin-left:10px;opacity:.75}
+.B .talk{margin-top:26px}
+.B .talk button{display:block;font-size:22px;line-height:1.4;padding:10px 0}
+.B .talk button::before{content:'– '}
+.B .talk button.right{background:#fff;padding:10px 12px;margin-left:-12px}
+.B .talk button.wrong{color:var(--acc);text-decoration:line-through}
+.B .talk button:disabled:not(.right):not(.wrong){opacity:.45}
+.B .read{font-size:22px;line-height:1.75;margin-top:18px}
+.B .read p{margin-bottom:8px}
+.B .read h2{font-size:29px;line-height:1.3;font-weight:400;margin-bottom:18px}
+.B .w{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:rgba(16,48,63,.4)}
+.B .w.cur{background:#fff;text-decoration:none;padding:0 4px}
+.B .inl{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;padding:8px 14px;font-size:18px;margin:4px 0 12px}
+.B .inl button{color:var(--acc);text-decoration:underline;text-underline-offset:4px}
+.B .hl{background:#fff;padding:0 6px}
+
+/* ---------- C 링 단어장 ---------- */
+.C .phone{--pen:#1d3fbb;--red:#d92626;--ink:#25282e;background:#d5dae0;color:var(--ink);font-family:'IBM Plex Sans KR','Malgun Gothic',sans-serif;padding:20px 18px 0}
+.C .pen{font-family:'Nanum Pen Script',cursive;line-height:1.15}
+.C .bar{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px;font-size:14px}
+.C .memo{font-size:27px;color:var(--pen);margin:10px 4px 20px}
+.C .card{position:relative;display:block;width:100%;background:#fff;padding:18px 18px 18px 58px;box-shadow:0 1px 2px rgba(30,40,60,.35)}
+.C .card::before{content:'';position:absolute;left:18px;top:20px;width:17px;height:17px;border-radius:50%;background:#d5dae0;box-shadow:inset 0 1px 2px rgba(30,40,60,.5)}
+.C .stack{position:relative}
+.C .stack .card+.card{margin-top:-8px}
+.C .stack .c1{min-height:204px;transform:rotate(-1.2deg);z-index:3}
+.C .stack .c2{background:#ffd0da;padding-top:26px;transform:rotate(.7deg);z-index:2}
+.C .stack .c3{background:#c5e9b9;padding-top:26px;z-index:1}
+.C .stack .c2::before,.C .stack .c3::before{top:28px}
+.C .card h2{font-size:18px;font-weight:700}
+.C .card .sub{font-size:14px}
+.C .words{font-size:29px;color:var(--pen);margin-top:10px}
+.C .left{display:flex;justify-content:space-between;margin:22px 4px 0;font-size:15px}
+.C .left button{text-decoration:underline;text-underline-offset:4px}
+.C .tabs{display:flex;margin:auto -18px 0;background:#fff}
+.C .tabs span{flex:1;text-align:center;padding:14px 0 18px;font-size:14px}
+.C .tabs .on{font-weight:700;box-shadow:inset 0 4px var(--pen)}
+.C .page{background:#fff;margin:14px -18px 0;padding:24px 22px;flex:1 0 auto}
+.C .qn{position:relative;display:inline-block;font-weight:700;font-size:21px;margin-bottom:8px}
+.C .qn svg{position:absolute;left:-17px;top:-13px;width:62px;height:58px;overflow:visible}
+.C .qn path{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round}
+.C .stem{font:18px/1.7 Arial,sans-serif}
+.C .two{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin-top:18px}
+.C .two button,.C .lines button{position:relative;min-height:48px;font-size:17px;display:flex;align-items:center;gap:10px}
+.C .two button{font-family:Arial,sans-serif}
+.C .num{position:relative;display:inline-flex;justify-content:center;width:26px}
+.C .num svg{position:absolute;left:-6px;top:-8px;width:38px;height:40px;overflow:visible}
+.C .num path{fill:none;stroke:var(--pen);stroke-width:2.4;stroke-linecap:round}
+.C .right .txt{box-shadow:inset 0 -2px var(--red)}
+.C .after{margin-top:18px}
+.C .after .v{font-size:31px;color:var(--red)}
+.C .after .x{font-size:26px;color:var(--red);margin:2px 0 10px}
+.C .fam li{display:grid;grid-template-columns:112px 54px 1fr;font-size:14px;padding:3px 0}
+.C .causes,.C .rates{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.C .causes button,.C .rates button{background:#fff3a6;padding:9px 12px;font-size:14px;box-shadow:0 1px 2px rgba(30,40,60,.3)}
+.C .causes button:nth-child(even),.C .rates button:nth-child(2){background:#ffd0da}
+.C .rates button:nth-child(3){background:#c5e9b9}
+.C .causes button[aria-pressed=true],.C .rates button[aria-pressed=true]{outline:2px solid var(--pen)}
+.C .rates span{display:block;font-size:12px}
+.C .go{background:var(--pen);color:#fff;padding:12px 22px;font-weight:700;margin-top:14px}
+.C .vc{padding-bottom:22px;margin-top:20px;transform:rotate(-.6deg)}
+.C .vc .word{font:700 40px/1.15 Arial,sans-serif}
+.C .vc .s{font:15px/1.5 Arial,sans-serif;margin-top:8px}
+.C .lines{margin:16px 0 0;background:#fff;padding:0 16px;box-shadow:0 1px 2px rgba(30,40,60,.35)}
+.C .lines button{width:100%;border-bottom:1px solid #b9cdec;min-height:52px}
+.C .lines button:last-child{border:0}
+.C .under{padding:0 4px 20px}
+.C .read{font:18px/1.95 Arial,sans-serif}
+.C .read h2{font-size:22px;line-height:1.35;margin-bottom:12px}
+.C .w{border-bottom:2px dotted var(--pen)}
+.C .w.cur{background:#fff3a6;border-color:transparent}
+.C .post{background:#fff3a6;padding:14px 16px 12px;margin:6px 0 12px 40px;box-shadow:0 2px 4px rgba(30,40,60,.25);transform:rotate(1deg);font-family:'IBM Plex Sans KR',sans-serif;line-height:1.5}
+.C .post .pen{font-size:29px;color:var(--pen)}
+.C .post button{text-decoration:underline;text-underline-offset:3px;font-size:14px;margin-top:4px}
+</style></head><body>
+<nav class="pick" aria-label="시안 고르기"></nav><main></main>
+<script>
+var WORDS={order:'주문',shipped:'보냈다 (ship)',items:'물품',delay:'늦어짐, 지연',apologize:'사과하다',inconvenience:'불편',arrive:'도착하다'};
+var LINES=['Dear Ms. Park,','Thank you for your *order*.','We *shipped* the *items* yesterday.','There was a short *delay* because of the snow.','We *apologize* for the *inconvenience*.','The *items* will *arrive* on Friday.'];
+var P5={before:'Ms. Kim\'s ',after:' as a team leader impressed the board members.',opts:['success','succeed','successful','successfully'],a:0};
+var RV={word:'order',opts:['의지하다, 믿다','할인 판매','주문, 주문한 물건','고려, 검토'],a:2};
+var FAM=[['success','명사','성공'],['succeed','동사','성공하다'],['successful','형용사','성공한'],['successfully','부사','성공적으로']];
+var CAUSES=['단어를 몰랐어요','무슨 자리인지 몰랐어요','해석이 꼬였어요','시간이 없었어요'];
+var RATES=[['겨우 맞혔어요','내일 또'],['알고 있었어요','3일 뒤'],['너무 쉬워요','8일 뒤']];
+var SETS={
+ A:{name:'A. 시험지',about:'실제 시험지와 답안지(OMR)처럼. 보기는 동그라미를 연필로 칠해서 고르고, 채점하기 전까지 바꿀 수 있어요. 홈의 동그라미도 그대로 오늘 진도예요.'},
+ B:{name:'B. 말 거는 문장',about:'상자와 목록을 없애고 문장으로 말해요. 홈은 오늘 할 일 한 문장, 문제는 단어를 눌러 빈칸에 끼워 넣기, 단어 뜻은 읽던 줄 바로 아래에 나와요.'},
+ C:{name:'C. 링 단어장',about:'고리에 끼운 단어장과 문제집처럼. 보기는 볼펜으로 동그라미 치고, 채점은 빨간 펜으로 해요. 단어 뜻은 포스트잇으로 붙어요.'}
+};
+var SCREENS=[['home','홈'],['read','읽기 (밑줄 단어를 눌러 보세요)'],['p5','Part 5 (보기를 골라 보세요)'],['rv','단어 복습 (뜻을 골라 보세요)']];
+function P(d){return '<svg viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="'+d+'"/></svg>'}
+var FILL=P('M8 3 L34 5 L3 9 L38 12 L1 16 L39 19 L1 23 L39 26 L2 30 L37 33 L6 36 L32 38');
+var RING=P('M31 7 C20 -1 3 6 3 21 C3 36 22 41 32 32 C41 23 36 6 20 4');
+var SLASH=P('M33 2 L7 39');
+function fam(){return '<ul class="fam">'+FAM.map(function(f){return '<li><b class="en">'+f[0]+'</b><em style="font-style:normal">'+f[1]+'</em><i style="font-style:normal">'+f[2]+'</i></li>'}).join('')+'</ul>'}
+function group(cls,arr){return '<div class="'+cls+'">'+arr.map(function(x){return '<button data-one aria-pressed="false">'+(Array.isArray(x)?x[0]+'<span>'+x[1]+'</span>':x)+'</button>'}).join('')+'</div>'}
+function tabs(on){return '<div class="tabs">'+['오늘','읽기','단어장','틀린 문제'].map(function(t,i){return i===on?'<b class="on">'+t+'</b>':'<span>'+t+'</span>'}).join('').replace('<b class="on">','<span class="on"><b>').replace('</b>','</b></span>')+'</div>'}
+function dots(n,done){var s='';for(var i=1;i<=n;i++)s+='<span class="o">'+i+(i<=done?FILL:'')+'</span>';return '<div class="dots">'+s+'</div>'}
+var HOME={
+ A:function(){return '<div class="idbox"><div><small>시험일</small><b>3월 21일</b></div><div><small>남은 날</small><b>88일</b></div><div><small>목표</small><b>800점</b></div></div><h1>오늘 답안지</h1><div class="sheet"><button><div class="t">단어 다시 보기<span>4개 남음</span></div>'+dots(6,2)+'</button><button><div class="t">이메일 읽기<span class="en">Your order has shipped</span></div>'+dots(1,0)+'</button><button><div class="t">Part 5 풀기<span>아직 안 풂</span></div>'+dots(10,0)+'</button></div><button class="go">단어 3번부터 이어서</button><p class="side">지난번에 틀린 문제가 3개 있어요. <button>다시 풀기</button></p>'+tabs(0)},
+ B:function(){return '<div class="bar"><span>시험까지 88일</span><span>목표 800점</span></div><p class="say">오늘은 <button class="done">단어 6개</button> 다시 보고, <button>이메일 한 통</button> 읽고, <button>문제 10개</button> 풀면 끝이에요.</p><button class="go">이메일 읽으러 가기</button><p class="aside">지난번에 틀린 3문제가 아직 남아 있어요.<br><button>그것부터 풀래요</button></p>'+tabs(0)},
+ C:function(){return '<div class="bar"><b>3월 21일 시험</b><span>목표 800점</span></div><p class="memo pen">88일 남았다. 오늘 거 세 장만 넘기자</p><div class="stack"><button class="card c1"><h2>단어 6장</h2><div class="sub">2장 넘겼어요</div><div class="words pen">delay, arrive,<br>apologize, item</div></button><button class="card c2"><h2>이메일 한 통 읽기</h2><div class="sub" style="font-family:Arial">Your order has shipped</div></button><button class="card c3"><h2>Part 5 열 문제</h2><div class="sub">품사 자리</div></button></div><div class="left"><span>틀린 문제 3개 남음</span><button>다시 풀기</button></div>'+tabs(0)}
+};
+function lines(v,cur,ln,saved){return LINES.map(function(l,i){
+  var t='<p>'+l.replace(/[*]([a-z]+)[*]/g,function(_,w){return '<button class="w'+(cur===w&&ln===i?' cur':'')+'" data-w="'+w+'" data-l="'+i+'">'+w+'</button>'})+'</p>';
+  if(cur&&ln===i&&v==='B')t+='<div class="inl"><span>'+cur+', '+WORDS[cur]+'</span><button data-save>'+(saved?'담았어요':'담기')+'</button></div>';
+  if(cur&&ln===i&&v==='C')t+='<div class="post"><div class="pen">'+WORDS[cur]+'</div><button data-save>'+(saved?'단어장에 끼웠어요':'단어장에 끼우기')+'</button></div>';
+  return t}).join('')}
+function read(v,el,cur,ln,saved){
+  var h='<h2>Your order has shipped</h2>',body=lines(v,cur,ln,saved);
+  if(v==='A')el.innerHTML='<div class="bar"><button>목록으로</button><button>해석 보기</button></div><p class="dir">다음 이메일을 읽으세요. 모르는 단어는 누르면 뜻이 나와요.</p><div class="paper">'+h+body+'</div>'+(cur?'<div class="gloss"><span class="en">'+cur+'</span><span>'+WORDS[cur]+'</span><button data-save>'+(saved?'적어 뒀어요':'단어장에 적기')+'</button></div>':'')+'<button class="go push" style="margin-bottom:22px">다 읽었어요</button>';
+  if(v==='B')el.innerHTML='<div class="bar"><button>돌아가기</button><button>해석도 볼래요</button></div><div class="read" style="margin-top:22px">'+h+body+'</div><button class="go" style="margin:12px 0 24px">다 읽었어요</button>';
+  if(v==='C')el.innerHTML='<div class="bar"><button>돌아가기</button><button>해석 보기</button></div><div class="page"><div class="read">'+h+body+'</div><button class="go">다 읽었어요</button></div>';
+  el.querySelectorAll('[data-w]').forEach(function(b){b.onclick=function(){var t=el.scrollTop;read(v,el,b.dataset.w,+b.dataset.l,false);el.scrollTop=t}});
+  var s=el.querySelector('[data-save]');if(s)s.onclick=function(){var t=el.scrollTop;read(v,el,cur,ln,true);el.scrollTop=t};
+}
+function after(v,kind,ok){
+  var vd=ok?{A:'맞았습니다.',B:'맞아요!',C:'정답'}[v]:{A:'틀렸습니다.',B:'아, 아쉬워요.',C:'다시 보기'}[v];
+  var ex=kind==='p5'?'Kim\'s 뒤에는 명사가 와요. 그래서 success.':(ok?'':'여기서 order는 “주문”이에요.');
+  var tail=kind==='p5'?(ok?'<button class="go">다음 문제</button>':'<p style="margin-top:12px">왜 틀린 것 같아요?</p>'+group('causes',CAUSES)):(ok?'<p>얼마나 잘 기억났어요?</p>'+group('rates',RATES):'<button class="go">10분 뒤에 다시 볼게요</button>');
+  return '<div class="after" role="status"><p class="v'+(v==='C'?' pen':'')+'"><b style="font-weight:'+(v==='A'?700:400)+'">'+vd+'</b></p>'+(ex?'<p class="x'+(v==='C'?' pen':'')+'">'+ex+'</p>':'')+(kind==='p5'?fam():'')+tail+'</div>'}
+function quiz(v,kind,el,sel,done){
+  var D=kind==='p5'?P5:RV,ok=sel===D.a,p5=kind==='p5',h='';
+  var cls=function(i){return done?(i===D.a?'right':i===sel?'wrong':''):''},dis=done?' disabled':'';
+  var bt=function(f,c){return D.opts.map(function(o,i){return '<button data-o="'+i+'" aria-pressed="'+(sel===i)+'" class="'+cls(i)+(c&&sel===i?' '+c:'')+'"'+dis+'>'+f(o,i)+'</button>'}).join('')};
+  var sent='Thank you for your <b class="hl">order</b>.';
+  if(v==='A'){
+    h='<div class="bar"><button>그만하기</button><span>'+(p5?'10문제 중 1번':'6개 중 3번')+'</span></div><p class="dir">'+(p5?'빈칸에 들어갈 말을 골라 칠하세요. 채점하기 전에는 바꿀 수 있어요.':'밑의 단어가 이 문장에서 무슨 뜻인지 골라 칠하세요.')+'</p>'
+    +(p5?'<div class="q"><b>101.</b><span>'+D.before+'-------'+D.after+'</span></div>':'<div class="q"><b>3.</b><div><p class="big">order</p><span>'+sent+'</span></div></div>')
+    +'<div class="opts '+kind+'">'+bt(function(o,i){return '<span class="o">'+(p5?'ABCD'[i]:i+1)+(sel===i?FILL:'')+'</span>'+o})+'</div>'
+    +(done?after(v,kind,ok):sel!=null?'<button class="go" data-check>채점하기</button>':'');
+  }
+  if(v==='B'){
+    h='<div class="bar"><button>그만할래요</button><span>'+(p5?'첫 번째 문제, 9개 더':'세 번째 단어, 3개 더')+'</span></div>';
+    h+=p5?'<p class="stem">'+D.before+'<span class="slot '+(done?(ok?'ok':'no'):'')+'">'+(sel!=null?D.opts[sel]:'&nbsp;')+'</span>'+D.after+'</p><div class="loose">'+bt(function(o){return o},'used')+'</div>'
+      :'<p class="stem">'+sent+'</p><p class="aside" style="margin-top:22px">여기서 order는 무슨 뜻이었죠?</p><div class="talk" style="margin-top:8px">'+bt(function(o){return o})+'</div>';
+    if(done)h+=after(v,kind,ok);
+  }
+  if(v==='C'){
+    var f=function(o,i){return '<span class="num">'+(p5?'ABCD'[i]:i+1)+(sel===i?RING:'')+'</span><span class="txt">'+o+'</span>'};
+    h='<div class="bar"><button>덮기</button><span>'+(p5?'1 / 10쪽':'3 / 6장')+'</span></div>';
+    h+=p5?'<div class="page"><span class="qn">1'+'<span style="display:inline-block;width:14px"></span>'+(done?(ok?RING:SLASH):'')+'</span><p class="stem">'+D.before+'________'+D.after+'</p><div class="two">'+bt(f)+'</div>'+(done?after(v,kind,ok):'')+'</div>'
+      :'<div class="card vc"><div class="word">order</div><p class="s">Thank you for your order.</p></div><div class="lines">'+bt(f)+'</div><div class="under">'+(done?after(v,kind,ok):'')+'</div>';
+  }
+  el.innerHTML=h;
+  el.querySelectorAll('[data-o]').forEach(function(b){b.onclick=function(){quiz(v,kind,el,+b.dataset.o,v!=='A')}});
+  var c=el.querySelector('[data-check]');if(c)c.onclick=function(){quiz(v,kind,el,sel,true)};
+  el.querySelectorAll('[data-one]').forEach(function(b){b.onclick=function(){b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}});
+}
+function draw(v,k,el){el.scrollTop=0;if(k==='home')el.innerHTML=HOME[v]();else if(k==='read')read(v,el);else quiz(v,k,el,null,false)}
+var nav=document.querySelector('.pick'),main=document.querySelector('main');
+Object.keys(SETS).forEach(function(v){
+  var b=document.createElement('button');b.textContent=SETS[v].name;b.dataset.v=v;b.onclick=function(){location.hash=v};nav.append(b);
+  var s=document.createElement('section');s.className='set '+v;s.id='set-'+v;s.innerHTML='<div class="about"><p>'+SETS[v].about+'</p></div><div class="phones"></div>';main.append(s);
+  SCREENS.forEach(function(sc){var w=document.createElement('div');w.className='wrap';w.innerHTML='<div class="cap"><span>'+sc[1]+'</span>'+(sc[0]==='home'?'':'<button>처음으로</button>')+'</div><div class="phone" data-k="'+sc[0]+'"></div>';
+    s.querySelector('.phones').append(w);var el=w.querySelector('.phone');draw(v,sc[0],el);var r=w.querySelector('.cap button');if(r)r.onclick=function(){draw(v,sc[0],el)}});
+});
+function show(){var v=SETS[location.hash.slice(1)]?location.hash.slice(1):'A';document.querySelectorAll('.set').forEach(function(s){s.classList.toggle('on',s.id==='set-'+v)});nav.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v)})}
+addEventListener('hashchange',show);show();
+</script></body></html>

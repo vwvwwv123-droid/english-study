@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('글을 읽고, 단어를 눌러 담고, 단어장에서 본다', async ({ page }) => {
   await page.goto('./');
-  await expect(page.getByRole('link', { name: /내 단어장 0/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /내 단어장 ?0개/ })).toBeVisible();
 
   // 읽기 탭 → 글 종류로 거르기
   await page.getByRole('navigation', { name: '하단 메뉴' }).getByRole('link', { name: '읽기' }).click();

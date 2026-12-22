@@ -61,3 +61,30 @@ export function iconButton(name: IconName, label: string, onclick: () => void): 
 export function iconLink(name: IconName, label: string, href: string): HTMLAnchorElement {
   return h('a', { class: 'icon-btn', 'aria-label': label, href }, icon(name));
 }
+
+/**
+ * 화면 아래 회색 판 (설계 D18). 누를 것은 모두 여기에 모은다. 비어 있으면 안 보인다.
+ * 내용을 바꿀 때는 setPanel을 쓴다: 바뀐 직후 0.3초는 눌리지 않아 두 번 눌러 잘못 고르는 일을 막는다.
+ */
+export function panel(label: string): HTMLElement {
+  return h('section', { class: 'panel', 'aria-label': label });
+}
+
+export function setPanel(el: HTMLElement, ...children: (Node | null)[]): void {
+  el.replaceChildren(h('div', { class: 'panel-in' }, ...children));
+}
+
+/** 판 안의 한 줄 버튼. 번호는 CSS가 data-n으로 그린다 */
+export function optRow(n: string | number, text: string, onclick: () => void, extra: { cls?: string; note?: string } = {}): HTMLButtonElement {
+  return h('button', { class: 'opt' + (extra.cls ? ' ' + extra.cls : ''), 'data-n': String(n), onclick },
+    h('span', { class: 'opt-text' }, text), extra.note ? h('span', { class: 'opt-note' }, extra.note) : null);
+}
+
+/** 채점 표시: 정답 줄은 노랗게, 내가 틀리게 고른 줄은 취소선 */
+export function markOptions(rows: HTMLButtonElement[], answer: number, chosen: number): void {
+  rows.forEach((b, k) => {
+    b.disabled = true;
+    if (k === answer) b.classList.add('right');
+    else if (k === chosen) b.classList.add('wrong');
+  });
+}
