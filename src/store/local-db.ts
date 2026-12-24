@@ -1,10 +1,10 @@
 // 기기 DB (IndexedDB). 공부 기록은 여기에 먼저 쓴다 (D1 기기 먼저 저장).
 // 쓸 때마다 같은 저장 단위(트랜잭션) 안에서 "보낼 목록(outbox)"에도 한 줄 적는다 → 동기화(M5, D17)가 서버로 올린다.
 import { remoteCardWins, remoteSettingsWin, SYNC_TABLES, type OutboxEntry, type SyncTable } from '../domain/sync';
-import type { Attempt, Card, LookupLog, ReadingLog, ReviewLog, Settings, UserWord } from '../domain/types';
+import type { Attempt, Card, LookupLog, ReadingLog, ReviewLog, ScanRecord, Settings, UserWord } from '../domain/types';
 
 const DB_NAME = 'english-study';
-const DB_VERSION = 4;
+const DB_VERSION = 5;
 
 /** 테이블(저장소) 이름. 설계 4장 사용자 테이블과 같은 이름 */
 const USER_WORD = 'user_word';
@@ -17,6 +17,8 @@ const READING_LOG = 'reading_log';
 /** 버전 4 (M5): 보낼 목록, 동기화 메모(마지막으로 받은 시각 등) */
 const OUTBOX = 'outbox';
 const META = 'meta';
+/** 버전 5 (D21): 사진에서 읽은 기록. 이 기기에만 두고 서버로 보내지 않는다 */
+const SCAN = 'scan';
 
 function request<T>(req: IDBRequest<T>): Promise<T> {
   return new Promise((resolve, reject) => {
@@ -63,6 +65,11 @@ export interface LocalDb {
   listAttempts(userId: string): Promise<Attempt[]>;
   addReadingLog(r: ReadingLog): Promise<void>;
   listReadingLogs(userId: string): Promise<ReadingLog[]>;
+
+  /** 사진에서 읽은 기록 (이 기기에만). 단어와 함께 한 번에 저장한다 */
+  addScan(scan: ScanRecord, words: UserWord[]): Promise<void>;
+  listScans(userId: string): Promise<ScanRecord[]>;
+  deleteScan(id: string): Promise<void>;
 
   // ===== 동기화용 (M5) =====
   listOutbox(): Promise<OutboxEntry[]>;
@@ -130,6 +137,7 @@ export async function openLocalDb(factory: IDBFactory = indexedDB, name = DB_NAM
       }
     }
     if (!db.objectStoreNames.contains(META)) db.createObjectStore(META, { keyPath: 'key' });
+    if (!db.objectStoreNames.contains(SCAN)) db.createObjectStore(SCAN, { keyPath: 'id' }).createIndex('by_user', 'userId');
   };
   const db = await request(open);
 
@@ -225,6 +233,25 @@ export async function openLocalDb(factory: IDBFactory = indexedDB, name = DB_NAM
     async listReadingLogs(userId) {
       const tx = db.transaction(READING_LOG, 'readonly');
       return request(tx.objectStore(READING_LOG).index('by_user').getAll(userId) as IDBRequest<ReadingLog[]>);
+    },
+
+    async addScan(scan, words) {
+      const tx = db.transaction([SCAN, USER_WORD, OUTBOX], 'readwrite');
+      tx.objectStore(SCAN).put(scan);
+      for (const w of words) {
+        tx.objectStore(USER_WORD).put(w);
+        enqueue(tx, 'user_word', w.id);
+      }
+      await done(tx);
+    },
+    async listScans(userId) {
+      const tx = db.transaction(SCAN, 'readonly');
+      return request(tx.objectStore(SCAN).index('by_user').getAll(userId) as IDBRequest<ScanRecord[]>);
+    },
+    async deleteScan(id) {
+      const tx = db.transaction(SCAN, 'readwrite');
+      tx.objectStore(SCAN).delete(id);
+      await done(tx);
     },
 
     async listOutbox() {

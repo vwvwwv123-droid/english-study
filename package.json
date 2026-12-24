@@ -5,12 +5,13 @@
   "type": "module",
   "scripts": {
     "content": "tsx scripts/build-content.ts",
-    "dev": "npm run content && vite",
+    "dev": "npm run ocr && npm run content && vite",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "build": "npm run content && tsc --noEmit && vite build",
+    "build": "npm run ocr && npm run content && tsc --noEmit && vite build",
     "preview": "vite preview",
-    "e2e": "npm run build && playwright test"
+    "e2e": "npm run build && playwright test",
+    "ocr": "tsx scripts/fetch-ocr.ts"
   },
   "devDependencies": {
     "@fontsource/arimo": "^5.3.1",
@@ -26,9 +27,11 @@
     "typescript": "^7.0.2",
     "vite": "^8.4.4",
     "vite-plugin-pwa": "^2.0.0",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wordlist-english": "^1.2.1"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.120.1"
+    "@supabase/supabase-js": "^2.120.1",
+    "onnxruntime-web": "^1.31.1"
   }
 }

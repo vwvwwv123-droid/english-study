@@ -35,6 +35,18 @@ export function blankQuiz(sentence: Sentence, senseId: string): BlankQuiz | unde
   return { type: 'blank', before: sentence.text.slice(0, t.start), after: sentence.text.slice(t.end), answer: sentence.text.slice(t.start, t.end) };
 }
 
+/** 내가 담은 예문의 빈칸. 모양이 바뀐 것도 찾는다 (negotiate → negotiated). 못 찾으면 undefined */
+export function blankFromExample(example: string, word: string): BlankQuiz | undefined {
+  const [first = '', ...rest] = word.trim().split(/\s+/).map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  if (!first) return undefined;
+  const stem = [`${first}(?:s|es|d|ed|ing)?`];
+  if (/e$/.test(first)) stem.push(`${first.slice(0, -1)}ing`);
+  if (/y$/.test(first)) stem.push(`${first.slice(0, -1)}(?:ies|ied)`);
+  if (/[^aeiou][aeiou][bdglmnprt]$/.test(first)) stem.push(`${first}${first.slice(-1)}(?:ed|ing)`);
+  const m = new RegExp(`\\b${[`(?:${stem.join('|')})`, ...rest].join('\\s+')}\\b`, 'i').exec(example);
+  return m ? { type: 'blank', before: example.slice(0, m.index), after: example.slice(m.index + m[0].length), answer: m[0] } : undefined;
+}
+
 const norm = (s: string) => s.trim().toLowerCase().replace(/’/g, "'").replace(/\s+/g, ' ');
 
 export function checkBlank(q: BlankQuiz, input: string): boolean {

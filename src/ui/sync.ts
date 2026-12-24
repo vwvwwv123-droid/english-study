@@ -47,6 +47,7 @@ export function syncErrorText(message: string): string {
   if (/fetch|network|load failed/i.test(message)) return '인터넷 연결을 확인해 주세요';
   if (/jwt|token|refresh/i.test(message)) return '로그인이 만료됐어요. 로그아웃 후 다시 로그인해 주세요';
   if (/permission denied/i.test(message)) return '서버 권한 설정이 안 됐어요 (002 SQL을 실행했는지 확인)';
+  if (/custom_example/i.test(message)) return '서버에 예문 칸이 아직 없어요 (Supabase에서 003 SQL을 실행해 주세요)';
   return message;
 }
 

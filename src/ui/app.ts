@@ -10,6 +10,7 @@ import { renderPart5 } from './part5';
 import { renderReadList } from './readlist';
 import { renderReader } from './reader';
 import { renderReview } from './review';
+import { renderScan } from './scan';
 import { renderSettings } from './settings';
 import { goNextStep, renderToday } from './today';
 import { renderWords } from './words';
@@ -63,6 +64,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
       if (m) await renderReader(root, ctx, m[1]!);
       else if (hash === '/read') await renderReadList(root, ctx);
       else if (hash === '/words') await renderWords(root, ctx);
+      else if (hash === '/scan') await renderScan(root, ctx);
       else if (hash === '/review') await renderReview(root, ctx);
       else if (hash === '/today') await renderToday(root, ctx);
       else if (hash === '/today/next') await goNextStep(ctx);

@@ -41,6 +41,7 @@ const ICONS = {
   sound: '<path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6"/>',
   check: '<path d="M5 12l5 5 9-10"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
   down: '<path d="M6 9l6 6 6-6"/>',
 } as const;
 export type IconName = keyof typeof ICONS;

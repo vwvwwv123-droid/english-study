@@ -23,12 +23,13 @@ export function wordFromSense(
 }
 
 /** 사전에 없는 단어를 직접 입력한다. 영어와 뜻이 모두 있어야 한다. */
-export function customWord(text: string, ko: string, ctx: NewWordContext): UserWord | { error: string } {
+export function customWord(text: string, ko: string, ctx: NewWordContext, example?: { en: string; ko: string }): UserWord | { error: string } {
   const en = text.trim();
   const meaning = ko.trim();
   if (!/^[A-Za-z][A-Za-z '’-]*$/.test(en)) return { error: '영어 단어(또는 표현)를 입력하세요' };
   if (!meaning) return { error: '뜻을 입력하세요' };
-  return { id: ctx.id, userId: ctx.userId, customText: en, customKo: meaning, addedAt: ctx.now };
+  return { id: ctx.id, userId: ctx.userId, customText: en, customKo: meaning, addedAt: ctx.now,
+    ...(example?.en.trim() ? { customExample: example.en.trim(), ...(example.ko.trim() ? { customExampleKo: example.ko.trim() } : {}) } : {}) };
 }
 
 /** 이미 담은 뜻인가 (같은 뜻을 두 번 담지 않는다) */

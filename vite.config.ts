@@ -3,6 +3,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
   base: './', // GitHub Pages 하위 주소에서도 동작하게
+  worker: { format: 'es' },
   plugins: [
     VitePWA({
       registerType: 'autoUpdate',
@@ -25,6 +26,8 @@ export default defineConfig({
       workbox: {
         // 앱 파일과 콘텐츠(JSON)를 미리 받아 두어 오프라인에서도 열린다 (N1)
         globPatterns: ['**/*.{js,css,html,svg,png,json,woff2}'],
+        // 글자 인식 파일(약 41MB)은 사진 기능을 처음 쓸 때만 받는다 (scan/worker.ts가 따로 보관)
+        globIgnores: ['ocr/**'],
       },
     }),
   ],

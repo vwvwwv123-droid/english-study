@@ -22,6 +22,7 @@ export type Row = Record<string, unknown>;
 type Field = [string, string, boolean?];
 const FIELDS: Record<SyncTable, Field[]> = {
   user_word: [['id', 'id'], ['senseId', 'sense_id'], ['customText', 'custom_text'], ['customKo', 'custom_ko'],
+    ['customExample', 'custom_example'], ['customExampleKo', 'custom_example_ko'],
     ['sourcePassageId', 'source_passage_id'], ['sourceSentenceNo', 'source_sentence_no'], ['addedAt', 'added_at', true]],
   card: [['id', 'id'], ['userWordId', 'user_word_id'], ['kind', 'kind'], ['stability', 'stability'], ['difficulty', 'difficulty'],
     ['due', 'due', true], ['reps', 'reps'], ['lapses', 'lapses'], ['lastReviewedAt', 'last_reviewed_at', true]],
@@ -36,11 +37,17 @@ const FIELDS: Record<SyncTable, Field[]> = {
     ['dailyPassages', 'daily_passages'], ['dailyPart5', 'daily_part5'], ['fonts', 'fonts'], ['updatedAt', 'updated_at', true]],
 };
 
+/** 나중에 더한 열. 값이 있을 때만 보내서, 서버에 003 SQL을 아직 실행하지 않아도 다른 단어는 그대로 올라간다 */
+const ONLY_IF_SET: ReadonlySet<string> = new Set(['customExample', 'customExampleKo']);
+
 /** 기기 기록 → 서버 행. user_id는 보내지 않는다 (서버가 로그인한 사람으로 채운다) */
 export function toRow(table: SyncTable, rec: object): Row {
   const r = rec as Record<string, unknown>;
   const row: Row = {};
-  for (const [local, remote] of FIELDS[table]) row[remote] = r[local] ?? (local === 'fonts' ? {} : null);
+  for (const [local, remote] of FIELDS[table]) {
+    if (ONLY_IF_SET.has(local) && r[local] === undefined) continue;
+    row[remote] = r[local] ?? (local === 'fonts' ? {} : null);
+  }
   return row;
 }
 

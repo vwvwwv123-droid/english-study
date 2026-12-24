@@ -3,3 +3,4 @@ dist/
 public/content/
 test-results/
 playwright-report/
+public/ocr/

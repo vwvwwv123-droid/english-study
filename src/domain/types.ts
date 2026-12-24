@@ -108,9 +108,23 @@ export interface UserWord {
   senseId?: string; // 직접 입력해서 사전에 없으면 비움
   customText?: string;
   customKo?: string;
+  customExample?: string; // 사진에서 읽은 예문 (D21)
+  customExampleKo?: string;
   sourcePassageId?: string;
   sourceSentenceNo?: number;
   addedAt: string; // ISO 날짜
+}
+
+/** 사진에서 읽은 기록 한 번. "읽은 그대로"와 "담은 값"을 나란히 남겨 잘못 읽은 것을 나중에 찾는다 (D21) */
+export interface ScanRecord {
+  id: string;
+  userId: string;
+  at: string;
+  rawLines: string[];
+  /** 읽은 그대로와 달라진 칸만 */
+  edits: { raw: string; final: string }[];
+  added: number;
+  photo?: Blob; // 「사진도 남기기」를 켰을 때만
 }
 
 export type CardKind = 'en-ko' | 'ko-en' | 'listen';

@@ -56,3 +56,13 @@ describe('둘이 다를 때 고르기', () => {
     expect(remoteSettingsWin(s('2026-12-21T00:00:00Z'), s('2026-12-20T00:00:00Z'))).toBe(false);
   });
 });
+
+describe('예문 칸 (003 SQL)', () => {
+  it('예문이 있을 때만 보내서, 서버에 칸이 없어도 다른 단어는 올라간다', () => {
+    const w = { id: 'a', customText: 'x', customKo: 'y', addedAt: '2026-12-24T00:00:00.000Z' };
+    expect(toRow('user_word', w)).not.toHaveProperty('custom_example');
+    const row = toRow('user_word', { ...w, customExample: 'An x.' });
+    expect(row).toMatchObject({ custom_example: 'An x.' });
+    expect(fromRow('user_word', row, 'local')).toMatchObject({ customExample: 'An x.' });
+  });
+});

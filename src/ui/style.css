@@ -134,6 +134,50 @@ body:has(.panel) #app { min-height: calc(100vh - 18px); min-height: calc(100dvh 
 .toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 8px 16px; border-radius: 999px; z-index: 20; font-size: 14px; }
 body:has(.panel) .toast { bottom: auto; top: 16px; }
 
+/* 사진으로 담기 (D21) */
+.scan-link { margin-bottom: 12px; }
+.scan { display: grid; gap: 14px; padding-bottom: 20px; word-break: keep-all; }
+.scan > * { min-width: 0; }
+.scan .tips { margin: 0; padding-left: 20px; }
+.scan pre { white-space: pre-wrap; font: 13px/1.5 var(--font-ui); margin: 8px 0; }
+.scan summary { min-height: 36px; cursor: pointer; }
+.past { border-top: 1px solid var(--line); padding: 6px 0; }
+.past img { width: 100%; border-radius: 10px; }
+.past p { margin: 2px 0; }
+.file { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.btn:has(.file:focus-visible) { outline: 3px solid var(--blue); outline-offset: 2px; }
+.keep { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 6px; font-size: 14px; }
+.keep input, .tick input { width: 22px; height: 22px; margin: 0; accent-color: var(--ink); }
+.reading { display: grid; gap: 12px; padding-top: 80px; text-align: center; }
+.photo-side { position: sticky; top: 0; z-index: 3; display: grid; gap: 8px; margin: 0 -20px; padding: 0 20px 8px; background: #fff; }
+.photo-side p { margin: 0; }
+.scan-photo { display: block; width: 100%; height: 34vh; border-radius: 14px; background: var(--card); touch-action: none; cursor: grab; }
+.scan-photo.picking { cursor: crosshair; outline: 3px solid var(--blue); }
+.list-side { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.found { list-style: none; margin: 0; padding: 0; }
+.found > li { border-bottom: 1px solid var(--line); scroll-margin-top: calc(34vh + 56px); }
+.found > li.on { border: 2px solid var(--ink); border-radius: 14px; }
+.found-row { display: flex; align-items: center; gap: 4px; padding-right: 8px; }
+.tick { display: flex; align-items: center; justify-content: center; width: 44px; height: 56px; flex: none; cursor: pointer; }
+.found-main { flex: 1; min-width: 0; display: grid; padding: 8px 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.found-main strong { font-family: var(--font-word); font-size: 19px; line-height: 1.25; }
+.tag.doubt { background: var(--hi); }
+.found-edit { display: grid; gap: 10px; padding: 4px 12px 12px; }
+.scan-field label { display: grid; gap: 2px; }
+.scan-field label span { font-size: 13px; color: var(--mut); }
+.scan-field textarea { width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 16px; color: var(--ink); background: #fff; resize: none; field-sizing: content; }
+.scan-field.doubt textarea { background: #fff8cf; border-color: #c9a800; }
+.scan-field .row { margin-top: 6px; }
+.scan-act { display: flex; gap: 8px; }
+.photo-side .chip { margin: 4px 6px 0 0; }
+.photo-side p { max-height: 24vh; overflow-y: auto; }
+@media (min-width: 900px) {
+  body:has(.reviewing) { max-width: 1080px; }
+  .reviewing { grid-template-columns: 1fr 1fr; align-items: start; }
+  .reviewing .scan-photo { height: 66vh; }
+  .reviewing .found > li { scroll-margin-top: 20px; }
+}
+
 /* 퀴즈 공통 (복습·Part 5) */
 .quiz { display: grid; gap: 14px; }
 .progress { flex: 1; height: 8px; border-radius: 4px; background: var(--card); overflow: hidden; }

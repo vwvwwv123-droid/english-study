@@ -26,6 +26,7 @@ tags: [project, 영어공부]
 | `npm test` | 자동 테스트 (공부 규칙·콘텐츠 검사) |
 | `npm run content` | `content-src/` 검사 → `public/content/*.json` 생성. 오류가 있으면 실패 |
 | `npm run e2e` | 빌드 후 실제 브라우저로 화면 흐름 확인 (처음 한 번 `npx playwright install chromium`) |
+| `npm run ocr` | 사진 글자 인식 파일(약 41MB)을 `public/ocr/`에 받기. `dev`·`build`가 알아서 부른다 |
 | `npm run build` | 콘텐츠 검사 + 타입 검사 + 배포용 파일(`dist/`) 만들기 |
 
 ### 배포
@@ -49,6 +50,7 @@ git branch -D english-deploy
 - 표 만들기: Supabase **SQL Editor**에서 `supabase/migrations/`의 파일을 **번호 순서대로** 실행한다.
   - `001_user_tables.sql`: 사용자 표 7개 + 본인 것만(RLS)
   - `002_sync.sql`: 로그인한 사용자에게 표 권한, 받은 시각(`server_at`)
+  - `003_word_example.sql`: 사진으로 담은 단어의 예문 칸. **사진 기능을 배포하기 전에 실행**
 - 로그인 계정: Authentication → Users → Add user (Auto Confirm 체크). 앱의 설정 → "폰과 PC 맞추기" 아래 「동기화」를 펼쳐 로그인.
 
 ### 폴더
@@ -97,6 +99,7 @@ git branch -D english-deploy
 | 2026-12-20 | 복습 일정 | 한자앱 FSRS-5를 옮겨 쓴다. 틀리면 몰라요, 맞히면 어려움/알아요/쉬움 (설계 D13) |
 | 2026-12-21 | 폰 설치 | PNG 아이콘(안드로이드 192·512·maskable, 아이폰 180), 테마 색 남색 |
 | 2026-12-21 | 동기화 (M5) | 기기에 먼저 저장 → 보낼 목록 → 서버. 받기 먼저, 다르면 최근 복습·최근 설정이 이김 (설계 D17) |
+| 2026-12-24 | 사진으로 담기 | 폰 안에서 읽는다. 사진을 밖으로 보내지 않고 사용료 없음. 불확실한 곳만 확인 (설계 D21) |
 | 2026-12-23 | 설정 화면 | 목표 수험표, 숫자 굴리는 판, 화살표로 펼치는 글씨체. 바꾸면 바로 저장 (설계 D20) |
 | 2026-12-23 | 문법 강의 문제 | 1~8강 40문제. 새 강의를 마치면 `content-src/grammar.json`에 강의와 문제를 추가 (설계 D19) |
 | 2026-12-23 | 버튼·선택지 구성 | 누를 것은 모두 아래 회색 판에, 홈은 할 일 세 칸 (설계 D18) |

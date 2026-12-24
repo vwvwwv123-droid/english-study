@@ -132,3 +132,15 @@ describe('기기 DB 버전 3 (Part 5·오늘 할 일)', () => {
     expect((await db.listReadingLogs('local'))[0]?.passageId).toBe('p001');
   });
 });
+
+describe('사진에서 읽은 기록', () => {
+  it('단어와 함께 저장되고, 단어만 보낼 목록에 들어간다. 기록을 지워도 단어는 남는다', async () => {
+    const db = await openLocalDb(new IDBFactory());
+    await db.addScan({ id: 's', userId: 'local', at: '2026-12-24T00:00:00Z', rawLines: ['abandon'], edits: [], added: 1 },
+      [{ id: 'w', userId: 'local', customText: 'abandon', customKo: '버리다', addedAt: '2026-12-24T00:00:00Z' }]);
+    expect((await db.listOutbox()).map((o) => o.table)).toEqual(['user_word']);
+    await db.deleteScan('s');
+    expect(await db.listScans('local')).toEqual([]);
+    expect(await db.listUserWords('local')).toHaveLength(1);
+  });
+});

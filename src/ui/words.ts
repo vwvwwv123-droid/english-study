@@ -42,7 +42,8 @@ export async function renderWords(root: HTMLElement, ctx: AppContext): Promise<v
           h('button', { class: 'btn small danger', onclick: () => void remove(w) }, '삭제'),
         ),
         h('div', { class: 'ko-mean' }, ko),
-        src ? h('a', { class: 'ex', href: `#/p/${w.sourcePassageId}` }, `"${src}" — ${title ?? ''}`) : h('div', { class: 'muted small' }, w.customText ? '직접 입력' : ''),
+        src ? h('a', { class: 'ex', href: `#/p/${w.sourcePassageId}` }, `"${src}" — ${title ?? ''}`) : w.customExample ? h('div', {}, h('div', { class: 'ex' }, w.customExample), w.customExampleKo ? h('div', { class: 'muted small' }, w.customExampleKo) : null)
+          : h('div', { class: 'muted small' }, w.customText ? '직접 입력' : ''),
       );
     }));
     listEl.replaceChildren(...items);
@@ -97,6 +98,7 @@ export async function renderWords(root: HTMLElement, ctx: AppContext): Promise<v
 
   root.append(
     h('header', { class: 'top' }, h('h1', {}, '내 단어장 ', countEl)),
+    h('a', { class: 'btn hi big scan-link', href: '#/scan' }, icon('camera'), '단어장 사진으로 담기'),
     h('details', { class: 'add-box', ...(prefill ? { open: true } : {}) }, h('summary', {}, '+ 직접 입력'), form),
     listEl,
   );

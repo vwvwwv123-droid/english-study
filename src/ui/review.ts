@@ -1,6 +1,6 @@
 // 복습 화면 (M3, F5·F6). 퀴즈로 먼저 떠올리게 하고, 맞히면 얼마나 잘 기억났는지 고른다.
 import { intervalLabel, preview } from '../domain/fsrs';
-import { blankQuiz, checkBlank, meaningQuiz, pickQuizType, type Quiz } from '../domain/quiz';
+import { blankFromExample, blankQuiz, checkBlank, meaningQuiz, pickQuizType, type Quiz } from '../domain/quiz';
 import { applyRating, cardIdOf, cardsToCreate, dueCards, memoryOf, reviewLogOf } from '../domain/review';
 import type { Card, Rating, Sentence, UserWord } from '../domain/types';
 import { displayOf } from '../domain/wordbook';
@@ -72,7 +72,8 @@ export async function renderReview(root: HTMLElement, ctx: AppContext): Promise<
     if (!w) { i++; await show(); return; }
     const { en, ko } = displayOf(w, dict);
     const sent = await sentenceOf(w);
-    const blank = sent && w.senseId ? blankQuiz(sent, w.senseId) : undefined;
+    const blank = sent && w.senseId ? blankQuiz(sent, w.senseId) : w.customExample ? blankFromExample(w.customExample, en) : undefined;
+    const srcText = sent?.text ?? w.customExample;
     const quiz: Quiz = pickQuizType(card, !!blank) === 'blank' && blank ? blank : meaningQuiz(ko, others);
     const started = performance.now();
 
@@ -116,9 +117,9 @@ export async function renderReview(root: HTMLElement, ctx: AppContext): Promise<
       stage.replaceChildren(
         h('div', { class: 'row' }, h('h2', { class: 'q-word' }, en), h('button', { class: 'btn round', 'aria-label': '발음 듣기', onclick: () => speak(en) }, icon('sound', 20))),
         // 담을 때의 문장에서 이 단어 자리만 형광펜
-        ...(blank ? [h('p', { class: 'src-sent' }, blank.before, h('mark', {}, blank.answer), blank.after)] : sent ? [h('p', { class: 'src-sent' }, sent.text)] : []),
+        ...(blank ? [h('p', { class: 'src-sent' }, blank.before, h('mark', {}, blank.answer), blank.after)] : srcText ? [h('p', { class: 'src-sent' }, srcText)] : []),
       );
-      setPanel(dock, h('p', { class: 'ask' }, sent ? '여기서 무슨 뜻일까요?' : '무슨 뜻일까요?'), ...choices);
+      setPanel(dock, h('p', { class: 'ask' }, srcText ? '여기서 무슨 뜻일까요?' : '무슨 뜻일까요?'), ...choices);
       window.scrollTo(0, 0);
     } else {
       const input = h('input', { type: 'text', 'aria-label': '빈칸에 들어갈 단어', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
